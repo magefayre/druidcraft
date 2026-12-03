@@ -3120,7 +3120,7 @@ __metadata:
     css-select: "npm:7.0.0"
     dice-roller-parser: "npm:0.1.8"
     domhandler: "npm:6.0.1"
-    domutils: "npm:4.0.2"
+    domutils: "npm:4.1.1"
     eslint: "npm:10.16.0"
     htmlparser2: "npm:12.0.0"
     husky: "npm:9.1.7"
@@ -7190,14 +7190,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"domutils@npm:4.0.2, domutils@npm:^4.0.2":
-  version: 4.0.2
-  resolution: "domutils@npm:4.0.2"
+"domutils@npm:4.1.1, domutils@npm:^4.0.2":
+  version: 4.1.1
+  resolution: "domutils@npm:4.1.1"
   dependencies:
     dom-serializer: "npm:^3.0.0"
     domelementtype: "npm:^3.0.0"
     domhandler: "npm:^6.0.0"
-  checksum: 10c0/59827827ecf15ed1f43f4cb8db374484b6089bf40e32cb41c8e381525aeb5ef5d029e4f9d5f74a418bf3217b87a6cbabdf5b4ebed0a018bc533bd6349c46a739
+  checksum: 10c0/780e7d9f965fe4b9276975505aca69e945a1188abf1dc643f2f744d879d83a6c33036011c08534be65ba9ff5aed0c41c09121b6dbb83543b972fe50e49501cc8
   languageName: node
   linkType: hard
 
