@@ -2681,6 +2681,7 @@ export type Entry =
                       coven?: string;
                       xp?: number;
                       xpLair?: number;
+                      xpMythic?: number;
                     };
                 vulnerable?: DamageVulnerabilityArray1;
                 resist?: DamageResistArray1;
@@ -3767,6 +3768,7 @@ export type Entry =
                       coven?: string;
                       xp?: number;
                       xpLair?: number;
+                      xpMythic?: number;
                     };
                 vulnerable?: DamageVulnerabilityArray1;
                 resist?: DamageResistArray1;
@@ -10298,6 +10300,7 @@ export type Entry =
                           coven?: string;
                           xp?: number;
                           xpLair?: number;
+                          xpMythic?: number;
                         };
                     vulnerable?: DamageVulnerabilityArray1;
                     resist?: DamageResistArray1;
@@ -11388,6 +11391,7 @@ export type Entry =
                           coven?: string;
                           xp?: number;
                           xpLair?: number;
+                          xpMythic?: number;
                         };
                     vulnerable?: DamageVulnerabilityArray1;
                     resist?: DamageResistArray1;
@@ -23515,6 +23519,7 @@ export interface CreatureData {
         coven?: string;
         xp?: number;
         xpLair?: number;
+        xpMythic?: number;
       };
   vulnerable?: DamageVulnerabilityArray1;
   resist?: DamageResistArray1;
