@@ -51,9 +51,9 @@
     "format:css": "yarn lint:css --fix"
   },
   "dependencies": {
-    "@newhighsco/chipset": "7.5.6",
+    "@newhighsco/chipset": "7.5.7",
     "@newhighsco/next-plugin-svgr": "3.0.176",
-    "@newhighsco/press-start": "2.9.10",
+    "@newhighsco/press-start": "2.9.11",
     "@newhighsco/ts-config": "1.2.3",
     "@sindresorhus/slugify": "4.0.1",
     "@sindresorhus/transliterate": "3.1.0",
