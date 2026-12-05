@@ -12,7 +12,10 @@ export type CreatureCardProps = PropTypes.InferProps<Card.propTypes> &
     rating?: number
   }
 
-export type CreatureDetailsProps = CreatureDetails & { dialog?: boolean }
+export type CreatureDetailsProps = CreatureDetails & {
+  dialog?: boolean
+  spellLevel?: number
+}
 
 export type CreatureListProps = {
   creatures?: Creature[]
@@ -20,4 +23,5 @@ export type CreatureListProps = {
   isCreatureLimited?: (creature: Creature) => number
   ratings?: RatingType
   speedLimits?: boolean
+  spellLevel?: number
 }

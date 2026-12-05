@@ -32,7 +32,7 @@ import type {
   Spell
 } from '~types'
 
-export const formatAC = (ac: Monster['ac']) => {
+export const formatAC = (ac: Monster['ac'], spellLevel?: number) => {
   const { base, detailed } = ac.reduce(
     (parsed, value) => {
       const setBase = (value: string | number, details?: string[]) => {
@@ -52,7 +52,9 @@ export const formatAC = (ac: Monster['ac']) => {
       }
 
       if (typeof value !== 'number' && 'special' in value) {
-        setBase(value.special)
+        setBase(
+          value.special.replace('the level of the spell', spellLevel.toString())
+        )
       }
 
       if (typeof value !== 'number' && 'ac' in value) {
@@ -195,6 +197,7 @@ export const getSpellCR = (
   spell?: Spell,
   level?: number
 ): [number, string?] | undefined => {
+  if (typeof spell?.spell === 'boolean') return [undefined]
   if (typeof spell?.upcast === 'boolean' && level) return [level]
   if (typeof spell?.maxCR === 'boolean') return [spell?.level]
   if (typeof spell?.maxCR === 'object') {

@@ -83,7 +83,7 @@ export const SPEEDS = {
 export const SPELL_LEVELS = { max: 9 } as Readonly<Record<'max', number>>
 
 export const SPELLS = {
-  'Summon Beast': { level: 2, spell: true, type: 'beast' },
+  'Summon Beast': { level: 2, spell: true, type: 'beast', upcast: true },
   'Conjure Animal': {
     level: 3,
     limit: true,
@@ -91,7 +91,7 @@ export const SPELLS = {
     type: 'beast',
     upcast: { 5: 2, 7: 3, [SPELL_LEVELS.max]: 4 }
   },
-  'Summon Fey': { level: 3, spell: true, type: 'fey' },
+  'Summon Fey': { level: 3, spell: true, type: 'fey', upcast: true },
   'Conjure Minor Elementals': {
     level: 4,
     limit: true,
@@ -122,7 +122,12 @@ export const SPELLS = {
     ratings: 'polymorph',
     type: 'beast'
   },
-  'Summon Elemental': { level: 4, spell: true, type: 'elemental' },
+  'Summon Elemental': {
+    level: 4,
+    spell: true,
+    type: 'elemental',
+    upcast: true
+  },
   Awaken: {
     creatures: { 'Awakened Shrub': 1, 'Awakened Tree': 1 },
     level: 5,
@@ -135,7 +140,12 @@ export const SPELLS = {
     type: 'elemental',
     upcast: true
   },
-  'Summon Draconic Spirit': { level: 5, spell: true, type: 'dragon' },
+  'Summon Draconic Spirit': {
+    level: 5,
+    spell: true,
+    type: 'dragon',
+    upcast: true
+  },
   'Conjure Fey': { level: 6, limit: 1, maxCR: true, type: 'fey', upcast: true },
   'Druid Grove': { creatures: { 'Awakened Tree': 4 }, level: 6, type: 'plant' }
 } as Readonly<Record<string, Spell>>

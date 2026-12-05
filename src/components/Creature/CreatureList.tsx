@@ -14,7 +14,8 @@ const CreatureList: FC<CreatureListProps> = ({
   isCreatureDisabled,
   isCreatureLimited,
   ratings,
-  speedLimits
+  speedLimits,
+  spellLevel
 }) => {
   const dialogRef = useRef(null)
   const [href, setHref] = useState<string>(null)
@@ -49,6 +50,7 @@ const CreatureList: FC<CreatureListProps> = ({
                 priority={index < 12}
                 rating={ratings ? rating?.[ratings] : undefined}
                 speedLimits={speedLimits}
+                spellLevel={spellLevel}
                 renderLink={props => (
                   <SmartLink
                     {...props}
@@ -62,7 +64,7 @@ const CreatureList: FC<CreatureListProps> = ({
         })}
       </List>
       <Dialog ref={dialogRef}>
-        {data && <CreatureDetails {...data} dialog />}
+        {data && <CreatureDetails {...data} dialog spellLevel={spellLevel} />}
         <DiceTray />
       </Dialog>
     </>
