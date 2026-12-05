@@ -2714,14 +2714,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@iconify/react@npm:6.0.4":
-  version: 6.0.4
-  resolution: "@iconify/react@npm:6.0.4"
+"@iconify/react@npm:6.0.5":
+  version: 6.0.5
+  resolution: "@iconify/react@npm:6.0.5"
   dependencies:
     "@iconify/types": "npm:^2.0.0"
   peerDependencies:
     react: ">=18.0.0"
-  checksum: 10c0/9c1c7389e8a14156c0a76ca6d696e7223ce2dc6a11d02a46dce805914c32d475a887f09e309f8b30e39a62b05871be96eeec2b5aa5961076af88cc7bfcc4b181
+  checksum: 10c0/f6e277b9a46c31fbdbf439ebb9df6a1752f99bf8de3b273a0153d0557e5b6ec84d655af028ae59966c2b476c89f147e3873edecac8f4f35bf16e712db95cfbc5
   languageName: node
   linkType: hard
 
@@ -3093,14 +3093,14 @@ __metadata:
     5etools-utils: "npm:0.17.44"
     "@commitlint/cli": "npm:21.3.0"
     "@newhighsco/browserslist-config": "npm:3.0.1"
-    "@newhighsco/chipset": "npm:7.5.6"
+    "@newhighsco/chipset": "npm:7.5.7"
     "@newhighsco/commitlint-config": "npm:1.3.8"
     "@newhighsco/editor-config": "npm:1.2.0"
     "@newhighsco/eslint-config": "npm:7.1.69"
     "@newhighsco/lint-staged-config": "npm:1.1.4"
     "@newhighsco/next-plugin-svgr": "npm:3.0.176"
     "@newhighsco/postcss-config": "npm:4.0.93"
-    "@newhighsco/press-start": "npm:2.9.10"
+    "@newhighsco/press-start": "npm:2.9.11"
     "@newhighsco/prettier-config": "npm:2.3.19"
     "@newhighsco/release-config": "npm:1.5.12"
     "@newhighsco/stylelint-config": "npm:5.0.0"
@@ -3158,19 +3158,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@newhighsco/chipset@npm:7.5.6":
-  version: 7.5.6
-  resolution: "@newhighsco/chipset@npm:7.5.6"
+"@newhighsco/chipset@npm:7.5.7":
+  version: 7.5.7
+  resolution: "@newhighsco/chipset@npm:7.5.7"
   dependencies:
     "@dr.pogodin/react-themes": "npm:1.11.0"
-    "@iconify/react": "npm:6.0.4"
+    "@iconify/react": "npm:6.0.5"
     classnames: "npm:2.5.1"
     react-device-detect: "npm:2.2.3"
     url-join: "npm:6.0.0"
   peerDependencies:
     react: ^19
     react-dom: ^19
-  checksum: 10c0/870952ec599303fdf61ddb991138b2d11605b5e66125fc9cb309ae8ec43d0b0c8bf1ab9bf0fceb66dcda98f47cabccc3f5739caf08148d224ee71dbe7e40dc01
+  checksum: 10c0/b8af9381582cef9ee0544ac9ae4a158988bf846ceb5f9c14211e879e18f4ae303ea13ad0a1d8c37dcf960d861c3a4d2bbfd5b85b44088af9ca1aba9ac817c078
   languageName: node
   linkType: hard
 
@@ -3264,15 +3264,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@newhighsco/press-start@npm:2.9.10":
-  version: 2.9.10
-  resolution: "@newhighsco/press-start@npm:2.9.10"
+"@newhighsco/press-start@npm:2.9.11":
+  version: 2.9.11
+  resolution: "@newhighsco/press-start@npm:2.9.11"
   dependencies:
-    "@newhighsco/chipset": "npm:7.5.6"
+    "@newhighsco/chipset": "npm:7.5.7"
     next-seo: "npm:6.8.0"
   peerDependencies:
     next: ^16
-  checksum: 10c0/ac31422b1b48a41791b704c63c13427bcf919a6b953fcd87f44646f776db144c4bc62113cb70b85567b6c5e7ce615dc87911072e4e48affaaace9ac50b93987e
+  checksum: 10c0/d45d74a06d00f8d40975fa88f4bacf4b7e14d92f5a091f4ebe174763d13d365dcab95d34689549db136e63655caa0b83fc84b71d606aea6039e5cfde7529b291
   languageName: node
   linkType: hard
 
