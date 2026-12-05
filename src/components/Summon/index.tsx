@@ -101,6 +101,7 @@ const Summon: FC<SummonProps> = ({ creatures }) => {
             return limit * multiplier
           }}
           ratings={rating}
+          spellLevel={selected?.upcast || filters?.level}
         />
       </Section>
     </>

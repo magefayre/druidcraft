@@ -66,6 +66,7 @@ const CreatureDetails: FC<CreatureDetailsProps> = ({
   size,
   skill,
   speed,
+  spellLevel,
   trait,
   type,
   vulnerable
@@ -95,7 +96,7 @@ const CreatureDetails: FC<CreatureDetailsProps> = ({
     <div className={styles.column}>
       <DefinitionList>
         <Definition term="Armor Class">
-          <Tags>{formatAC(ac)}</Tags>
+          <Tags>{formatAC(ac, spellLevel)}</Tags>
         </Definition>
         <Definition term="Hit Points">
           {'special' in hp ? (
