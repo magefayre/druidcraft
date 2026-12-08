@@ -1,3 +1,5 @@
+## [1.20.39](https://github.com/magefayre/druidcraft/compare/v1.20.38...v1.20.39) (2026-12-08)
+
 ## [1.20.38](https://github.com/magefayre/druidcraft/compare/v1.20.37...v1.20.38) (2026-12-07)
 
 ### Bug Fixes
