@@ -1,5 +1,6 @@
 import { titleCase } from 'title-case'
 
+import { rollDice } from '~components/Dice/utils'
 import {
   ABILITY_BASE,
   ALIGNMENTS,
@@ -52,9 +53,18 @@ export const formatAC = (ac: Monster['ac'], spellLevel?: number) => {
       }
 
       if (typeof value !== 'number' && 'special' in value) {
-        setBase(
-          value.special.replace('the level of the spell', spellLevel.toString())
-        )
+        const { groups: { ac, from } = {} } =
+          value.special.match(
+            /(?<ac>\d+)\s+\+ the level of the spell(?<from>.+)?/
+          ) ?? {}
+
+        if (spellLevel && ac) {
+          const total = rollDice([ac, spellLevel].join('+'))
+
+          setBase([total.value, from.trim()].filter(Boolean).join(' '))
+        } else {
+          setBase(value.special)
+        }
       }
 
       if (typeof value !== 'number' && 'ac' in value) {

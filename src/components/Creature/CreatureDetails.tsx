@@ -144,11 +144,23 @@ const CreatureDetails: FC<CreatureDetailsProps> = ({
       </DefinitionList>
     </div>
     <div className={styles.column}>
-      <ActionList heading="Traits" actions={trait} />
-      <ActionList heading="Actions" actions={action} />
-      <ActionList heading="Legendary Actions" actions={legendary} />
-      <ActionList heading="Bonus Actions" actions={bonus} />
-      <ActionList heading="Reactions" actions={reaction} />
+      <ActionList heading="Traits" actions={trait} spellLevel={spellLevel} />
+      <ActionList heading="Actions" actions={action} spellLevel={spellLevel} />
+      <ActionList
+        heading="Legendary Actions"
+        actions={legendary}
+        spellLevel={spellLevel}
+      />
+      <ActionList
+        heading="Bonus Actions"
+        actions={bonus}
+        spellLevel={spellLevel}
+      />
+      <ActionList
+        heading="Reactions"
+        actions={reaction}
+        spellLevel={spellLevel}
+      />
     </div>
     <div className={classNames(styles.column, styles.full)}>
       <DefinitionList>

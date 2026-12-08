@@ -23,3 +23,5 @@ export type Tag =
   | 'status'
   | 'subheading'
   | 'table'
+
+export type TagOptions = { label?: string; spellLevel?: number }

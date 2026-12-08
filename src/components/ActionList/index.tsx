@@ -6,7 +6,7 @@ import type { Action } from '~types'
 
 import styles from './ActionList.module.scss'
 
-type Props = { heading: string; actions?: Action[] }
+type Props = { heading: string; actions?: Action[]; spellLevel?: number }
 type LabelProps = PropsWithChildren<{ subheading?: boolean }>
 
 export const ActionLabel: FC<LabelProps> = ({ subheading, ...rest }) => {
@@ -33,7 +33,7 @@ export const ActionName: FC<LabelProps> = ({ subheading, ...rest }) => {
   )
 }
 
-const ActionList: FC<Props> = ({ heading, actions }) => {
+const ActionList: FC<Props> = ({ heading, actions, spellLevel }) => {
   if (!actions?.length) return null
 
   return (
@@ -48,7 +48,9 @@ const ActionList: FC<Props> = ({ heading, actions }) => {
             {entries.map((entry, index) => (
               <Fragment key={[index, entry].join()}>
                 {index > 0 && <br />}
-                <Tags label={name}>{entry}</Tags>
+                <Tags label={name} spellLevel={spellLevel}>
+                  {entry}
+                </Tags>
               </Fragment>
             ))}
           </li>

@@ -6,7 +6,7 @@ import { DiceRoller } from '~components/Dice'
 import type { Skill } from '~types'
 import { formatModifier, formatRecharge } from '~utils/5etools'
 
-import type { Attack, Tag } from './types'
+import type { Attack, Tag, TagOptions } from './types'
 
 const ATTACKS = {
   ms: 'Melee Spell',
@@ -19,17 +19,19 @@ const ATTACKS = {
 
 export const TAGS = {
   action: action => action,
-  atk: (attack: Attack) => <ActionLabel>{ATTACKS[attack]} Attack</ActionLabel>,
-  book: label => label,
+  atk: ([attack]) => <ActionLabel>{ATTACKS[attack]} Attack</ActionLabel>,
+  book: ([label]) => label,
   condition: condition => condition,
   creature: creature => creature,
-  damage: (formula: string, label: string) => (
-    <DiceRoller formula={formula} label={[label, '(damage)'].join(' ')} />
-  ),
-  dc: save => `DC ${save}`,
-  dice: (formula: string) => <DiceRoller formula={formula} />,
-  filter: label => label,
-  frequency: label => {
+  damage: ([formula], { label }) => {
+    return (
+      <DiceRoller formula={formula} label={[label, '(damage)'].join(' ')} />
+    )
+  },
+  dc: ([save]) => `DC ${save}`,
+  dice: ([formula]) => <DiceRoller formula={formula} />,
+  filter: ([label]) => label,
+  frequency: ([label]) => {
     const { groups: { times, each } = {} } =
       label.match(/(?<times>\d+)(?<each>e)?/) ?? {}
 
@@ -42,7 +44,7 @@ export const TAGS = {
     )
   },
   h: () => <ActionLabel>Hit</ActionLabel>,
-  hit: (value, label) => {
+  hit: ([value], { label }) => {
     const modifier = formatModifier(parseInt(value))
 
     return (
@@ -52,9 +54,9 @@ export const TAGS = {
     )
   },
   hom: () => <ActionLabel>Hit or Miss</ActionLabel>,
-  item: (name, _, label) => label ?? name,
+  item: ([name, , label]) => label ?? name,
   m: () => <ActionLabel>Miss</ActionLabel>,
-  recharge: value => (
+  recharge: ([value]) => (
     <>
       (Recharge{' '}
       <DiceRoller formula="1d6">
@@ -64,9 +66,11 @@ export const TAGS = {
     </>
   ),
   sense: sense => sense,
-  skill: (skill: Skill) => skill,
-  spell: spell => titleCase(spell),
+  skill: ([skill]) => skill as Skill,
+  spell: ([spell]) => titleCase(spell),
   status: status => status,
   subheading: label => <ActionName subheading>{label}</ActionName>,
-  table: label => label
-} satisfies Readonly<Record<Tag, (...args: string[]) => ReactNode>>
+  table: ([label]) => label
+} satisfies Readonly<
+  Record<Tag, (args: string[], options?: TagOptions) => ReactNode>
+>

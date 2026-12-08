@@ -1,12 +1,15 @@
-import type {
-  DiceRollResult,
-  ExpressionRoll,
-  RollBase,
-  RollType
+import {
+  DiceRoller,
+  type DiceRollResult,
+  type ExpressionRoll,
+  type RollBase,
+  type RollType
 } from 'dice-roller-parser'
 import type { ReactNode } from 'react'
 
 import Die from './Die'
+
+const roller = new DiceRoller()
 
 const RENDERERS = {
   die: ({ value, ...rest }: DiceRollResult) => (
@@ -32,4 +35,10 @@ const RENDERERS = {
 
 export const renderRoll = (roll: RollBase) => {
   return RENDERERS[roll.type]?.(roll) ?? JSON.stringify(roll, null, 2)
+}
+
+export const rollDice = <T extends RollBase>(formula: string) => {
+  const input = roller.parse(formula)
+
+  return roller.rollParsed(input) as T
 }

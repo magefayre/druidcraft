@@ -58,7 +58,9 @@ describe('Tags', () => {
 
   describe('@damage', () => {
     it('should render as expected', async () => {
-      const { user } = render(<Tags label="Bite">{`{@damage 1d4 - 1}`}</Tags>)
+      const { rerender, user } = render(
+        <Tags label="Bite">{`{@damage 1d4 - 1}`}</Tags>
+      )
 
       const button = screen.getByRole('button', { name: '1d4 - 1' })
 
@@ -67,6 +69,14 @@ describe('Tags', () => {
       await user.click(button)
 
       expect(saveRoll).toHaveBeenCalledWith('1d4 - 1 Bite (damage)')
+
+      rerender(
+        <Tags label="Bite" spellLevel={5}>
+          {'{@damage 1d6 + 4 + summonSpellLevel}'}
+        </Tags>
+      )
+
+      // expect(screen.getByRole('button', { name: '1d4 - 1' })).toBeEnabled
     })
   })
 
