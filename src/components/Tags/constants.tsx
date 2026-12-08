@@ -24,7 +24,7 @@ export const TAGS = {
   condition: condition => condition,
   creature: creature => creature,
   damage: (formula: string, label: string) => (
-    <DiceRoller formula={formula} label={[label, '(damage'].join(' ')} />
+    <DiceRoller formula={formula} label={[label, '(damage)'].join(' ')} />
   ),
   dc: save => `DC ${save}`,
   dice: (formula: string) => <DiceRoller formula={formula} />,

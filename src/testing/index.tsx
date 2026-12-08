@@ -1,10 +1,6 @@
 import { render, type RenderOptions } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import React, {
-  type FC,
-  type ProviderExoticComponent,
-  type ReactNode
-} from 'react'
+import type { FC, ProviderExoticComponent, ReactNode } from 'react'
 
 export type RenderWithProvidersOptions = Omit<RenderOptions, 'wrapper'> & {}
 type ProviderProps = { provider: ProviderExoticComponent<object> }

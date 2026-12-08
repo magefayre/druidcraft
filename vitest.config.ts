@@ -5,7 +5,15 @@ export default defineConfig({
   plugins: [react()],
   resolve: { tsconfigPaths: true },
   test: {
-    coverage: { exclude: ['**/*.module.?(s)css'], provider: 'v8' },
+    coverage: {
+      exclude: [
+        '**/*.json',
+        '**/*.module.?(s)css',
+        '**/*.svg',
+        '**/testing/**'
+      ],
+      provider: 'v8'
+    },
     css: { modules: { classNameStrategy: 'non-scoped' } },
     environment: 'jsdom',
     globals: true,
