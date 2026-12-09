@@ -1,6 +1,5 @@
 import { titleCase } from 'title-case'
 
-import { rollDice } from '~components/Dice/utils'
 import {
   ABILITY_BASE,
   ALIGNMENTS,
@@ -25,61 +24,12 @@ import type {
   Damage,
   DamageDetails,
   DamageType,
-  Monster,
   Size,
   Source,
   Speed,
   Speeds,
   Spell
 } from '~types'
-
-export const formatAC = (ac: Monster['ac'], spellLevel?: number) => {
-  const { base, detailed } = ac.reduce(
-    (parsed, value) => {
-      const setBase = (value: string | number, details?: string[]) => {
-        if (parsed.base === undefined) {
-          parsed.base = value
-        } else {
-          details.unshift(`${value}`)
-        }
-
-        if (details?.length) {
-          parsed.detailed.push(details.join(' '))
-        }
-      }
-
-      if (typeof value === 'number') {
-        setBase(value)
-      }
-
-      if (typeof value !== 'number' && 'special' in value) {
-        const { groups: { ac, from } = {} } =
-          value.special.match(
-            /(?<ac>\d+)\s+\+ the level of the spell(?<from>.+)?/
-          ) ?? {}
-
-        if (spellLevel && ac) {
-          const total = rollDice([ac, spellLevel].join('+'))
-
-          setBase([total.value, from.trim()].filter(Boolean).join(' '))
-        } else {
-          setBase(value.special)
-        }
-      }
-
-      if (typeof value !== 'number' && 'ac' in value) {
-        setBase(value.ac, value.from ?? [value.condition])
-      }
-
-      return parsed
-    },
-    { base: undefined, detailed: [] }
-  )
-
-  return [base, detailed.length ? `(${detailed.join('; ')})` : undefined]
-    .filter(Boolean)
-    .join(' ')
-}
 
 export const formatAligment = (alignment?: CreatureDetails['alignment']) =>
   alignment

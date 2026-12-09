@@ -50,7 +50,6 @@ const CreatureList: FC<CreatureListProps> = ({
                 priority={index < 12}
                 rating={ratings ? rating?.[ratings] : undefined}
                 speedLimits={speedLimits}
-                spellLevel={spellLevel}
                 renderLink={props => (
                   <SmartLink
                     {...props}

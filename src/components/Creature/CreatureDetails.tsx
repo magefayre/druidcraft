@@ -4,11 +4,11 @@ import { titleCase } from 'title-case'
 
 import AbilityList from '~components/AbilityList'
 import ActionList from '~components/ActionList'
+import ArmorClass from '~components/ArmorClass'
 import DefinitionList, { Definition } from '~components/DefinitionList'
 import HitPoints from '~components/HitPoints'
-import Tags from '~components/Tags'
+import { SPELLS } from '~constants'
 import {
-  formatAC,
   formatCR,
   formatDamage,
   formatList,
@@ -66,7 +66,8 @@ const CreatureDetails: FC<CreatureDetailsProps> = ({
   size,
   skill,
   speed,
-  spellLevel,
+  spell,
+  spellLevel = SPELLS[spell]?.level,
   trait,
   type,
   vulnerable
@@ -96,7 +97,7 @@ const CreatureDetails: FC<CreatureDetailsProps> = ({
     <div className={styles.column}>
       <DefinitionList>
         <Definition term="Armor Class">
-          <Tags>{formatAC(ac, spellLevel)}</Tags>
+          <ArmorClass ac={ac} spellLevel={spellLevel} />
         </Definition>
         <Definition term="Hit Points">
           {'special' in hp ? (

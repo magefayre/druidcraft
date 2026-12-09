@@ -23,11 +23,13 @@ export const TAGS = {
   book: ([label]) => label,
   condition: condition => condition,
   creature: creature => creature,
-  damage: ([formula], { label }) => {
-    return (
-      <DiceRoller formula={formula} label={[label, '(damage)'].join(' ')} />
-    )
-  },
+  damage: ([formula], { label, spellLevel }) => (
+    <DiceRoller
+      formula={formula}
+      label={[label, '(damage)'].join(' ')}
+      spellLevel={spellLevel}
+    />
+  ),
   dc: ([save]) => `DC ${save}`,
   dice: ([formula]) => <DiceRoller formula={formula} />,
   filter: ([label]) => label,
@@ -53,6 +55,7 @@ export const TAGS = {
       </DiceRoller>
     )
   },
+  hitYourSpellAttack: () => 'your spell attack modifier',
   hom: () => <ActionLabel>Hit or Miss</ActionLabel>,
   item: ([name, , label]) => label ?? name,
   m: () => <ActionLabel>Miss</ActionLabel>,

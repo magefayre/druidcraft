@@ -142,6 +142,14 @@ describe('Tags', () => {
     })
   })
 
+  describe('@hitYourSpellAttack', () => {
+    it('should render as expected', () => {
+      render(<Tags>{`{@hitYourSpellAttack}`}</Tags>)
+
+      expect(screen.getByText('your spell attack modifier')).toBeVisible()
+    })
+  })
+
   describe('@hom', () => {
     it('should render as expected', () => {
       render(<Tags>{`{@hom}`}</Tags>)

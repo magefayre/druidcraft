@@ -33,6 +33,20 @@ const RENDERERS = {
   number: ({ value }) => value
 } as Readonly<Record<RollType, (roll: RollBase) => ReactNode>>
 
+const SPELL_LEVEL_REGEX = /summonSpellLevel/
+
+export const parseFormula = (
+  formula: string,
+  spellLevel: number,
+  regex = SPELL_LEVEL_REGEX
+) => {
+  if (spellLevel && regex.test(formula)) {
+    return formula.replace(regex, `${spellLevel}`)
+  }
+
+  return formula
+}
+
 export const renderRoll = (roll: RollBase) => {
   return RENDERERS[roll.type]?.(roll) ?? JSON.stringify(roll, null, 2)
 }

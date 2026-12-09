@@ -37,12 +37,12 @@ type CreatureBase = {
   name: string
   source: Source
   speed?: Speeds
+  spell?: string
 }
 
 export type Creature = CreatureBase & {
   features?: Features
   rating?: Partial<Record<RatingType, number>>
-  spell?: string
 }
 
 export type CreatureDetails = CreatureBase & {

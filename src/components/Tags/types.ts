@@ -13,6 +13,7 @@ export type Tag =
   | 'frequency'
   | 'h'
   | 'hit'
+  | 'hitYourSpellAttack'
   | 'hom'
   | 'item'
   | 'm'

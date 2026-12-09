@@ -7,6 +7,7 @@
   "ac": [{ "special": "12 + the level of the spell (natural armor)" }],
   "hp": { "special": "30 + 10 for each spell level above 3rd" },
   "speed": { "walk": 40 },
+  "spell": "Summon Fey",
   "ability": {
     "str": 13,
     "dex": 16,
