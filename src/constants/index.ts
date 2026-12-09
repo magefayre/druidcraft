@@ -53,6 +53,8 @@ export const RATINGS = {
   blue: 4
 } satisfies Readonly<Record<Rating, number>>
 
+export const RECHARGE = { max: 6 } as Readonly<Record<'max', number>>
+
 export const SEPARATOR = ':'
 
 export const SIZES = {

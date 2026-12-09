@@ -3,6 +3,7 @@ import { titleCase } from 'title-case'
 
 import { ActionLabel, ActionName } from '~components/ActionList'
 import { DiceRoller } from '~components/Dice'
+import { RECHARGE } from '~constants'
 import type { Skill } from '~types'
 import { formatModifier, formatRecharge } from '~utils/5etools'
 
@@ -50,7 +51,10 @@ export const TAGS = {
     const modifier = formatModifier(parseInt(value))
 
     return (
-      <DiceRoller formula={['1d20', modifier, label, '(to hit)'].join(' ')}>
+      <DiceRoller
+        formula={['1d20', modifier].join(' ')}
+        label={[label, '(to hit)'].join(' ')}
+      >
         {modifier}
       </DiceRoller>
     )
@@ -59,15 +63,24 @@ export const TAGS = {
   hom: () => <ActionLabel>Hit or Miss</ActionLabel>,
   item: ([name, , label]) => label ?? name,
   m: () => <ActionLabel>Miss</ActionLabel>,
-  recharge: ([value]) => (
-    <>
-      (Recharge{' '}
-      <DiceRoller formula="1d6">
-        {formatRecharge(!!value ? parseInt(value) : undefined)}
-      </DiceRoller>
-      )
-    </>
-  ),
+  recharge: ([value], { label }) => {
+    const target = !!value
+      ? Math.min(parseInt(value), RECHARGE.max)
+      : RECHARGE.max
+
+    return (
+      <>
+        (Recharge{' '}
+        <DiceRoller
+          formula={`1d6cf<${target}`}
+          label={[label, '(recharge)'].join(' ')}
+        >
+          {formatRecharge(target)}
+        </DiceRoller>
+        )
+      </>
+    )
+  },
   sense: sense => sense,
   skill: ([skill]) => skill as Skill,
   spell: ([spell]) => titleCase(spell),

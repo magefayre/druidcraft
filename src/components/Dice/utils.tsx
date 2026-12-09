@@ -47,9 +47,8 @@ export const parseFormula = (
   return formula
 }
 
-export const renderRoll = (roll: RollBase) => {
-  return RENDERERS[roll.type]?.(roll) ?? JSON.stringify(roll, null, 2)
-}
+export const renderRoll = (roll: RollBase) =>
+  RENDERERS[roll.type]?.(roll) ?? JSON.stringify(roll, null, 2)
 
 export const rollDice = <T extends RollBase>(formula: string) => {
   const input = roller.parse(formula)

@@ -10,6 +10,7 @@ import {
   LEVEL_SUFFIXES,
   LEVELS,
   PLURALS,
+  RECHARGE,
   SIZES,
   SPEEDS,
   SPELL_LEVELS,
@@ -82,7 +83,7 @@ export const formatPB = (level: number) =>
   formatModifier(Math.max(2, Math.floor((level - 1) / 4) + 2))
 
 export const formatRecharge = (value?: number) => {
-  return [value, 6].filter(Boolean).join('-')
+  return [...new Set([value, RECHARGE.max])].filter(Boolean).join('-')
 }
 
 export const formatSize = (size: Size) => SIZES[size]

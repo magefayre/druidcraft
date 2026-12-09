@@ -180,21 +180,29 @@ describe('Tags', () => {
 
   describe('@recharge', () => {
     it('should render as expected', async () => {
-      const { rerender, user } = render(<Tags>{`{@recharge}`}</Tags>)
+      const { rerender, user } = render(
+        <Tags label="Bite">{`{@recharge}`}</Tags>
+      )
 
       expect(screen.getByText(/Recharge/)).toBeVisible()
 
-      const button = screen.getByRole('button', { name: '6' })
+      let button = screen.getByRole('button', { name: '6' })
 
       expect(button).toBeEnabled()
 
       await user.click(button)
 
-      expect(saveRoll).toHaveBeenCalledWith('1d6')
+      expect(saveRoll).toHaveBeenCalledWith('1d6cf<6 Bite (recharge)')
 
-      rerender(<Tags>{`{@recharge 5}`}</Tags>)
+      rerender(<Tags label="Bite">{`{@recharge 5}`}</Tags>)
 
-      expect(screen.getByRole('button', { name: '5-6' })).toBeEnabled()
+      button = screen.getByRole('button', { name: '5-6' })
+
+      expect(button).toBeEnabled()
+
+      await user.click(button)
+
+      expect(saveRoll).toHaveBeenCalledWith('1d6cf<5 Bite (recharge)')
     })
   })
 

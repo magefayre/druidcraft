@@ -40,21 +40,25 @@ const ActionList: FC<Props> = ({ heading, actions, spellLevel }) => {
     <div className={styles.root}>
       <h2 className={styles.heading}>{heading}</h2>
       <List unstyled className={styles.list}>
-        {actions.map(({ name, entries }) => (
-          <li key={name}>
-            <ActionName>
-              <Tags>{name}</Tags>
-            </ActionName>
-            {entries.map((entry, index) => (
-              <Fragment key={[index, entry].join()}>
-                {index > 0 && <br />}
-                <Tags label={name} spellLevel={spellLevel}>
-                  {entry}
-                </Tags>
-              </Fragment>
-            ))}
-          </li>
-        ))}
+        {actions.map(({ name, entries }) => {
+          const label = name.replace(/\{[^{}]+\}/g, '')
+
+          return (
+            <li key={name}>
+              <ActionName>
+                <Tags label={label}>{name}</Tags>
+              </ActionName>
+              {entries.map((entry, index) => (
+                <Fragment key={[index, entry].join()}>
+                  {index > 0 && <br />}
+                  <Tags label={label} spellLevel={spellLevel}>
+                    {entry}
+                  </Tags>
+                </Fragment>
+              ))}
+            </li>
+          )
+        })}
       </List>
     </div>
   )

@@ -14,7 +14,8 @@ const Tags: FC<TagsProps> = ({ label, spellLevel, children }) => {
 
     return (
       <Fragment key={[index, match].join()}>
-        {TAGS[tag]?.(args.split('|'), { label, spellLevel }) ?? match}
+        {TAGS[tag]?.(args.split('|'), { label: label?.trim(), spellLevel }) ??
+          match}
       </Fragment>
     )
   })

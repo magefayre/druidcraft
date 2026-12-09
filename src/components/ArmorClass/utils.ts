@@ -25,7 +25,7 @@ export const formatAC = (ac: Monster['ac'], spellLevel?: number) => {
       if (typeof value !== 'number' && 'special' in value) {
         if (spellLevel && SPELL_LEVEL_REGEX.test(value.special)) {
           const { groups: { from } = {} } =
-            value.special.match(/(?<from>[^()]+)\)$/) ?? {}
+            value.special.match(/\((?<from>[^()]+)\)$/) ?? {}
 
           const ac = rollDice(
             parseFormula(value.special, spellLevel, SPELL_LEVEL_REGEX)
