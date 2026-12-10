@@ -1,4 +1,4 @@
-import type { RollBase } from 'dice-roller-parser'
+import type { DiceRollResult } from 'dice-roller-parser'
 import type { FC } from 'react'
 
 import Sprite from '~components/Sprite'
@@ -6,7 +6,7 @@ import Sprite from '~components/Sprite'
 import { ReactComponent as DiceSvg } from './dice.svg'
 import styles from './Die.module.scss'
 
-type Props = { count: RollBase; die: RollBase }
+type Props = Pick<DiceRollResult, 'count' | 'die'>
 
 const Die: FC<Props> = ({ count, die }) => {
   const id = `d${die.value}`

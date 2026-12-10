@@ -62,13 +62,13 @@ describe('Tags', () => {
         <Tags label="Bite">{`{@damage 1d4 - 1}`}</Tags>
       )
 
-      const button = screen.getByRole('button', { name: '1d4 - 1' })
+      let button = screen.getByRole('button', { name: '1d4 - 1' })
 
       expect(button).toBeEnabled()
 
       await user.click(button)
 
-      expect(saveRoll).toHaveBeenCalledWith('1d4 - 1 Bite (damage)')
+      expect(saveRoll).toHaveBeenLastCalledWith('1d4 - 1 Bite (damage)')
 
       rerender(
         <Tags label="Bite" spellLevel={5}>
@@ -76,7 +76,13 @@ describe('Tags', () => {
         </Tags>
       )
 
-      // expect(screen.getByRole('button', { name: '1d4 - 1' })).toBeEnabled
+      button = screen.getByRole('button', { name: '1d6 + 4 + 5' })
+
+      expect(button).toBeEnabled()
+
+      await user.click(button)
+
+      expect(saveRoll).toHaveBeenLastCalledWith('1d6 + 4 + 5 Bite (damage)')
     })
   })
 
@@ -138,7 +144,7 @@ describe('Tags', () => {
 
       await user.click(button)
 
-      expect(saveRoll).toHaveBeenCalledWith('1d20 +1 Bite (to hit)')
+      expect(saveRoll).toHaveBeenLastCalledWith('1d20cs20cf1+1 Bite (to hit)')
     })
   })
 
@@ -192,7 +198,7 @@ describe('Tags', () => {
 
       await user.click(button)
 
-      expect(saveRoll).toHaveBeenCalledWith('1d6cf<6 Bite (recharge)')
+      expect(saveRoll).toHaveBeenLastCalledWith('1d6cs>6cf<5 Bite (recharge)')
 
       rerender(<Tags label="Bite">{`{@recharge 5}`}</Tags>)
 
@@ -202,7 +208,7 @@ describe('Tags', () => {
 
       await user.click(button)
 
-      expect(saveRoll).toHaveBeenCalledWith('1d6cf<5 Bite (recharge)')
+      expect(saveRoll).toHaveBeenLastCalledWith('1d6cs>5cf<4 Bite (recharge)')
     })
   })
 

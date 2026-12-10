@@ -3,9 +3,8 @@ import { titleCase } from 'title-case'
 
 import { ActionLabel, ActionName } from '~components/ActionList'
 import { DiceRoller } from '~components/Dice'
-import { RECHARGE } from '~constants'
+import { d6Recharge, d20Critical } from '~components/Dice/formulas'
 import type { Skill } from '~types'
-import { formatModifier, formatRecharge } from '~utils/5etools'
 
 import type { Attack, Tag, TagOptions } from './types'
 
@@ -48,13 +47,10 @@ export const TAGS = {
   },
   h: () => <ActionLabel>Hit</ActionLabel>,
   hit: ([value], { label }) => {
-    const modifier = formatModifier(parseInt(value))
+    const { formula, modifier } = d20Critical(parseInt(value))
 
     return (
-      <DiceRoller
-        formula={['1d20', modifier].join(' ')}
-        label={[label, '(to hit)'].join(' ')}
-      >
+      <DiceRoller formula={formula} label={[label, '(to hit)'].join(' ')}>
         {modifier}
       </DiceRoller>
     )
@@ -64,18 +60,13 @@ export const TAGS = {
   item: ([name, , label]) => label ?? name,
   m: () => <ActionLabel>Miss</ActionLabel>,
   recharge: ([value], { label }) => {
-    const target = !!value
-      ? Math.min(parseInt(value), RECHARGE.max)
-      : RECHARGE.max
+    const { formula, recharge } = d6Recharge(value)
 
     return (
       <>
         (Recharge{' '}
-        <DiceRoller
-          formula={`1d6cf<${target}`}
-          label={[label, '(recharge)'].join(' ')}
-        >
-          {formatRecharge(target)}
+        <DiceRoller formula={formula} label={[label, '(recharge)'].join(' ')}>
+          {recharge}
         </DiceRoller>
         )
       </>

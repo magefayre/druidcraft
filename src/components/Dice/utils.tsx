@@ -8,15 +8,18 @@ import {
 import type { ReactNode } from 'react'
 
 import Die from './Die'
+import DieRoll from './DieRoll'
 
 const roller = new DiceRoller()
 
 const RENDERERS = {
-  die: ({ value, ...rest }: DiceRollResult) => (
-    <>
-      <Die {...rest} /> {value}
-    </>
-  ),
+  die: ({ count, die, rolls, value }: DiceRollResult) => {
+    return (
+      <>
+        <Die count={count} die={die} /> <DieRoll rolls={rolls} value={value} />
+      </>
+    )
+  },
   expressionroll: (roll: ExpressionRoll) => {
     const output = []
 
