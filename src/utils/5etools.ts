@@ -10,6 +10,7 @@ import {
   LEVEL_SUFFIXES,
   LEVELS,
   PLURALS,
+  RECHARGE,
   SIZES,
   SPEEDS,
   SPELL_LEVELS,
@@ -24,50 +25,12 @@ import type {
   Damage,
   DamageDetails,
   DamageType,
-  Monster,
   Size,
   Source,
   Speed,
   Speeds,
   Spell
 } from '~types'
-
-export const formatAC = (ac: Monster['ac']) => {
-  const { base, detailed } = ac.reduce(
-    (parsed, value) => {
-      const setBase = (value: string | number, details?: string[]) => {
-        if (parsed.base === undefined) {
-          parsed.base = value
-        } else {
-          details.unshift(`${value}`)
-        }
-
-        if (details?.length) {
-          parsed.detailed.push(details.join(' '))
-        }
-      }
-
-      if (typeof value === 'number') {
-        setBase(value)
-      }
-
-      if (typeof value !== 'number' && 'special' in value) {
-        setBase(value.special)
-      }
-
-      if (typeof value !== 'number' && 'ac' in value) {
-        setBase(value.ac, value.from ?? [value.condition])
-      }
-
-      return parsed
-    },
-    { base: undefined, detailed: [] }
-  )
-
-  return [base, detailed.length ? `(${detailed.join('; ')})` : undefined]
-    .filter(Boolean)
-    .join(' ')
-}
 
 export const formatAligment = (alignment?: CreatureDetails['alignment']) =>
   alignment
@@ -120,7 +83,7 @@ export const formatPB = (level: number) =>
   formatModifier(Math.max(2, Math.floor((level - 1) / 4) + 2))
 
 export const formatRecharge = (value?: number) => {
-  return [value, 6].filter(Boolean).join('-')
+  return [...new Set([value, RECHARGE.max])].filter(Boolean).join('-')
 }
 
 export const formatSize = (size: Size) => SIZES[size]
@@ -195,6 +158,7 @@ export const getSpellCR = (
   spell?: Spell,
   level?: number
 ): [number, string?] | undefined => {
+  if (typeof spell?.spell === 'boolean') return [undefined]
   if (typeof spell?.upcast === 'boolean' && level) return [level]
   if (typeof spell?.maxCR === 'boolean') return [spell?.level]
   if (typeof spell?.maxCR === 'object') {

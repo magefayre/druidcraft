@@ -131,6 +131,7 @@ const filterMonsters = (
       ac,
       hp,
       speed,
+      spell,
       ability: parseAbilities({ str, dex, con, int, wis, cha }),
       save: parseModifiers<Ability>(save),
       skill: parseModifiers<Skill>(skill),

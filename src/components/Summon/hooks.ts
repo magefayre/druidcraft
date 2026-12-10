@@ -74,9 +74,9 @@ export const useUpcasting = (spell?: Spell) =>
       !!spell?.upcast
         ? [
             EMPTY_OPTION,
-            ...getUpcastLevels(spell).map(level => ({
-              value: `${level}`,
-              label: formatSpellLevel(level)
+            ...getUpcastLevels(spell).map(value => ({
+              value,
+              label: formatSpellLevel(value)
             }))
           ]
         : undefined,

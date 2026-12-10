@@ -9,6 +9,7 @@
     "special": "50 + 10 for each spell level above 5th (the dragon has a number of Hit Dice [d10s] equal to the level of the spell)"
   },
   "speed": { "walk": 30, "fly": 60, "swim": 30 },
+  "spell": "Summon Draconic Spirit",
   "ability": {
     "str": 19,
     "dex": 14,

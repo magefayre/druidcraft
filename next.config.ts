@@ -3,6 +3,7 @@ import type { NextConfig } from 'next'
 import withPlugins from 'next-compose-plugins'
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   images: { formats: ['image/avif', 'image/webp'] },
   i18n: { locales: ['en'], defaultLocale: 'en' },
   poweredByHeader: false,

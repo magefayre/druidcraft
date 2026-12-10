@@ -12,7 +12,11 @@ import { formatCR, getSummonLimit } from '~utils/5etools'
 import { useMaxCR, useSpells, useSummons, useUpcasting } from './hooks'
 import type { SummonFormData, SummonProps } from './types'
 
-const defaults: SummonFormData = { sort: 'cr', spell: '', upcast: undefined }
+const defaults: SummonFormData = {
+  sort: 'cr',
+  spell: undefined,
+  upcast: undefined
+}
 
 const Summon: FC<SummonProps> = ({ creatures }) => {
   const [formData, setFormData] = useLocalStorage<SummonFormData>(
@@ -101,6 +105,7 @@ const Summon: FC<SummonProps> = ({ creatures }) => {
             return limit * multiplier
           }}
           ratings={rating}
+          spellLevel={selected?.upcast}
         />
       </Section>
     </>

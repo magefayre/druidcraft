@@ -6,7 +6,7 @@ import type { Action } from '~types'
 
 import styles from './ActionList.module.scss'
 
-type Props = { heading: string; actions?: Action[] }
+type Props = { heading: string; actions?: Action[]; spellLevel?: number }
 type LabelProps = PropsWithChildren<{ subheading?: boolean }>
 
 export const ActionLabel: FC<LabelProps> = ({ subheading, ...rest }) => {
@@ -33,26 +33,32 @@ export const ActionName: FC<LabelProps> = ({ subheading, ...rest }) => {
   )
 }
 
-const ActionList: FC<Props> = ({ heading, actions }) => {
+const ActionList: FC<Props> = ({ heading, actions, spellLevel }) => {
   if (!actions?.length) return null
 
   return (
     <div className={styles.root}>
       <h2 className={styles.heading}>{heading}</h2>
       <List unstyled className={styles.list}>
-        {actions.map(({ name, entries }) => (
-          <li key={name}>
-            <ActionName>
-              <Tags>{name}</Tags>
-            </ActionName>
-            {entries.map((entry, index) => (
-              <Fragment key={[index, entry].join()}>
-                {index > 0 && <br />}
-                <Tags label={name}>{entry}</Tags>
-              </Fragment>
-            ))}
-          </li>
-        ))}
+        {actions.map(({ name, entries }) => {
+          const label = name.replace(/\{[^{}]+\}/g, '')
+
+          return (
+            <li key={name}>
+              <ActionName>
+                <Tags label={label}>{name}</Tags>
+              </ActionName>
+              {entries.map((entry, index) => (
+                <Fragment key={[index, entry].join()}>
+                  {index > 0 && <br />}
+                  <Tags label={label} spellLevel={spellLevel}>
+                    {entry}
+                  </Tags>
+                </Fragment>
+              ))}
+            </li>
+          )
+        })}
       </List>
     </div>
   )

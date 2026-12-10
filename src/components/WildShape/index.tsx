@@ -25,7 +25,7 @@ const defaults: WildShapeFormData = {
   circleForms: false,
   sort: 'cr',
   source: [],
-  speed: ''
+  speed: undefined
 }
 
 const WildShape: FC<WildShapeProps> = ({ creatures }) => {
