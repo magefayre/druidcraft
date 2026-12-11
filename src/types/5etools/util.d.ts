@@ -12690,7 +12690,7 @@ export type Entry =
           style?: "inset" | "narrow";
           slotSize?: "120" | "200" | "360" | "600" | "800" | "1000";
           collapsed?: true;
-          tag: "subclass";
+          tag: "subclass" | "subclassFluff";
           shortName: string;
           className: string;
           classSource: string;
