@@ -5,9 +5,9 @@ __metadata:
   version: 10
   cacheKey: 10c0
 
-"5etools-utils@npm:0.17.44":
-  version: 0.17.44
-  resolution: "5etools-utils@npm:0.17.44"
+"5etools-utils@npm:0.17.46":
+  version: 0.17.46
+  resolution: "5etools-utils@npm:0.17.46"
   dependencies:
     "@eslint/js": "npm:^10.0.1"
     ajv: "npm:^8.20.0"
@@ -37,7 +37,7 @@ __metadata:
     test-json-brew: bin/test-json-brew.js
     test-json-ua: bin/test-json-ua.js
     vet-eslint: bin/lint-js.js
-  checksum: 10c0/d6e8fa77e4cfd4114176bf2509241661e39f137c97fdaa113c4148e7a6aaa539c1b6f77e3e4b90b2c2d52aee228d251694258c4fe32f21884aba96e27a2136ec
+  checksum: 10c0/a9b4e098b64c324bfa7d3e5806d49477334ad99c5985d58773be861a8027b05cbb8f05631c224c2fb820f9b2810217413f68b52021c520a88c71e762e572952f
   languageName: node
   linkType: hard
 
@@ -3090,7 +3090,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@magefayre/druidcraft@workspace:."
   dependencies:
-    5etools-utils: "npm:0.17.44"
+    5etools-utils: "npm:0.17.46"
     "@commitlint/cli": "npm:21.3.0"
     "@newhighsco/browserslist-config": "npm:3.0.1"
     "@newhighsco/chipset": "npm:7.5.7"
