@@ -1,3 +1,9 @@
+## [1.20.41](https://github.com/magefayre/druidcraft/compare/v1.20.40...v1.20.41) (2026-12-11)
+
+### Bug Fixes
+
+* **deps:** update dependency postcss to v8.5.35 ([#588](https://github.com/magefayre/druidcraft/issues/588)) ([65507b2](https://github.com/magefayre/druidcraft/commit/65507b2eb001f488b5cf15e40f60bcd9f60fd2b3))
+
 ## [1.20.40](https://github.com/magefayre/druidcraft/compare/v1.20.39...v1.20.40) (2026-12-09)
 
 ### Bug Fixes
