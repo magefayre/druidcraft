@@ -1,3 +1,9 @@
+## [1.20.42](https://github.com/magefayre/druidcraft/compare/v1.20.41...v1.20.42) (2026-12-16)
+
+### Bug Fixes
+
+* **deps:** update dependency @newhighsco/chipset to v7.5.8 ([#597](https://github.com/magefayre/druidcraft/issues/597)) ([03602c3](https://github.com/magefayre/druidcraft/commit/03602c3b0dc07d2792906e3e9817ffacbbb7f6db))
+
 ## [1.20.41](https://github.com/magefayre/druidcraft/compare/v1.20.40...v1.20.41) (2026-12-11)
 
 ### Bug Fixes
