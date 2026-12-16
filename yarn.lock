@@ -3100,7 +3100,7 @@ __metadata:
     "@newhighsco/lint-staged-config": "npm:1.1.4"
     "@newhighsco/next-plugin-svgr": "npm:3.0.176"
     "@newhighsco/postcss-config": "npm:4.0.93"
-    "@newhighsco/press-start": "npm:2.9.11"
+    "@newhighsco/press-start": "npm:2.9.12"
     "@newhighsco/prettier-config": "npm:2.3.19"
     "@newhighsco/release-config": "npm:1.5.12"
     "@newhighsco/stylelint-config": "npm:5.0.0"
@@ -3155,22 +3155,6 @@ __metadata:
   dependencies:
     browserslist-config-baseline: "npm:0.5.0"
   checksum: 10c0/7349ccf4756c19a98aedd2b3620cf457fdb4f2b95e74089a608d606d03d90ecf39e5d0f4626f29b3f962dbc3432ee9245fe4cd769a9cceb8f015f90ffb78aa89
-  languageName: node
-  linkType: hard
-
-"@newhighsco/chipset@npm:7.5.7":
-  version: 7.5.7
-  resolution: "@newhighsco/chipset@npm:7.5.7"
-  dependencies:
-    "@dr.pogodin/react-themes": "npm:1.11.0"
-    "@iconify/react": "npm:6.0.5"
-    classnames: "npm:2.5.1"
-    react-device-detect: "npm:2.2.3"
-    url-join: "npm:6.0.0"
-  peerDependencies:
-    react: ^19
-    react-dom: ^19
-  checksum: 10c0/b8af9381582cef9ee0544ac9ae4a158988bf846ceb5f9c14211e879e18f4ae303ea13ad0a1d8c37dcf960d861c3a4d2bbfd5b85b44088af9ca1aba9ac817c078
   languageName: node
   linkType: hard
 
@@ -3280,15 +3264,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@newhighsco/press-start@npm:2.9.11":
-  version: 2.9.11
-  resolution: "@newhighsco/press-start@npm:2.9.11"
+"@newhighsco/press-start@npm:2.9.12":
+  version: 2.9.12
+  resolution: "@newhighsco/press-start@npm:2.9.12"
   dependencies:
-    "@newhighsco/chipset": "npm:7.5.7"
+    "@newhighsco/chipset": "npm:7.5.8"
     next-seo: "npm:6.8.0"
   peerDependencies:
     next: ^16
-  checksum: 10c0/d45d74a06d00f8d40975fa88f4bacf4b7e14d92f5a091f4ebe174763d13d365dcab95d34689549db136e63655caa0b83fc84b71d606aea6039e5cfde7529b291
+  checksum: 10c0/6d43c16123c03c3679ea58cfc82c65de8a6aba1529aaf1dee5fef644078095d9c2e51a3de59fdd2593520e969c3b044d8727936073ca6af89c349d340e304e86
   languageName: node
   linkType: hard
 
@@ -14674,13 +14658,6 @@ __metadata:
   dependencies:
     punycode: "npm:^2.1.0"
   checksum: 10c0/4ef57b45aa820d7ac6496e9208559986c665e49447cb072744c13b66925a362d96dd5a46c4530a6b8e203e5db5fe849369444440cb22ecfc26c679359e5dfa3c
-  languageName: node
-  linkType: hard
-
-"url-join@npm:6.0.0":
-  version: 6.0.0
-  resolution: "url-join@npm:6.0.0"
-  checksum: 10c0/671c8501119b632e3ed3e84afe7fa2e21f558069ad287261a20be5d42add9387dfa1960e9e841e123ed6887e0774b8f1508c94643815670c4e05c5d0d9eeea17
   languageName: node
   linkType: hard
 
