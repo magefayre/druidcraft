@@ -1,3 +1,9 @@
+## [1.20.46](https://github.com/magefayre/druidcraft/compare/v1.20.45...v1.20.46) (2026-12-17)
+
+### Bug Fixes
+
+* **deps:** update dependency next to v16.5.3 ([#601](https://github.com/magefayre/druidcraft/issues/601)) ([8247e61](https://github.com/magefayre/druidcraft/commit/8247e61a7dcbb3b6b6803949cf4c501d8507a493))
+
 ## [1.20.45](https://github.com/magefayre/druidcraft/compare/v1.20.44...v1.20.45) (2026-12-17)
 
 ### Bug Fixes
