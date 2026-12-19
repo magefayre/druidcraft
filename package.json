@@ -80,7 +80,7 @@
     "@newhighsco/lint-staged-config": "1.1.4",
     "@newhighsco/postcss-config": "4.0.93",
     "@newhighsco/prettier-config": "2.3.19",
-    "@newhighsco/release-config": "1.5.12",
+    "@newhighsco/release-config": "1.5.16",
     "@newhighsco/stylelint-config": "5.0.0",
     "@newhighsco/svgr-config": "1.0.0",
     "@newhighsco/ts-config": "1.2.3",
@@ -110,9 +110,6 @@
     "vite": "8.4.4",
     "vitest": "5.1.2",
     "yargs": "18.2.1"
-  },
-  "resolutions": {
-    "conventional-changelog-conventionalcommits": "9.3.1"
   },
   "browserslist": [
     "extends @newhighsco/browserslist-config"
