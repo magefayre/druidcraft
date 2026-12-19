@@ -1,3 +1,9 @@
+## [1.20.47](https://github.com/magefayre/druidcraft/compare/v1.20.46...v1.20.47) (2026-12-19)
+
+### Bug Fixes
+
+* **deps:** update dependency sass to v2.2.0 ([#604](https://github.com/magefayre/druidcraft/issues/604)) ([93b569e](https://github.com/magefayre/druidcraft/commit/93b569e3f6e40a2040ee116bb0378c40bac3a0eb))
+
 ## [1.20.46](https://github.com/magefayre/druidcraft/compare/v1.20.45...v1.20.46) (2026-12-17)
 
 ### Bug Fixes
