@@ -1,3 +1,9 @@
+## [1.20.49](https://github.com/magefayre/druidcraft/compare/v1.20.48...v1.20.49) (2026-12-21)
+
+### Bug Fixes
+
+* **deps:** update dependency @newhighsco/press-start to v2.11.1 ([#612](https://github.com/magefayre/druidcraft/issues/612)) ([f5c5dc0](https://github.com/magefayre/druidcraft/commit/f5c5dc07e4cb13e4493bb0ed9d39551d83dfc499))
+
 ## [1.20.48](https://github.com/magefayre/druidcraft/compare/v1.20.47...v1.20.48) (2026-12-21)
 
 ### Bug Fixes
