@@ -84,14 +84,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@apidevtools/json-schema-ref-parser@npm:^11.9.3":
-  version: 11.9.3
-  resolution: "@apidevtools/json-schema-ref-parser@npm:11.9.3"
+"@apidevtools/json-schema-ref-parser@npm:^16.0.2":
+  version: 16.1.9
+  resolution: "@apidevtools/json-schema-ref-parser@npm:16.1.9"
   dependencies:
-    "@jsdevtools/ono": "npm:^7.1.3"
-    "@types/json-schema": "npm:^7.0.15"
-    js-yaml: "npm:^4.1.0"
-  checksum: 10c0/5745813b3d964279f387677b7a903ba6634cdeaf879ff3a331a694392cbc923763f398506df190be114f2574b8b570baab3e367c2194bb35f50147ff6cf27d7a
+    js-yaml: "npm:^5.6.0"
+  peerDependencies:
+    "@types/json-schema": ^7.0.15
+  checksum: 10c0/7f45f7ac924b5ede83865b4f6345b7cb660885b0db5e3c7446bc166adeaa8126662b9be091d4d68197daa275d567103632f7e5caaaecda24a91652180370f137
   languageName: node
   linkType: hard
 
@@ -3058,13 +3058,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jsdevtools/ono@npm:^7.1.3":
-  version: 7.1.3
-  resolution: "@jsdevtools/ono@npm:7.1.3"
-  checksum: 10c0/a9f7e3e8e3bc315a34959934a5e2f874c423cf4eae64377d3fc9de0400ed9f36cb5fd5ebce3300d2e8f4085f557c4a8b591427a583729a87841fda46e6c216b9
-  languageName: node
-  linkType: hard
-
 "@keyv/bigmap@npm:^1.3.1":
   version: 1.3.1
   resolution: "@keyv/bigmap@npm:1.3.1"
@@ -3138,7 +3131,7 @@ __metadata:
     htmlparser2: "npm:12.0.0"
     husky: "npm:9.1.7"
     jsdom: "npm:31.3.0"
-    json-schema-to-typescript: "npm:16.0.0"
+    json-schema-to-typescript: "npm:17.0.2"
     lint-staged: "npm:17.7.1"
     next: "npm:16.5.3"
     next-sitemap: "npm:4.2.3"
@@ -8933,14 +8926,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"js-yaml@npm:^5.2.3, js-yaml@npm:^5.4.1":
-  version: 5.5.0
-  resolution: "js-yaml@npm:5.5.0"
+"js-yaml@npm:^5.4.1, js-yaml@npm:^5.6.0":
+  version: 5.6.1
+  resolution: "js-yaml@npm:5.6.1"
   dependencies:
     argparse: "npm:^3.0.3"
   bin:
     js-yaml: bin/js-yaml.mjs
-  checksum: 10c0/311619f44dd788657e9b81d4b5c60ff367441f364045e3796bc604a41f25819852748fb173ae82f2553d53cb609d7fdb79e0a74148892cb2c085eebe91839b53
+  checksum: 10c0/6b73683797aa43b6cc2aacbf6ab1fb1e3e59d9731ebf83d516921ccb2c5b05f19d4ccd296be8b2d3a70d517182cf68acb69a995bc1925cdf284442b16da36fc9
   languageName: node
   linkType: hard
 
@@ -9013,21 +9006,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"json-schema-to-typescript@npm:16.0.0":
-  version: 16.0.0
-  resolution: "json-schema-to-typescript@npm:16.0.0"
+"json-schema-to-typescript@npm:17.0.2":
+  version: 17.0.2
+  resolution: "json-schema-to-typescript@npm:17.0.2"
   dependencies:
-    "@apidevtools/json-schema-ref-parser": "npm:^11.9.3"
+    "@apidevtools/json-schema-ref-parser": "npm:^16.0.2"
     "@types/json-schema": "npm:^7.0.15"
     "@types/lodash": "npm:^4.17.25"
-    js-yaml: "npm:^5.2.3"
+    js-yaml: "npm:^5.4.1"
     lodash: "npm:^4.18.1"
     minimist: "npm:^1.2.8"
     prettier: "npm:^3.9.6"
     tinyglobby: "npm:^0.2.17"
   bin:
     json2ts: dist/src/cli.js
-  checksum: 10c0/a19f849774e5386de86fe97e6a0c1a25e275e4341c47109dc42a65e31d4bef981c782f03d43baa05c7bcd15d9176826c4438e408be9bde180ee947adde71171a
+  checksum: 10c0/dd07afce128093a877b3883eada717f0718bae740fd7a4c61fd0d63827e4a29b28cd6277ca1a69479e7d0bdaa3758a31ec9dc2b9d72dc95a869604eea31a8bb6
   languageName: node
   linkType: hard
 
