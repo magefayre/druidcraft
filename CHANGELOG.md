@@ -1,3 +1,9 @@
+## [1.20.51](https://github.com/magefayre/druidcraft/compare/v1.20.50...v1.20.51) (2026-12-27)
+
+### Bug Fixes
+
+* **deps:** update dependency 5etools-mirror-3/5etools-2014-src to v1.221.12 ([#617](https://github.com/magefayre/druidcraft/issues/617)) ([349a627](https://github.com/magefayre/druidcraft/commit/349a627706208aa160d844a8ec1e21df671b4c54))
+
 ## [1.20.50](https://github.com/magefayre/druidcraft/compare/v1.20.49...v1.20.50) (2026-12-22)
 
 ### Bug Fixes
