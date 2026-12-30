@@ -12,7 +12,7 @@ export type Util = unknown
 /**
  * @minItems 1
  */
-export type MetaDependenciesArray = [string, ...string[]]
+export type MetaDependenciesArray = string[]
 /**
  * An array of keys that are copied from within the current document. e.g. "item", "monsterFluff", "background" etc.
  *
@@ -20,150 +20,77 @@ export type MetaDependenciesArray = [string, ...string[]]
  *
  * Items: This is the list of props for which there is a `_copy` implementation. `_copy` may not be declared for props other than these.
  */
-export type InternalCopies = [
-  (
-    | 'monster'
-    | 'monsterFluff'
-    | 'monsterTemplate'
-    | 'legendaryGroup'
-    | 'class'
-    | 'classFluff'
-    | 'subclass'
-    | 'subclassFluff'
-    | 'classFeature'
-    | 'subclassFeature'
-    | 'spell'
-    | 'spellFluff'
-    | 'action'
-    | 'item'
-    | 'itemGroup'
-    | 'baseitem'
-    | 'itemProperty'
-    | 'itemType'
-    | 'itemMastery'
-    | 'magicvariant'
-    | 'itemFluff'
-    | 'background'
-    | 'backgroundFluff'
-    | 'charoption'
-    | 'charoptionFluff'
-    | 'condition'
-    | 'conditionFluff'
-    | 'disease'
-    | 'diseaseFluff'
-    | 'status'
-    | 'statusFluff'
-    | 'cult'
-    | 'boon'
-    | 'deity'
-    | 'feat'
-    | 'featFluff'
-    | 'language'
-    | 'languageFluff'
-    | 'object'
-    | 'objectFluff'
-    | 'optionalfeature'
-    | 'optionalfeatureFluff'
-    | 'psionic'
-    | 'race'
-    | 'raceFeature'
-    | 'subrace'
-    | 'raceFluff'
-    | 'reward'
-    | 'recipe'
-    | 'recipeFluff'
-    | 'rewardFluff'
-    | 'table'
-    | 'trap'
-    | 'trapFluff'
-    | 'hazard'
-    | 'hazardFluff'
-    | 'variantrule'
-    | 'vehicle'
-    | 'vehicleUpgrade'
-    | 'vehicleFluff'
-    | 'skill'
-    | 'sense'
-    | 'deck'
-    | 'card'
-    | 'facility'
-    | 'facilityFluff'
-    | 'encounterShape'
-    | 'crochetPattern'
-    | 'crochetPatternFluff'
-  ),
-  ...(
-    | 'monster'
-    | 'monsterFluff'
-    | 'monsterTemplate'
-    | 'legendaryGroup'
-    | 'class'
-    | 'classFluff'
-    | 'subclass'
-    | 'subclassFluff'
-    | 'classFeature'
-    | 'subclassFeature'
-    | 'spell'
-    | 'spellFluff'
-    | 'action'
-    | 'item'
-    | 'itemGroup'
-    | 'baseitem'
-    | 'itemProperty'
-    | 'itemType'
-    | 'itemMastery'
-    | 'magicvariant'
-    | 'itemFluff'
-    | 'background'
-    | 'backgroundFluff'
-    | 'charoption'
-    | 'charoptionFluff'
-    | 'condition'
-    | 'conditionFluff'
-    | 'disease'
-    | 'diseaseFluff'
-    | 'status'
-    | 'statusFluff'
-    | 'cult'
-    | 'boon'
-    | 'deity'
-    | 'feat'
-    | 'featFluff'
-    | 'language'
-    | 'languageFluff'
-    | 'object'
-    | 'objectFluff'
-    | 'optionalfeature'
-    | 'optionalfeatureFluff'
-    | 'psionic'
-    | 'race'
-    | 'raceFeature'
-    | 'subrace'
-    | 'raceFluff'
-    | 'reward'
-    | 'recipe'
-    | 'recipeFluff'
-    | 'rewardFluff'
-    | 'table'
-    | 'trap'
-    | 'trapFluff'
-    | 'hazard'
-    | 'hazardFluff'
-    | 'variantrule'
-    | 'vehicle'
-    | 'vehicleUpgrade'
-    | 'vehicleFluff'
-    | 'skill'
-    | 'sense'
-    | 'deck'
-    | 'card'
-    | 'facility'
-    | 'facilityFluff'
-    | 'encounterShape'
-    | 'crochetPattern'
-    | 'crochetPatternFluff'
-  )[]
-]
+export type InternalCopies = (
+  | 'monster'
+  | 'monsterFluff'
+  | 'monsterTemplate'
+  | 'legendaryGroup'
+  | 'class'
+  | 'classFluff'
+  | 'subclass'
+  | 'subclassFluff'
+  | 'classFeature'
+  | 'subclassFeature'
+  | 'spell'
+  | 'spellFluff'
+  | 'action'
+  | 'item'
+  | 'itemGroup'
+  | 'baseitem'
+  | 'itemProperty'
+  | 'itemType'
+  | 'itemMastery'
+  | 'magicvariant'
+  | 'itemFluff'
+  | 'background'
+  | 'backgroundFluff'
+  | 'charoption'
+  | 'charoptionFluff'
+  | 'condition'
+  | 'conditionFluff'
+  | 'disease'
+  | 'diseaseFluff'
+  | 'status'
+  | 'statusFluff'
+  | 'cult'
+  | 'boon'
+  | 'deity'
+  | 'feat'
+  | 'featFluff'
+  | 'language'
+  | 'languageFluff'
+  | 'object'
+  | 'objectFluff'
+  | 'optionalfeature'
+  | 'optionalfeatureFluff'
+  | 'psionic'
+  | 'race'
+  | 'raceFeature'
+  | 'subrace'
+  | 'raceFluff'
+  | 'reward'
+  | 'recipe'
+  | 'recipeFluff'
+  | 'rewardFluff'
+  | 'table'
+  | 'trap'
+  | 'trapFluff'
+  | 'hazard'
+  | 'hazardFluff'
+  | 'variantrule'
+  | 'vehicle'
+  | 'vehicleUpgrade'
+  | 'vehicleFluff'
+  | 'skill'
+  | 'sense'
+  | 'deck'
+  | 'card'
+  | 'facility'
+  | 'facilityFluff'
+  | 'encounterShape'
+  | 'crochetPattern'
+  | 'crochetPatternFluff'
+)[]
 /**
  * "uri-reference" is unsuitable for brew, as it requires URL-encoding "'" (see: https://www.ietf.org/rfc/rfc3986.txt)
  */
@@ -178,7 +105,7 @@ export type Source = _SourceString
  */
 export type CorpusId = _SourceString
 export type SourceJson =
-  | string
+  | (string & {})
   /**
    * A dump of homebrew "legacy" sources, which are below the required character count.
    */
@@ -703,17 +630,17 @@ export type Page = string | number
  *
  * @minItems 1
  */
-export type OtherSources = [{source: string; page?: Page}, ...{source: string; page?: Page}[]]
+export type OtherSources = {source: Source; page?: Page}[]
 /**
  * Sources which reference this entity (e.g. in bold text).
  *
  * @minItems 1
  */
-export type ReferenceSources = [string, ...string[]]
+export type ReferenceSources = Source[]
 /**
  * @minItems 1
  */
-export type AdditionalSources = [{source: string; page?: Page}, ...{source: string; page?: Page}[]]
+export type AdditionalSources = {source: Source; page?: Page}[]
 export type Alias = string[]
 /**
  * A group name, indexed by page search. E.g. searching "Lycanthrope" would otherwise fail to find anything.
@@ -724,46 +651,25 @@ export type Group = null | string[]
 /**
  * @minItems 1
  */
-export type ReprintedAs = [
-  (
-    | string
-    | {
-        /**
-         * A UID, e.g. "longsword|phb"
-         */
-        uid: string
-        /**
-         * A tag used in the renderer, e.g. "creature"
-         */
-        tag?: string
-        /**
-         * A context-sensitive behaviour hint. Generally, entities marked with `"edition": "one"` will not be modified (as they are assumed to be up-to-date) prior to display/use, and entities lacking an `"edition"` or using `"edition": "classic"` may be modified to better suit modern rules. For example:
-         * - Classes/subclasses: an edition mismatch between class and subclass will prompt the renderer to add a note that the subclass is from a different game edition, and that feature levels may have to be adjusted accordingly (notably, when rendering synthetic subclass copies)
-         * - Plutonium, when using the "Modern (2024)" rules version: non-"one" species will be stripped of their ability scores; non-"one" backgrounds will gain extra ability scores; etc.
-         */
-        edition?: 'classic' | 'one'
-      }
-  ),
-  ...(
-    | string
-    | {
-        /**
-         * A UID, e.g. "longsword|phb"
-         */
-        uid: string
-        /**
-         * A tag used in the renderer, e.g. "creature"
-         */
-        tag?: string
-        /**
-         * A context-sensitive behaviour hint. Generally, entities marked with `"edition": "one"` will not be modified (as they are assumed to be up-to-date) prior to display/use, and entities lacking an `"edition"` or using `"edition": "classic"` may be modified to better suit modern rules. For example:
-         * - Classes/subclasses: an edition mismatch between class and subclass will prompt the renderer to add a note that the subclass is from a different game edition, and that feature levels may have to be adjusted accordingly (notably, when rendering synthetic subclass copies)
-         * - Plutonium, when using the "Modern (2024)" rules version: non-"one" species will be stripped of their ability scores; non-"one" backgrounds will gain extra ability scores; etc.
-         */
-        edition?: 'classic' | 'one'
-      }
-  )[]
-]
+export type ReprintedAs = (
+  | string
+  | {
+      /**
+       * A UID, e.g. "longsword|phb"
+       */
+      uid: string
+      /**
+       * A tag used in the renderer, e.g. "creature"
+       */
+      tag?: string
+      /**
+       * A context-sensitive behaviour hint. Generally, entities marked with `"edition": "one"` will not be modified (as they are assumed to be up-to-date) prior to display/use, and entities lacking an `"edition"` or using `"edition": "classic"` may be modified to better suit modern rules. For example:
+       * - Classes/subclasses: an edition mismatch between class and subclass will prompt the renderer to add a note that the subclass is from a different game edition, and that feature levels may have to be adjusted accordingly (notably, when rendering synthetic subclass copies)
+       * - Plutonium, when using the "Modern (2024)" rules version: non-"one" species will be stripped of their ability scores; non-"one" backgrounds will gain extra ability scores; etc.
+       */
+      edition?: 'classic' | 'one'
+    }
+)[]
 /**
  * Prefer "reprintedAs", where available.
  */
@@ -844,84 +750,44 @@ export type LanguageNameLower =
 /**
  * @minItems 1
  */
-export type LanguageProficiencies = [
-  {
-    any?: number
-    anyStandard?: number
-    anyExotic?: number
-    anyRare?: number
-    abyssal?: true
-    celestial?: true
-    common?: true
-    'common sign language'?: true
-    'deep speech'?: true
-    draconic?: true
-    infernal?: true
-    gith?: true
-    gnomish?: true
-    goblin?: true
-    halfling?: true
-    orc?: true
-    primordial?: true
-    aquan?: true
-    auran?: true
-    ignan?: true
-    terran?: true
-    sylvan?: true
-    undercommon?: true
-    dwarvish?: true
-    elvish?: true
-    giant?: true
-    other?: true
-    druidic?: true
-    "thieves' cant"?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [LanguageNameLower, LanguageNameLower, ...LanguageNameLower[]]
-      count?: number
-    }
-  },
-  ...{
-    any?: number
-    anyStandard?: number
-    anyExotic?: number
-    anyRare?: number
-    abyssal?: true
-    celestial?: true
-    common?: true
-    'common sign language'?: true
-    'deep speech'?: true
-    draconic?: true
-    infernal?: true
-    gith?: true
-    gnomish?: true
-    goblin?: true
-    halfling?: true
-    orc?: true
-    primordial?: true
-    aquan?: true
-    auran?: true
-    ignan?: true
-    terran?: true
-    sylvan?: true
-    undercommon?: true
-    dwarvish?: true
-    elvish?: true
-    giant?: true
-    other?: true
-    druidic?: true
-    "thieves' cant"?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [LanguageNameLower, LanguageNameLower, ...LanguageNameLower[]]
-      count?: number
-    }
-  }[]
-]
+export type LanguageProficiencies = {
+  any?: number
+  anyStandard?: number
+  anyExotic?: number
+  anyRare?: number
+  abyssal?: true
+  celestial?: true
+  common?: true
+  'common sign language'?: true
+  'deep speech'?: true
+  draconic?: true
+  infernal?: true
+  gith?: true
+  gnomish?: true
+  goblin?: true
+  halfling?: true
+  orc?: true
+  primordial?: true
+  aquan?: true
+  auran?: true
+  ignan?: true
+  terran?: true
+  sylvan?: true
+  undercommon?: true
+  dwarvish?: true
+  elvish?: true
+  giant?: true
+  other?: true
+  druidic?: true
+  "thieves' cant"?: true
+  choose?: {
+    /**
+     * @minItems 2
+     */
+    from: LanguageNameLower[]
+    count?: number
+  }
+}[]
 export type ToolNameLower =
   | "artisan's tools"
   | "alchemist's supplies"
@@ -971,132 +837,64 @@ export type ToolNameLower =
 /**
  * @minItems 1
  */
-export type ToolProficiencies = [
-  {
-    any?: number
-    anyArtisansTool?: number
-    "artisan's tools"?: true
-    "alchemist's supplies"?: true
-    "brewer's supplies"?: true
-    "calligrapher's supplies"?: true
-    "carpenter's tools"?: true
-    "cartographer's tools"?: true
-    "cobbler's tools"?: true
-    "cook's utensils"?: true
-    "glassblower's tools"?: true
-    "jeweler's tools"?: true
-    "leatherworker's tools"?: true
-    "mason's tools"?: true
-    "painter's supplies"?: true
-    "potter's tools"?: true
-    "smith's tools"?: true
-    "tinker's tools"?: true
-    "weaver's tools"?: true
-    "woodcarver's tools"?: true
-    'disguise kit'?: true
-    'forgery kit'?: true
-    anyGamingSet?: number
-    'gaming set'?: true
-    'dragonchess set'?: true
-    'dice set'?: true
-    'three-dragon ante set'?: true
-    'playing card set'?: true
-    'herbalism kit'?: true
-    anyMusicalInstrument?: number
-    'musical instrument'?: true
-    bagpipes?: true
-    drum?: true
-    dulcimer?: true
-    flute?: true
-    horn?: true
-    lute?: true
-    lyre?: true
-    'pan flute'?: true
-    shawm?: true
-    viol?: true
-    "navigator's tools"?: true
-    "thieves' tools"?: true
-    "poisoner's kit"?: true
-    vehicles?: true
-    'vehicles (air)'?: true
-    'vehicles (land)'?: true
-    'vehicles (water)'?: true
-    'vehicles (space)'?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [
-        ToolNameLower | ('anyArtisansTool' | 'anyMusicalInstrument'),
-        ToolNameLower | ('anyArtisansTool' | 'anyMusicalInstrument'),
-        ...(ToolNameLower | ('anyArtisansTool' | 'anyMusicalInstrument'))[]
-      ]
-      count?: number
-    }
-  },
-  ...{
-    any?: number
-    anyArtisansTool?: number
-    "artisan's tools"?: true
-    "alchemist's supplies"?: true
-    "brewer's supplies"?: true
-    "calligrapher's supplies"?: true
-    "carpenter's tools"?: true
-    "cartographer's tools"?: true
-    "cobbler's tools"?: true
-    "cook's utensils"?: true
-    "glassblower's tools"?: true
-    "jeweler's tools"?: true
-    "leatherworker's tools"?: true
-    "mason's tools"?: true
-    "painter's supplies"?: true
-    "potter's tools"?: true
-    "smith's tools"?: true
-    "tinker's tools"?: true
-    "weaver's tools"?: true
-    "woodcarver's tools"?: true
-    'disguise kit'?: true
-    'forgery kit'?: true
-    anyGamingSet?: number
-    'gaming set'?: true
-    'dragonchess set'?: true
-    'dice set'?: true
-    'three-dragon ante set'?: true
-    'playing card set'?: true
-    'herbalism kit'?: true
-    anyMusicalInstrument?: number
-    'musical instrument'?: true
-    bagpipes?: true
-    drum?: true
-    dulcimer?: true
-    flute?: true
-    horn?: true
-    lute?: true
-    lyre?: true
-    'pan flute'?: true
-    shawm?: true
-    viol?: true
-    "navigator's tools"?: true
-    "thieves' tools"?: true
-    "poisoner's kit"?: true
-    vehicles?: true
-    'vehicles (air)'?: true
-    'vehicles (land)'?: true
-    'vehicles (water)'?: true
-    'vehicles (space)'?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [
-        ToolNameLower | ('anyArtisansTool' | 'anyMusicalInstrument'),
-        ToolNameLower | ('anyArtisansTool' | 'anyMusicalInstrument'),
-        ...(ToolNameLower | ('anyArtisansTool' | 'anyMusicalInstrument'))[]
-      ]
-      count?: number
-    }
-  }[]
-]
+export type ToolProficiencies = {
+  any?: number
+  anyArtisansTool?: number
+  "artisan's tools"?: true
+  "alchemist's supplies"?: true
+  "brewer's supplies"?: true
+  "calligrapher's supplies"?: true
+  "carpenter's tools"?: true
+  "cartographer's tools"?: true
+  "cobbler's tools"?: true
+  "cook's utensils"?: true
+  "glassblower's tools"?: true
+  "jeweler's tools"?: true
+  "leatherworker's tools"?: true
+  "mason's tools"?: true
+  "painter's supplies"?: true
+  "potter's tools"?: true
+  "smith's tools"?: true
+  "tinker's tools"?: true
+  "weaver's tools"?: true
+  "woodcarver's tools"?: true
+  'disguise kit'?: true
+  'forgery kit'?: true
+  anyGamingSet?: number
+  'gaming set'?: true
+  'dragonchess set'?: true
+  'dice set'?: true
+  'three-dragon ante set'?: true
+  'playing card set'?: true
+  'herbalism kit'?: true
+  anyMusicalInstrument?: number
+  'musical instrument'?: true
+  bagpipes?: true
+  drum?: true
+  dulcimer?: true
+  flute?: true
+  horn?: true
+  lute?: true
+  lyre?: true
+  'pan flute'?: true
+  shawm?: true
+  viol?: true
+  "navigator's tools"?: true
+  "thieves' tools"?: true
+  "poisoner's kit"?: true
+  vehicles?: true
+  'vehicles (air)'?: true
+  'vehicles (land)'?: true
+  'vehicles (water)'?: true
+  'vehicles (space)'?: true
+  choose?: {
+    /**
+     * @minItems 2
+     */
+    from: (ToolNameLower | 'anyArtisansTool' | 'anyMusicalInstrument')[]
+    count?: number
+  }
+}[]
 export type SkillNameLower =
   | 'athletics'
   | 'acrobatics'
@@ -1119,584 +917,196 @@ export type SkillNameLower =
 /**
  * @minItems 1
  */
-export type SkillProficiencies = [
-  {
-    any?: number
-    athletics?: true
-    acrobatics?: true
-    'sleight of hand'?: true
-    stealth?: true
-    arcana?: true
-    history?: true
-    investigation?: true
-    nature?: true
-    religion?: true
-    'animal handling'?: true
-    insight?: true
-    medicine?: true
-    perception?: true
-    survival?: true
-    deception?: true
-    intimidation?: true
-    performance?: true
-    persuasion?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [SkillNameLower, SkillNameLower, ...SkillNameLower[]]
-      count?: number
-    }
-  },
-  ...{
-    any?: number
-    athletics?: true
-    acrobatics?: true
-    'sleight of hand'?: true
-    stealth?: true
-    arcana?: true
-    history?: true
-    investigation?: true
-    nature?: true
-    religion?: true
-    'animal handling'?: true
-    insight?: true
-    medicine?: true
-    perception?: true
-    survival?: true
-    deception?: true
-    intimidation?: true
-    performance?: true
-    persuasion?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [SkillNameLower, SkillNameLower, ...SkillNameLower[]]
-      count?: number
-    }
-  }[]
-]
+export type SkillProficiencies = {
+  any?: number
+  athletics?: true
+  acrobatics?: true
+  'sleight of hand'?: true
+  stealth?: true
+  arcana?: true
+  history?: true
+  investigation?: true
+  nature?: true
+  religion?: true
+  'animal handling'?: true
+  insight?: true
+  medicine?: true
+  perception?: true
+  survival?: true
+  deception?: true
+  intimidation?: true
+  performance?: true
+  persuasion?: true
+  choose?: {
+    /**
+     * @minItems 2
+     */
+    from: SkillNameLower[]
+    count?: number
+  }
+}[]
 /**
  * @minItems 1
  */
-export type SkillToolLanguageProficiencies = [
-  {
-    anyLanguage?: number
-    anyStandardLanguage?: number
-    anyExoticLanguage?: number
-    anyRareLanguage?: number
-    abyssal?: true
-    celestial?: true
-    common?: true
-    'common sign language'?: true
-    'deep speech'?: true
-    draconic?: true
-    infernal?: true
-    gith?: true
-    gnomish?: true
-    goblin?: true
-    halfling?: true
-    orc?: true
-    primordial?: true
-    aquan?: true
-    auran?: true
-    ignan?: true
-    terran?: true
-    sylvan?: true
-    undercommon?: true
-    dwarvish?: true
-    elvish?: true
-    giant?: true
-    other?: true
-    druidic?: true
-    "thieves' cant"?: true
-    otherLanguage?: true
-    anyTool?: number
-    anyArtisansTool?: number
-    "artisan's tools"?: true
-    "alchemist's supplies"?: true
-    "brewer's supplies"?: true
-    "calligrapher's supplies"?: true
-    "carpenter's tools"?: true
-    "cartographer's tools"?: true
-    "cobbler's tools"?: true
-    "cook's utensils"?: true
-    "glassblower's tools"?: true
-    "jeweler's tools"?: true
-    "leatherworker's tools"?: true
-    "mason's tools"?: true
-    "painter's supplies"?: true
-    "potter's tools"?: true
-    "smith's tools"?: true
-    "tinker's tools"?: true
-    "weaver's tools"?: true
-    "woodcarver's tools"?: true
-    'disguise kit'?: true
-    'forgery kit'?: true
-    anyGamingSet?: number
-    'gaming set'?: true
-    'dragonchess set'?: true
-    'dice set'?: true
-    'three-dragon ante set'?: true
-    'playing card set'?: true
-    'herbalism kit'?: true
-    anyMusicalInstrument?: number
-    'musical instrument'?: true
-    bagpipes?: true
-    drum?: true
-    dulcimer?: true
-    flute?: true
-    horn?: true
-    lute?: true
-    lyre?: true
-    'pan flute'?: true
-    shawm?: true
-    viol?: true
-    "navigator's tools"?: true
-    "thieves' tools"?: true
-    "poisoner's kit"?: true
-    vehicles?: true
-    'vehicles (air)'?: true
-    'vehicles (land)'?: true
-    'vehicles (water)'?: true
-    'vehicles (space)'?: true
-    anySkill?: number
-    athletics?: true
-    acrobatics?: true
-    'sleight of hand'?: true
-    stealth?: true
-    arcana?: true
-    history?: true
-    investigation?: true
-    nature?: true
-    religion?: true
-    'animal handling'?: true
-    insight?: true
-    medicine?: true
-    perception?: true
-    survival?: true
-    deception?: true
-    intimidation?: true
-    performance?: true
-    persuasion?: true
-    /**
-     * @minItems 1
-     */
-    choose?: [
-      (
-        | {
-            /**
-             * @minItems 2
-             */
-            from: [
-              (
-                | LanguageNameLower
-                | ToolNameLower
-                | SkillNameLower
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              (
-                | LanguageNameLower
-                | ToolNameLower
-                | SkillNameLower
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              ...(
-                | LanguageNameLower
-                | ToolNameLower
-                | SkillNameLower
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              )[]
-            ]
-            count?: number
-          }
-        | {fromFilter: string; count?: number; type: 'weapon' | 'armor' | 'skill' | 'tool' | 'language' | 'savingThrow'}
-      ),
-      ...(
-        | {
-            /**
-             * @minItems 2
-             */
-            from: [
-              (
-                | LanguageNameLower
-                | ToolNameLower
-                | SkillNameLower
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              (
-                | LanguageNameLower
-                | ToolNameLower
-                | SkillNameLower
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              ...(
-                | LanguageNameLower
-                | ToolNameLower
-                | SkillNameLower
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              )[]
-            ]
-            count?: number
-          }
-        | {fromFilter: string; count?: number; type: 'weapon' | 'armor' | 'skill' | 'tool' | 'language' | 'savingThrow'}
-      )[]
-    ]
-  },
-  ...{
-    anyLanguage?: number
-    anyStandardLanguage?: number
-    anyExoticLanguage?: number
-    anyRareLanguage?: number
-    abyssal?: true
-    celestial?: true
-    common?: true
-    'common sign language'?: true
-    'deep speech'?: true
-    draconic?: true
-    infernal?: true
-    gith?: true
-    gnomish?: true
-    goblin?: true
-    halfling?: true
-    orc?: true
-    primordial?: true
-    aquan?: true
-    auran?: true
-    ignan?: true
-    terran?: true
-    sylvan?: true
-    undercommon?: true
-    dwarvish?: true
-    elvish?: true
-    giant?: true
-    other?: true
-    druidic?: true
-    "thieves' cant"?: true
-    otherLanguage?: true
-    anyTool?: number
-    anyArtisansTool?: number
-    "artisan's tools"?: true
-    "alchemist's supplies"?: true
-    "brewer's supplies"?: true
-    "calligrapher's supplies"?: true
-    "carpenter's tools"?: true
-    "cartographer's tools"?: true
-    "cobbler's tools"?: true
-    "cook's utensils"?: true
-    "glassblower's tools"?: true
-    "jeweler's tools"?: true
-    "leatherworker's tools"?: true
-    "mason's tools"?: true
-    "painter's supplies"?: true
-    "potter's tools"?: true
-    "smith's tools"?: true
-    "tinker's tools"?: true
-    "weaver's tools"?: true
-    "woodcarver's tools"?: true
-    'disguise kit'?: true
-    'forgery kit'?: true
-    anyGamingSet?: number
-    'gaming set'?: true
-    'dragonchess set'?: true
-    'dice set'?: true
-    'three-dragon ante set'?: true
-    'playing card set'?: true
-    'herbalism kit'?: true
-    anyMusicalInstrument?: number
-    'musical instrument'?: true
-    bagpipes?: true
-    drum?: true
-    dulcimer?: true
-    flute?: true
-    horn?: true
-    lute?: true
-    lyre?: true
-    'pan flute'?: true
-    shawm?: true
-    viol?: true
-    "navigator's tools"?: true
-    "thieves' tools"?: true
-    "poisoner's kit"?: true
-    vehicles?: true
-    'vehicles (air)'?: true
-    'vehicles (land)'?: true
-    'vehicles (water)'?: true
-    'vehicles (space)'?: true
-    anySkill?: number
-    athletics?: true
-    acrobatics?: true
-    'sleight of hand'?: true
-    stealth?: true
-    arcana?: true
-    history?: true
-    investigation?: true
-    nature?: true
-    religion?: true
-    'animal handling'?: true
-    insight?: true
-    medicine?: true
-    perception?: true
-    survival?: true
-    deception?: true
-    intimidation?: true
-    performance?: true
-    persuasion?: true
-    /**
-     * @minItems 1
-     */
-    choose?: [
-      (
-        | {
-            /**
-             * @minItems 2
-             */
-            from: [
-              (
-                | LanguageNameLower
-                | ToolNameLower
-                | SkillNameLower
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              (
-                | LanguageNameLower
-                | ToolNameLower
-                | SkillNameLower
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              ...(
-                | LanguageNameLower
-                | ToolNameLower
-                | SkillNameLower
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              )[]
-            ]
-            count?: number
-          }
-        | {fromFilter: string; count?: number; type: 'weapon' | 'armor' | 'skill' | 'tool' | 'language' | 'savingThrow'}
-      ),
-      ...(
-        | {
-            /**
-             * @minItems 2
-             */
-            from: [
-              (
-                | LanguageNameLower
-                | ToolNameLower
-                | SkillNameLower
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              (
-                | LanguageNameLower
-                | ToolNameLower
-                | SkillNameLower
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              ...(
-                | LanguageNameLower
-                | ToolNameLower
-                | SkillNameLower
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              )[]
-            ]
-            count?: number
-          }
-        | {fromFilter: string; count?: number; type: 'weapon' | 'armor' | 'skill' | 'tool' | 'language' | 'savingThrow'}
-      )[]
-    ]
-  }[]
-]
+export type SkillToolLanguageProficiencies = {
+  anyLanguage?: number
+  anyStandardLanguage?: number
+  anyExoticLanguage?: number
+  anyRareLanguage?: number
+  abyssal?: true
+  celestial?: true
+  common?: true
+  'common sign language'?: true
+  'deep speech'?: true
+  draconic?: true
+  infernal?: true
+  gith?: true
+  gnomish?: true
+  goblin?: true
+  halfling?: true
+  orc?: true
+  primordial?: true
+  aquan?: true
+  auran?: true
+  ignan?: true
+  terran?: true
+  sylvan?: true
+  undercommon?: true
+  dwarvish?: true
+  elvish?: true
+  giant?: true
+  other?: true
+  druidic?: true
+  "thieves' cant"?: true
+  otherLanguage?: true
+  anyTool?: number
+  anyArtisansTool?: number
+  "artisan's tools"?: true
+  "alchemist's supplies"?: true
+  "brewer's supplies"?: true
+  "calligrapher's supplies"?: true
+  "carpenter's tools"?: true
+  "cartographer's tools"?: true
+  "cobbler's tools"?: true
+  "cook's utensils"?: true
+  "glassblower's tools"?: true
+  "jeweler's tools"?: true
+  "leatherworker's tools"?: true
+  "mason's tools"?: true
+  "painter's supplies"?: true
+  "potter's tools"?: true
+  "smith's tools"?: true
+  "tinker's tools"?: true
+  "weaver's tools"?: true
+  "woodcarver's tools"?: true
+  'disguise kit'?: true
+  'forgery kit'?: true
+  anyGamingSet?: number
+  'gaming set'?: true
+  'dragonchess set'?: true
+  'dice set'?: true
+  'three-dragon ante set'?: true
+  'playing card set'?: true
+  'herbalism kit'?: true
+  anyMusicalInstrument?: number
+  'musical instrument'?: true
+  bagpipes?: true
+  drum?: true
+  dulcimer?: true
+  flute?: true
+  horn?: true
+  lute?: true
+  lyre?: true
+  'pan flute'?: true
+  shawm?: true
+  viol?: true
+  "navigator's tools"?: true
+  "thieves' tools"?: true
+  "poisoner's kit"?: true
+  vehicles?: true
+  'vehicles (air)'?: true
+  'vehicles (land)'?: true
+  'vehicles (water)'?: true
+  'vehicles (space)'?: true
+  anySkill?: number
+  athletics?: true
+  acrobatics?: true
+  'sleight of hand'?: true
+  stealth?: true
+  arcana?: true
+  history?: true
+  investigation?: true
+  nature?: true
+  religion?: true
+  'animal handling'?: true
+  insight?: true
+  medicine?: true
+  perception?: true
+  survival?: true
+  deception?: true
+  intimidation?: true
+  performance?: true
+  persuasion?: true
+  /**
+   * @minItems 1
+   */
+  choose?: (
+    | {
+        /**
+         * @minItems 2
+         */
+        from: (
+          | LanguageNameLower
+          | ToolNameLower
+          | SkillNameLower
+          | 'anySkill'
+          | 'anyTool'
+          | 'anyArtisansTool'
+          | 'anyMusicalInstrument'
+          | 'anyLanguage'
+          | 'anyStandardLanguage'
+          | 'anyExoticLanguage'
+          | 'anyRareLanguage'
+        )[]
+        count?: number
+        fromFilter?: never
+        type?: never
+      }
+    | {
+        fromFilter: string
+        count?: number
+        type: 'weapon' | 'armor' | 'skill' | 'tool' | 'language' | 'savingThrow'
+        from?: never
+      }
+  )[]
+}[]
 /**
  * @minItems 1
  */
-export type _WeaponProficiencies = [
-  {
-    simple?: true
-    martial?: true
-    firearms?: true
-    improvised?: true
-    choose?: {
-      /**
-       * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-       */
-      fromFilter: string
-      count?: number
-    }
-    all?: {
-      /**
-       * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-       */
-      fromFilter: string
-    }
+export type _WeaponProficiencies = {
+  simple?: true
+  martial?: true
+  firearms?: true
+  improvised?: true
+  choose?: {
     /**
-     * This interface was referenced via the `patternProperty` "^[^|]+\|.+$".
+     * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
      */
-    [k: string]:
-      | true
-      | {
-          /**
-           * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-           */
-          fromFilter: string
-          count?: number
-        }
-      | {
-          /**
-           * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-           */
-          fromFilter: string
-        }
-      | undefined
-  },
-  ...{
-    simple?: true
-    martial?: true
-    firearms?: true
-    improvised?: true
-    choose?: {
-      /**
-       * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-       */
-      fromFilter: string
-      count?: number
-    }
-    all?: {
-      /**
-       * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-       */
-      fromFilter: string
-    }
+    fromFilter: string
+    count?: number
+  }
+  all?: {
     /**
-     * This interface was referenced via the `patternProperty` "^[^|]+\|.+$".
+     * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
      */
-    [k: string]:
-      | true
-      | {
-          /**
-           * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-           */
-          fromFilter: string
-          count?: number
-        }
-      | {
-          /**
-           * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-           */
-          fromFilter: string
-        }
-      | undefined
-  }[]
-]
+    fromFilter: string
+  }
+  /**
+   * This interface was referenced by `_WeaponProficiencies`'s JSON-Schema definition
+   * via the `patternProperty` "^[^|]+\|.+$".
+   */
+  [k: `${string}|${string}`]: true
+}[]
 /**
  * Use "true" to match "weaponProficiencies".
  */
@@ -1704,289 +1114,105 @@ export type ItemMasteries = _WeaponProficiencies | true
 /**
  * @minItems 1
  */
-export type ArmorProficiencies = [
-  {
-    light?: true
-    medium?: true
-    heavy?: true
-    shield?: true
-    /**
-     * This interface was referenced via the `patternProperty` "^[^|]+\|.+$".
-     */
-    [k: string]: true | undefined
-  },
-  ...{
-    light?: true
-    medium?: true
-    heavy?: true
-    shield?: true
-    /**
-     * This interface was referenced via the `patternProperty` "^[^|]+\|.+$".
-     */
-    [k: string]: true | undefined
-  }[]
-]
+export type ArmorProficiencies = {
+  light?: true
+  medium?: true
+  heavy?: true
+  shield?: true
+  /**
+   * This interface was referenced by `ArmorProficiencies`'s JSON-Schema definition
+   * via the `patternProperty` "^[^|]+\|.+$".
+   */
+  [k: `${string}|${string}`]: true
+}[]
 /**
  * @minItems 1
  */
-export type SavingThrowProficiencies = [
-  {
-    str?: true
-    dex?: true
-    con?: true
-    int?: true
-    wis?: true
-    cha?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [
-        'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha',
-        'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha',
-        ...('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]
-      ]
-      count?: number
-    }
-  },
-  ...{
-    str?: true
-    dex?: true
-    con?: true
-    int?: true
-    wis?: true
-    cha?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [
-        'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha',
-        'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha',
-        ...('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]
-      ]
-      count?: number
-    }
-  }[]
-]
+export type SavingThrowProficiencies = {
+  str?: true
+  dex?: true
+  con?: true
+  int?: true
+  wis?: true
+  cha?: true
+  choose?: {
+    /**
+     * @minItems 2
+     */
+    from: ('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]
+    count?: number
+  }
+}[]
 /**
  * @minItems 1
  */
-export type Expertise = [
-  {
-    anyProficientSkill?: number
-    athletics?: true
-    acrobatics?: true
-    'sleight of hand'?: true
-    stealth?: true
-    arcana?: true
-    history?: true
-    investigation?: true
-    nature?: true
-    religion?: true
-    'animal handling'?: true
-    insight?: true
-    medicine?: true
-    perception?: true
-    survival?: true
-    deception?: true
-    intimidation?: true
-    performance?: true
-    persuasion?: true
-    anyProficientTool?: number
-    "artisan's tools"?: true
-    "alchemist's supplies"?: true
-    "brewer's supplies"?: true
-    "calligrapher's supplies"?: true
-    "carpenter's tools"?: true
-    "cartographer's tools"?: true
-    "cobbler's tools"?: true
-    "cook's utensils"?: true
-    "glassblower's tools"?: true
-    "jeweler's tools"?: true
-    "leatherworker's tools"?: true
-    "mason's tools"?: true
-    "painter's supplies"?: true
-    "potter's tools"?: true
-    "smith's tools"?: true
-    "tinker's tools"?: true
-    "weaver's tools"?: true
-    "woodcarver's tools"?: true
-    'disguise kit'?: true
-    'forgery kit'?: true
-    'gaming set'?: true
-    'dragonchess set'?: true
-    'dice set'?: true
-    'three-dragon ante set'?: true
-    'playing card set'?: true
-    'herbalism kit'?: true
-    'musical instrument'?: true
-    bagpipes?: true
-    drum?: true
-    dulcimer?: true
-    flute?: true
-    horn?: true
-    lute?: true
-    lyre?: true
-    'pan flute'?: true
-    shawm?: true
-    viol?: true
-    "navigator's tools"?: true
-    "thieves' tools"?: true
-    vehicles?: true
-    'vehicles (air)'?: true
-    'vehicles (land)'?: true
-    'vehicles (water)'?: true
-    'vehicles (space)'?: true
-    "poisoner's kit"?: true
-  },
-  ...{
-    anyProficientSkill?: number
-    athletics?: true
-    acrobatics?: true
-    'sleight of hand'?: true
-    stealth?: true
-    arcana?: true
-    history?: true
-    investigation?: true
-    nature?: true
-    religion?: true
-    'animal handling'?: true
-    insight?: true
-    medicine?: true
-    perception?: true
-    survival?: true
-    deception?: true
-    intimidation?: true
-    performance?: true
-    persuasion?: true
-    anyProficientTool?: number
-    "artisan's tools"?: true
-    "alchemist's supplies"?: true
-    "brewer's supplies"?: true
-    "calligrapher's supplies"?: true
-    "carpenter's tools"?: true
-    "cartographer's tools"?: true
-    "cobbler's tools"?: true
-    "cook's utensils"?: true
-    "glassblower's tools"?: true
-    "jeweler's tools"?: true
-    "leatherworker's tools"?: true
-    "mason's tools"?: true
-    "painter's supplies"?: true
-    "potter's tools"?: true
-    "smith's tools"?: true
-    "tinker's tools"?: true
-    "weaver's tools"?: true
-    "woodcarver's tools"?: true
-    'disguise kit'?: true
-    'forgery kit'?: true
-    'gaming set'?: true
-    'dragonchess set'?: true
-    'dice set'?: true
-    'three-dragon ante set'?: true
-    'playing card set'?: true
-    'herbalism kit'?: true
-    'musical instrument'?: true
-    bagpipes?: true
-    drum?: true
-    dulcimer?: true
-    flute?: true
-    horn?: true
-    lute?: true
-    lyre?: true
-    'pan flute'?: true
-    shawm?: true
-    viol?: true
-    "navigator's tools"?: true
-    "thieves' tools"?: true
-    vehicles?: true
-    'vehicles (air)'?: true
-    'vehicles (land)'?: true
-    'vehicles (water)'?: true
-    'vehicles (space)'?: true
-    "poisoner's kit"?: true
-  }[]
-]
-/**
- * @minItems 1
- */
-export type AbilityScores = [
-  {
-    str?: number
-    dex?: number
-    con?: number
-    int?: number
-    wis?: number
-    cha?: number
-    choose?:
-      | {
-          /**
-           * @minItems 1
-           */
-          from: [AbilityScoreAbbreviation, ...AbilityScoreAbbreviation[]]
-          count?: number
-          amount?: number
-          entry?: Entry
-        }
-      | {
-          weighted: {
-            /**
-             * @minItems 1
-             */
-            from?: [AbilityScoreAbbreviation, ...AbilityScoreAbbreviation[]]
-            /**
-             * @minItems 1
-             */
-            weights?: [number, ...number[]]
-            [k: string]: unknown
-          }
-          entry?: Entry
-        }
-    hidden?: boolean
-    /**
-     * The max ability score this ASI allows (otherwise assumed to be 20).
-     */
-    max?: number
-  },
-  ...{
-    str?: number
-    dex?: number
-    con?: number
-    int?: number
-    wis?: number
-    cha?: number
-    choose?:
-      | {
-          /**
-           * @minItems 1
-           */
-          from: [AbilityScoreAbbreviation, ...AbilityScoreAbbreviation[]]
-          count?: number
-          amount?: number
-          entry?: Entry
-        }
-      | {
-          weighted: {
-            /**
-             * @minItems 1
-             */
-            from?: [AbilityScoreAbbreviation, ...AbilityScoreAbbreviation[]]
-            /**
-             * @minItems 1
-             */
-            weights?: [number, ...number[]]
-            [k: string]: unknown
-          }
-          entry?: Entry
-        }
-    hidden?: boolean
-    /**
-     * The max ability score this ASI allows (otherwise assumed to be 20).
-     */
-    max?: number
-  }[]
-]
+export type Expertise = {
+  anyProficientSkill?: number
+  athletics?: true
+  acrobatics?: true
+  'sleight of hand'?: true
+  stealth?: true
+  arcana?: true
+  history?: true
+  investigation?: true
+  nature?: true
+  religion?: true
+  'animal handling'?: true
+  insight?: true
+  medicine?: true
+  perception?: true
+  survival?: true
+  deception?: true
+  intimidation?: true
+  performance?: true
+  persuasion?: true
+  anyProficientTool?: number
+  "artisan's tools"?: true
+  "alchemist's supplies"?: true
+  "brewer's supplies"?: true
+  "calligrapher's supplies"?: true
+  "carpenter's tools"?: true
+  "cartographer's tools"?: true
+  "cobbler's tools"?: true
+  "cook's utensils"?: true
+  "glassblower's tools"?: true
+  "jeweler's tools"?: true
+  "leatherworker's tools"?: true
+  "mason's tools"?: true
+  "painter's supplies"?: true
+  "potter's tools"?: true
+  "smith's tools"?: true
+  "tinker's tools"?: true
+  "weaver's tools"?: true
+  "woodcarver's tools"?: true
+  'disguise kit'?: true
+  'forgery kit'?: true
+  'gaming set'?: true
+  'dragonchess set'?: true
+  'dice set'?: true
+  'three-dragon ante set'?: true
+  'playing card set'?: true
+  'herbalism kit'?: true
+  'musical instrument'?: true
+  bagpipes?: true
+  drum?: true
+  dulcimer?: true
+  flute?: true
+  horn?: true
+  lute?: true
+  lyre?: true
+  'pan flute'?: true
+  shawm?: true
+  viol?: true
+  "navigator's tools"?: true
+  "thieves' tools"?: true
+  vehicles?: true
+  'vehicles (air)'?: true
+  'vehicles (land)'?: true
+  'vehicles (water)'?: true
+  'vehicles (space)'?: true
+  "poisoner's kit"?: true
+}[]
 /**
  * A recursively renderable object.
  */
@@ -2037,116 +1263,78 @@ export type Entry =
   | EntryWrapped
   | string
   | number
-/**
- * @minItems 1
- */
-export type ReprintedAs1 = [
-  (
-    | string
-    | {
-        /**
-         * A UID, e.g. "longsword|phb"
-         */
-        uid: string
-        /**
-         * A tag used in the renderer, e.g. "creature"
-         */
-        tag?: string
-        /**
-         * A context-sensitive behaviour hint. Generally, entities marked with `"edition": "one"` will not be modified (as they are assumed to be up-to-date) prior to display/use, and entities lacking an `"edition"` or using `"edition": "classic"` may be modified to better suit modern rules. For example:
-         * - Classes/subclasses: an edition mismatch between class and subclass will prompt the renderer to add a note that the subclass is from a different game edition, and that feature levels may have to be adjusted accordingly (notably, when rendering synthetic subclass copies)
-         * - Plutonium, when using the "Modern (2024)" rules version: non-"one" species will be stripped of their ability scores; non-"one" backgrounds will gain extra ability scores; etc.
-         */
-        edition?: 'classic' | 'one'
-      }
-  ),
-  ...(
-    | string
-    | {
-        /**
-         * A UID, e.g. "longsword|phb"
-         */
-        uid: string
-        /**
-         * A tag used in the renderer, e.g. "creature"
-         */
-        tag?: string
-        /**
-         * A context-sensitive behaviour hint. Generally, entities marked with `"edition": "one"` will not be modified (as they are assumed to be up-to-date) prior to display/use, and entities lacking an `"edition"` or using `"edition": "classic"` may be modified to better suit modern rules. For example:
-         * - Classes/subclasses: an edition mismatch between class and subclass will prompt the renderer to add a note that the subclass is from a different game edition, and that feature levels may have to be adjusted accordingly (notably, when rendering synthetic subclass copies)
-         * - Plutonium, when using the "Modern (2024)" rules version: non-"one" species will be stripped of their ability scores; non-"one" backgrounds will gain extra ability scores; etc.
-         */
-        edition?: 'classic' | 'one'
-      }
-  )[]
-]
-export type Alias1 = string[]
+export type Srd = boolean | string
+export type BasicRules = true
 export type _EntryTableColLabelItem = EntryTableHeaderCell | string
 export type EntryItem =
   | {
       name?: string
       type: 'item'
-      source?: string
-      page?: string | number
+      source?: Source
+      page?: Page
       data?: _EntryDataData
       id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
       style?: string
       entry: Entry
       nameDot?: false
+      entries?: never
     }
   | {
       name?: string
       type: 'item'
-      source?: string
-      page?: string | number
+      source?: Source
+      page?: Page
       data?: _EntryDataData
       id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
       style?: string
       entries: Entry[]
       nameDot?: false
+      entry?: never
     }
 export type EntryItemSub =
   | {
       name?: string
       type: 'itemSub'
-      source?: string
-      page?: string | number
+      source?: Source
+      page?: Page
       data?: _EntryDataData
       id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
       entry: Entry
       nameDot?: false
+      entries?: never
     }
   | {
       name?: string
       type: 'itemSub'
-      source?: string
-      page?: string | number
+      source?: Source
+      page?: Page
       data?: _EntryDataData
       id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
       entries: Entry[]
       nameDot?: false
+      entry?: never
     }
-export type MediaHref = MediaHrefInternal | MediaHrefExternal
+export type MediaHref = (MediaHrefInternal & {url?: never}) | (MediaHrefExternal & {path?: never})
 export type EntryStatblockInline =
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'monster'
       statblockData:
         | {
@@ -2159,205 +1347,55 @@ export type EntryStatblockInline =
              * Alternatively use "true" if the "shortName" should be an exact copy of the creature's "name".
              */
             shortName?: string | boolean
-            alias?: Alias1
-            group?: Group1
+            alias?: Alias
+            group?: Group
             /**
              * Used in sidekicks, which can have levels (and generally do not have alignment)
              */
             level?: number
-            /**
-             * Items: - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size: ('T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V')[]
+            size: Size[]
             sizeNote?: string
             type:
               | {
-                  type:
-                    | 'aberration'
-                    | 'beast'
-                    | 'celestial'
-                    | 'construct'
-                    | 'dragon'
-                    | 'elemental'
-                    | 'fey'
-                    | 'fiend'
-                    | 'giant'
-                    | 'humanoid'
-                    | 'monstrosity'
-                    | 'ooze'
-                    | 'plant'
-                    | 'undead'
-                    | 'vehicle'
-                    | 'special'
-                    | {
-                        choose: (
-                          | 'aberration'
-                          | 'beast'
-                          | 'celestial'
-                          | 'construct'
-                          | 'dragon'
-                          | 'elemental'
-                          | 'fey'
-                          | 'fiend'
-                          | 'giant'
-                          | 'humanoid'
-                          | 'monstrosity'
-                          | 'ooze'
-                          | 'plant'
-                          | 'undead'
-                          | 'vehicle'
-                          | 'special'
-                        )[]
-                      }
+                  type: CreatureType | {choose: CreatureType[]}
                   typeHidden?: true
                   /**
                    * Size of the individual creatures that make up the swarm.
                    */
-                  swarmSize?:
-                    /**
-                     * - F: Fine
-                     * - D: Diminutive
-                     * - T: Tiny
-                     * - S: Small
-                     * - M: Medium
-                     * - L: Large
-                     * - H: Huge
-                     * - G: Gargantuan
-                     * - C: Colossal
-                     * - V: Varies.
-                     */
-                    'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
+                  swarmSize?: Size
                   tags?: (string | {tag: string; prefix: string; prefixHidden?: true})[]
                   sidekickType?: 'expert' | 'spellcaster' | 'warrior'
                   sidekickTags?: (string | {tag: string; prefix: string; prefixHidden?: true})[]
                   sidekickHidden?: true
                   note?: string
                 }
-              | 'aberration'
-              | 'beast'
-              | 'celestial'
-              | 'construct'
-              | 'dragon'
-              | 'elemental'
-              | 'fey'
-              | 'fiend'
-              | 'giant'
-              | 'humanoid'
-              | 'monstrosity'
-              | 'ooze'
-              | 'plant'
-              | 'undead'
-              | 'vehicle'
-              | 'special'
+              | CreatureType
             typeNote?: string
-            source: string
+            source: Source
             /**
              * Sub-source text that is shown when hovered.
              */
             sourceSub?: string
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            /**
-             * Prefer "reprintedAs", where available.
-             */
-            isReprinted?: true
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            isReprinted?: IsReprinted
             alignment?: (
-              /**
-               * - L: Lawful
-               * - N: Neutral
-               * - NX: Neutral (law/chaos axis)
-               * - NY: Neutral (good/evil axis)
-               * - C: Chaotic
-               * - G: Good
-               * - E: Evil
-               * - U: Unaligned
-               * - A: Any
-               */
-              | ('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')
-              | {
-                  /**
-                   * Items: - L: Lawful
-                   * - N: Neutral
-                   * - NX: Neutral (law/chaos axis)
-                   * - NY: Neutral (good/evil axis)
-                   * - C: Chaotic
-                   * - G: Good
-                   * - E: Evil
-                   * - U: Unaligned
-                   * - A: Any
-                   */
-                  alignment: ('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-                  chance?: number
-                  note?: string
-                }
-              | {special: string}
+              | Alignment
+              | {alignment: Alignment[]; chance?: number; note?: string; special?: never}
+              | {special: string; alignment?: never; chance?: never; note?: never}
             )[]
             alignmentPrefix?: string
-            ac?: ({ac: number; from?: string[]; condition?: string; braces?: true} | {special: string} | number)[]
-            hp?: {average: number; formula: string; isTemporary?: true} | {special: string; isTemporary?: true}
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
+            ac?: (
+              | {ac: number; from?: string[]; condition?: string; braces?: true; special?: never}
+              | {special: string; ac?: never; braces?: never; condition?: never; from?: never}
               | number
-              | 'Varies'
-            initiative?:
-              | {
-                  initiative?: number
-                  /**
-                   * - 1: Proficient
-                   * - 2: Expertise
-                   *
-                   * This interface was referenced via the `patternProperty` "".
-                   *
-                   * This interface was referenced via the `patternProperty` "".
-                   */
-                  proficiency?: 1 | 2
-                  advantageMode?: 'adv' | 'dis'
-                }
-              | number
+            )[]
+            hp?:
+              | {average: number; formula: string; isTemporary?: true; special?: never}
+              | {special: string; isTemporary?: true; average?: never; formula?: never}
+            speed?: Speed
+            initiative?: {initiative?: number; proficiency?: ProficiencyLevel; advantageMode?: 'adv' | 'dis'} | number
             str?: number | null | {special: string}
             dex?: number | null | {special: string}
             con?: number | null | {special: string}
@@ -2404,9 +1442,7 @@ export type EntryStatblockInline =
                   'sleight of hand'?: string
                   stealth?: string
                   survival?: string
-                  [k: string]: unknown
                 }
-                [k: string]: unknown
               }[]
               special?: Entry
             }
@@ -2468,112 +1504,101 @@ export type EntryStatblockInline =
                   displayName?: string
                 }
             )[]
-            senses?: [string, ...string[]] | null
+            senses?: string[] | null
             passive?: number | string | null
-            languages?: [string, ...string[]] | null
+            languages?: string[] | null
             pbNote?: string
             cr?: string | {cr: string; lair?: string; coven?: string; xp?: number; xpLair?: number; xpMythic?: number}
-            vulnerable?: DamageVulnerabilityArray1
-            resist?: DamageResistArray1
-            immune?: DamageImmunityArray1
-            conditionImmune?: ConditionImmunityArray1
+            vulnerable?: DamageVulnerabilityArray
+            resist?: DamageResistArray
+            immune?: DamageImmunityArray
+            conditionImmune?: ConditionImmunityArray
             spellcasting?: EntrySpellcasting[] | null
             trait?:
-              | [
-                  {
-                    name: string
-                    entries: Entry[]
-                    type?: 'entries' | 'inset'
-                    /**
-                     * Forces a sort order. Traits with sort orders will always be arranged before those without.
-                     */
-                    sort?: number
-                  },
-                  ...{
-                    name: string
-                    entries: Entry[]
-                    type?: 'entries' | 'inset'
-                    /**
-                     * Forces a sort order. Traits with sort orders will always be arranged before those without.
-                     */
-                    sort?: number
-                  }[]
-                ]
+              | {
+                  name: string
+                  entries: Entry[]
+                  type?: 'entries' | 'inset'
+                  /**
+                   * Forces a sort order. Traits with sort orders will always be arranged before those without.
+                   */
+                  sort?: number
+                }[]
               | null
             actionNote?: string
             /**
              * @minItems 1
              */
-            actionHeader?: [Entry, ...Entry[]]
-            action?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
+            actionHeader?: Entry[]
+            action?: {name: string; entries: Entry[]}[] | null
             bonusNote?: string
             /**
              * @minItems 1
              */
-            bonusHeader?: [Entry, ...Entry[]]
-            bonus?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
+            bonusHeader?: Entry[]
+            bonus?: {name: string; entries: Entry[]}[] | null
             reactionNote?: string
             /**
              * @minItems 1
              */
-            reactionHeader?: [Entry, ...Entry[]]
-            reaction?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
-            legendaryGroup?: {name: string; source: string}
+            reactionHeader?: Entry[]
+            reaction?: {name: string; entries: Entry[]}[] | null
+            legendaryGroup?: {name: string; source: Source}
             legendaryActions?: number
             legendaryActionsLair?: number
             legendaryActionsLairCondition?: string
             /**
              * @minItems 1
              */
-            legendaryHeader?: [Entry, ...Entry[]]
-            legendary?: [{name?: string; entries: Entry[]}, ...{name?: string; entries: Entry[]}[]] | null
+            legendaryHeader?: Entry[]
+            legendary?: {name?: string; entries: Entry[]}[] | null
             /**
              * @minItems 1
              */
-            mythicHeader?: [Entry, ...Entry[]]
-            mythic?: [{name?: string; entries: Entry[]}, ...{name?: string; entries: Entry[]}[]] | null
+            mythicHeader?: Entry[]
+            mythic?: {name?: string; entries: Entry[]}[] | null
             variant?:
               | (
                   | {
                       name: string
                       type: 'variant'
-                      source?: string
-                      page?: string | number
+                      source?: Source
+                      page?: Page
                       data?: _EntryDataData
                       id?: string
-                      srd?: boolean | string
-                      srd52?: boolean | string
-                      basicRules?: true
-                      basicRules2024?: true
+                      srd?: Srd
+                      srd52?: Srd
+                      basicRules?: BasicRules
+                      basicRules2024?: BasicRules
                       entries: Entry[]
-                      token?: {name: string; source: string; page?: string | number; [k: string]: unknown}
+                      token?: {name: string; source: Source; page?: Page}
                       _version?:
-                        | {name?: string; source?: string; addAs: string}
-                        | {name?: string; source?: string; addHeadersAs: string}
+                        | {name?: string; source?: Source; addAs: string; addHeadersAs?: never}
+                        | {name?: string; source?: Source; addHeadersAs: string; addAs?: never}
                     }
                   | {
                       name?: string
                       type: 'inset'
-                      source?: string
-                      page?: string | number
+                      source?: Source
+                      page?: Page
                       data?: _EntryDataData
                       id?: string
-                      srd?: boolean | string
-                      srd52?: boolean | string
-                      basicRules?: true
-                      basicRules2024?: true
+                      srd?: Srd
+                      srd52?: Srd
+                      basicRules?: BasicRules
+                      basicRules2024?: BasicRules
                       entries: Entry[]
                       style?: string
-                      token?: {name: string; source: string; page?: string | number; [k: string]: unknown}
+                      token?: {name: string; source: Source; page?: Page}
                       _version?:
-                        | {name?: string; source?: string; addAs: string}
-                        | {name?: string; source?: string; addHeadersAs: string}
+                        | {name?: string; source?: Source; addAs: string; addHeadersAs?: never}
+                        | {name?: string; source?: Source; addHeadersAs: string; addAs?: never}
                     }
                 )[]
               | null
-            page?: string | number
+            page?: Page
             familiar?: true | null
-            additionalSources?: AdditionalSources1
+            additionalSources?: AdditionalSources
             hasToken?: true
             tokenCredit?: string
             tokenCustom?: true
@@ -2588,123 +1613,64 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            environment?: [
-              (
-                | 'any'
-                | 'underwater'
-                | 'coastal'
-                | 'mountain'
-                | 'grassland'
-                | 'hill'
-                | 'arctic'
-                | 'urban'
-                | 'forest'
-                | 'swamp'
-                | 'underdark'
-                | 'desert'
-                | 'badlands'
-                | 'farmland'
-                | 'planar'
-                | 'planar, transitive'
-                | 'planar, elemental'
-                | 'planar, inner'
-                | 'planar, upper'
-                | 'planar, lower'
-                | 'planar, feywild'
-                | 'planar, shadowfell'
-                | 'planar, water'
-                | 'planar, earth'
-                | 'planar, fire'
-                | 'planar, air'
-                | 'planar, ooze'
-                | 'planar, magma'
-                | 'planar, ash'
-                | 'planar, ice'
-                | 'planar, elemental chaos'
-                | 'planar, ethereal'
-                | 'planar, astral'
-                | 'planar, arborea'
-                | 'planar, arcadia'
-                | 'planar, beastlands'
-                | 'planar, bytopia'
-                | 'planar, elysium'
-                | 'planar, mount celestia'
-                | 'planar, ysgard'
-                | 'planar, abyss'
-                | 'planar, acheron'
-                | 'planar, carceri'
-                | 'planar, gehenna'
-                | 'planar, hades'
-                | 'planar, nine hells'
-                | 'planar, pandemonium'
-                | 'planar, limbo'
-                | 'planar, mechanus'
-                | 'planar, outlands'
-                | 'planar, emerald dream'
-                | 'planar, twisting nether'
-              ),
-              ...(
-                | 'any'
-                | 'underwater'
-                | 'coastal'
-                | 'mountain'
-                | 'grassland'
-                | 'hill'
-                | 'arctic'
-                | 'urban'
-                | 'forest'
-                | 'swamp'
-                | 'underdark'
-                | 'desert'
-                | 'badlands'
-                | 'farmland'
-                | 'planar'
-                | 'planar, transitive'
-                | 'planar, elemental'
-                | 'planar, inner'
-                | 'planar, upper'
-                | 'planar, lower'
-                | 'planar, feywild'
-                | 'planar, shadowfell'
-                | 'planar, water'
-                | 'planar, earth'
-                | 'planar, fire'
-                | 'planar, air'
-                | 'planar, ooze'
-                | 'planar, magma'
-                | 'planar, ash'
-                | 'planar, ice'
-                | 'planar, elemental chaos'
-                | 'planar, ethereal'
-                | 'planar, astral'
-                | 'planar, arborea'
-                | 'planar, arcadia'
-                | 'planar, beastlands'
-                | 'planar, bytopia'
-                | 'planar, elysium'
-                | 'planar, mount celestia'
-                | 'planar, ysgard'
-                | 'planar, abyss'
-                | 'planar, acheron'
-                | 'planar, carceri'
-                | 'planar, gehenna'
-                | 'planar, hades'
-                | 'planar, nine hells'
-                | 'planar, pandemonium'
-                | 'planar, limbo'
-                | 'planar, mechanus'
-                | 'planar, outlands'
-                | 'planar, emerald dream'
-                | 'planar, twisting nether'
-              )[]
-            ]
+            environment?: (
+              | 'any'
+              | 'underwater'
+              | 'coastal'
+              | 'mountain'
+              | 'grassland'
+              | 'hill'
+              | 'arctic'
+              | 'urban'
+              | 'forest'
+              | 'swamp'
+              | 'underdark'
+              | 'desert'
+              | 'badlands'
+              | 'farmland'
+              | 'planar'
+              | 'planar, transitive'
+              | 'planar, elemental'
+              | 'planar, inner'
+              | 'planar, upper'
+              | 'planar, lower'
+              | 'planar, feywild'
+              | 'planar, shadowfell'
+              | 'planar, water'
+              | 'planar, earth'
+              | 'planar, fire'
+              | 'planar, air'
+              | 'planar, ooze'
+              | 'planar, magma'
+              | 'planar, ash'
+              | 'planar, ice'
+              | 'planar, elemental chaos'
+              | 'planar, ethereal'
+              | 'planar, astral'
+              | 'planar, arborea'
+              | 'planar, arcadia'
+              | 'planar, beastlands'
+              | 'planar, bytopia'
+              | 'planar, elysium'
+              | 'planar, mount celestia'
+              | 'planar, ysgard'
+              | 'planar, abyss'
+              | 'planar, acheron'
+              | 'planar, carceri'
+              | 'planar, gehenna'
+              | 'planar, hades'
+              | 'planar, nine hells'
+              | 'planar, pandemonium'
+              | 'planar, limbo'
+              | 'planar, mechanus'
+              | 'planar, outlands'
+              | 'planar, emerald dream'
+              | 'planar, twisting nether'
+            )[]
             /**
              * @minItems 1
              */
-            treasure?: [
-              'any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics',
-              ...('any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics')[]
-            ]
+            treasure?: ('any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics')[]
             soundClip?: MediaHref
             dragonCastingColor?:
               | 'black'
@@ -2872,54 +1838,9 @@ export type EntryStatblockInline =
             spellcastingTags?: (
               'P' | 'I' | 'F' | 'S' | 'O' | 'CA' | 'CB' | 'CC' | 'CD' | 'CP' | 'CR' | 'CS' | 'CL' | 'CW'
             )[]
-            /**
-             * Items: - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            damageTags?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
-            /**
-             * Items: - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            damageTagsSpell?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
-            /**
-             * Items: - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            damageTagsLegendary?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
+            damageTags?: DataDamageTags[]
+            damageTagsSpell?: DataDamageTags[]
+            damageTagsLegendary?: DataDamageTags[]
             /**
              * Items: - AOE: Has Areas of Effect
              * - CUR: Inflicts Curse
@@ -2940,7 +1861,7 @@ export type EntryStatblockInline =
              *
              * Items: A UID, e.g. "longsword|phb"
              */
-            attachedItems?: [string, ...string[]]
+            attachedItems?: string[]
             conditionInflict?: TagsConditions
             conditionInflictLegendary?: TagsConditions
             conditionInflictSpell?: TagsConditions
@@ -2951,7 +1872,7 @@ export type EntryStatblockInline =
              * Intended for homebrew use only.
              */
             footer?: Entry[]
-            legacy?: true
+            legacy?: Legacy
             /**
              * The spell used to summon this creature; specifically for TCE-esque summon spells.
              */
@@ -2975,7 +1896,7 @@ export type EntryStatblockInline =
              *
              * E.g. "axe beak|mm".
              */
-            seeAlsoItem?: [string, ...string[]]
+            seeAlsoItem?: string[]
             /**
              * An internal flag indicating this creature is a copy of another, and is a temporary/placeholder entry which will be factored out using the "_copy" format at a later date.
              */
@@ -2983,7 +1904,7 @@ export type EntryStatblockInline =
             _versions?: (
               | {
                   name: string
-                  source: string
+                  source: Source
                   _mod?: _ModObject
                   /**
                    * Note that this is currently largely unsupported and unstable, and may be adjusted/removed in future.
@@ -2993,35 +1914,42 @@ export type EntryStatblockInline =
                    * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
                    */
                   _preserve?: _PreserveObject
-                  [k: string]: unknown
                 }
               | {
                   _abstract: {
                     name: string
-                    source: string
+                    source: Source
                     _mod: _ModObject
                     /**
                      * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
                      */
                     _preserve?: _PreserveObject
-                    [k: string]: unknown
                   }
                   /**
                    * @minItems 1
                    */
-                  _implementations: [
-                    {_variables: {[k: string]: unknown}; [k: string]: unknown},
-                    ...{_variables: {[k: string]: unknown}; [k: string]: unknown}[]
-                  ]
+                  _implementations: {_variables: {[k: string]: unknown}}[]
+                  _mod?: never
+                  _preserve?: never
+                  _templates?: never
+                  name?: never
+                  source?: never
                 }
-              | CreatureData
+              | (CreatureData & {
+                  _abstract?: never
+                  _implementations?: never
+                  _mod?: never
+                  _preserve?: never
+                  _templates?: never
+                })
             )[]
             hasFluff?: true
             hasFluffImages?: true
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
@@ -3033,205 +1961,55 @@ export type EntryStatblockInline =
              * Alternatively use "true" if the "shortName" should be an exact copy of the creature's "name".
              */
             shortName?: string | boolean
-            alias?: Alias1
-            group?: Group1
+            alias?: Alias
+            group?: Group
             /**
              * Used in sidekicks, which can have levels (and generally do not have alignment)
              */
             level?: number
-            /**
-             * Items: - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size?: ('T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V')[]
+            size?: Size[]
             sizeNote?: string
             type?:
               | {
-                  type:
-                    | 'aberration'
-                    | 'beast'
-                    | 'celestial'
-                    | 'construct'
-                    | 'dragon'
-                    | 'elemental'
-                    | 'fey'
-                    | 'fiend'
-                    | 'giant'
-                    | 'humanoid'
-                    | 'monstrosity'
-                    | 'ooze'
-                    | 'plant'
-                    | 'undead'
-                    | 'vehicle'
-                    | 'special'
-                    | {
-                        choose: (
-                          | 'aberration'
-                          | 'beast'
-                          | 'celestial'
-                          | 'construct'
-                          | 'dragon'
-                          | 'elemental'
-                          | 'fey'
-                          | 'fiend'
-                          | 'giant'
-                          | 'humanoid'
-                          | 'monstrosity'
-                          | 'ooze'
-                          | 'plant'
-                          | 'undead'
-                          | 'vehicle'
-                          | 'special'
-                        )[]
-                      }
+                  type: CreatureType | {choose: CreatureType[]}
                   typeHidden?: true
                   /**
                    * Size of the individual creatures that make up the swarm.
                    */
-                  swarmSize?:
-                    /**
-                     * - F: Fine
-                     * - D: Diminutive
-                     * - T: Tiny
-                     * - S: Small
-                     * - M: Medium
-                     * - L: Large
-                     * - H: Huge
-                     * - G: Gargantuan
-                     * - C: Colossal
-                     * - V: Varies.
-                     */
-                    'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
+                  swarmSize?: Size
                   tags?: (string | {tag: string; prefix: string; prefixHidden?: true})[]
                   sidekickType?: 'expert' | 'spellcaster' | 'warrior'
                   sidekickTags?: (string | {tag: string; prefix: string; prefixHidden?: true})[]
                   sidekickHidden?: true
                   note?: string
                 }
-              | 'aberration'
-              | 'beast'
-              | 'celestial'
-              | 'construct'
-              | 'dragon'
-              | 'elemental'
-              | 'fey'
-              | 'fiend'
-              | 'giant'
-              | 'humanoid'
-              | 'monstrosity'
-              | 'ooze'
-              | 'plant'
-              | 'undead'
-              | 'vehicle'
-              | 'special'
+              | CreatureType
             typeNote?: string
-            source?: string
+            source?: Source
             /**
              * Sub-source text that is shown when hovered.
              */
             sourceSub?: string
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            /**
-             * Prefer "reprintedAs", where available.
-             */
-            isReprinted?: true
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            isReprinted?: IsReprinted
             alignment?: (
-              /**
-               * - L: Lawful
-               * - N: Neutral
-               * - NX: Neutral (law/chaos axis)
-               * - NY: Neutral (good/evil axis)
-               * - C: Chaotic
-               * - G: Good
-               * - E: Evil
-               * - U: Unaligned
-               * - A: Any
-               */
-              | ('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')
-              | {
-                  /**
-                   * Items: - L: Lawful
-                   * - N: Neutral
-                   * - NX: Neutral (law/chaos axis)
-                   * - NY: Neutral (good/evil axis)
-                   * - C: Chaotic
-                   * - G: Good
-                   * - E: Evil
-                   * - U: Unaligned
-                   * - A: Any
-                   */
-                  alignment: ('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-                  chance?: number
-                  note?: string
-                }
-              | {special: string}
+              | Alignment
+              | {alignment: Alignment[]; chance?: number; note?: string; special?: never}
+              | {special: string; alignment?: never; chance?: never; note?: never}
             )[]
             alignmentPrefix?: string
-            ac?: ({ac: number; from?: string[]; condition?: string; braces?: true} | {special: string} | number)[]
-            hp?: {average: number; formula: string; isTemporary?: true} | {special: string; isTemporary?: true}
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
+            ac?: (
+              | {ac: number; from?: string[]; condition?: string; braces?: true; special?: never}
+              | {special: string; ac?: never; braces?: never; condition?: never; from?: never}
               | number
-              | 'Varies'
-            initiative?:
-              | {
-                  initiative?: number
-                  /**
-                   * - 1: Proficient
-                   * - 2: Expertise
-                   *
-                   * This interface was referenced via the `patternProperty` "".
-                   *
-                   * This interface was referenced via the `patternProperty` "".
-                   */
-                  proficiency?: 1 | 2
-                  advantageMode?: 'adv' | 'dis'
-                }
-              | number
+            )[]
+            hp?:
+              | {average: number; formula: string; isTemporary?: true; special?: never}
+              | {special: string; isTemporary?: true; average?: never; formula?: never}
+            speed?: Speed
+            initiative?: {initiative?: number; proficiency?: ProficiencyLevel; advantageMode?: 'adv' | 'dis'} | number
             str?: number | null | {special: string}
             dex?: number | null | {special: string}
             con?: number | null | {special: string}
@@ -3278,9 +2056,7 @@ export type EntryStatblockInline =
                   'sleight of hand'?: string
                   stealth?: string
                   survival?: string
-                  [k: string]: unknown
                 }
-                [k: string]: unknown
               }[]
               special?: Entry
             }
@@ -3342,112 +2118,101 @@ export type EntryStatblockInline =
                   displayName?: string
                 }
             )[]
-            senses?: [string, ...string[]] | null
+            senses?: string[] | null
             passive?: number | string | null
-            languages?: [string, ...string[]] | null
+            languages?: string[] | null
             pbNote?: string
             cr?: string | {cr: string; lair?: string; coven?: string; xp?: number; xpLair?: number; xpMythic?: number}
-            vulnerable?: DamageVulnerabilityArray1
-            resist?: DamageResistArray1
-            immune?: DamageImmunityArray1
-            conditionImmune?: ConditionImmunityArray1
+            vulnerable?: DamageVulnerabilityArray
+            resist?: DamageResistArray
+            immune?: DamageImmunityArray
+            conditionImmune?: ConditionImmunityArray
             spellcasting?: EntrySpellcasting[] | null
             trait?:
-              | [
-                  {
-                    name: string
-                    entries: Entry[]
-                    type?: 'entries' | 'inset'
-                    /**
-                     * Forces a sort order. Traits with sort orders will always be arranged before those without.
-                     */
-                    sort?: number
-                  },
-                  ...{
-                    name: string
-                    entries: Entry[]
-                    type?: 'entries' | 'inset'
-                    /**
-                     * Forces a sort order. Traits with sort orders will always be arranged before those without.
-                     */
-                    sort?: number
-                  }[]
-                ]
+              | {
+                  name: string
+                  entries: Entry[]
+                  type?: 'entries' | 'inset'
+                  /**
+                   * Forces a sort order. Traits with sort orders will always be arranged before those without.
+                   */
+                  sort?: number
+                }[]
               | null
             actionNote?: string
             /**
              * @minItems 1
              */
-            actionHeader?: [Entry, ...Entry[]]
-            action?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
+            actionHeader?: Entry[]
+            action?: {name: string; entries: Entry[]}[] | null
             bonusNote?: string
             /**
              * @minItems 1
              */
-            bonusHeader?: [Entry, ...Entry[]]
-            bonus?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
+            bonusHeader?: Entry[]
+            bonus?: {name: string; entries: Entry[]}[] | null
             reactionNote?: string
             /**
              * @minItems 1
              */
-            reactionHeader?: [Entry, ...Entry[]]
-            reaction?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
-            legendaryGroup?: {name: string; source: string}
+            reactionHeader?: Entry[]
+            reaction?: {name: string; entries: Entry[]}[] | null
+            legendaryGroup?: {name: string; source: Source}
             legendaryActions?: number
             legendaryActionsLair?: number
             legendaryActionsLairCondition?: string
             /**
              * @minItems 1
              */
-            legendaryHeader?: [Entry, ...Entry[]]
-            legendary?: [{name?: string; entries: Entry[]}, ...{name?: string; entries: Entry[]}[]] | null
+            legendaryHeader?: Entry[]
+            legendary?: {name?: string; entries: Entry[]}[] | null
             /**
              * @minItems 1
              */
-            mythicHeader?: [Entry, ...Entry[]]
-            mythic?: [{name?: string; entries: Entry[]}, ...{name?: string; entries: Entry[]}[]] | null
+            mythicHeader?: Entry[]
+            mythic?: {name?: string; entries: Entry[]}[] | null
             variant?:
               | (
                   | {
                       name: string
                       type: 'variant'
-                      source?: string
-                      page?: string | number
+                      source?: Source
+                      page?: Page
                       data?: _EntryDataData
                       id?: string
-                      srd?: boolean | string
-                      srd52?: boolean | string
-                      basicRules?: true
-                      basicRules2024?: true
+                      srd?: Srd
+                      srd52?: Srd
+                      basicRules?: BasicRules
+                      basicRules2024?: BasicRules
                       entries: Entry[]
-                      token?: {name: string; source: string; page?: string | number; [k: string]: unknown}
+                      token?: {name: string; source: Source; page?: Page}
                       _version?:
-                        | {name?: string; source?: string; addAs: string}
-                        | {name?: string; source?: string; addHeadersAs: string}
+                        | {name?: string; source?: Source; addAs: string; addHeadersAs?: never}
+                        | {name?: string; source?: Source; addHeadersAs: string; addAs?: never}
                     }
                   | {
                       name?: string
                       type: 'inset'
-                      source?: string
-                      page?: string | number
+                      source?: Source
+                      page?: Page
                       data?: _EntryDataData
                       id?: string
-                      srd?: boolean | string
-                      srd52?: boolean | string
-                      basicRules?: true
-                      basicRules2024?: true
+                      srd?: Srd
+                      srd52?: Srd
+                      basicRules?: BasicRules
+                      basicRules2024?: BasicRules
                       entries: Entry[]
                       style?: string
-                      token?: {name: string; source: string; page?: string | number; [k: string]: unknown}
+                      token?: {name: string; source: Source; page?: Page}
                       _version?:
-                        | {name?: string; source?: string; addAs: string}
-                        | {name?: string; source?: string; addHeadersAs: string}
+                        | {name?: string; source?: Source; addAs: string; addHeadersAs?: never}
+                        | {name?: string; source?: Source; addHeadersAs: string; addAs?: never}
                     }
                 )[]
               | null
-            page?: string | number
+            page?: Page
             familiar?: true | null
-            additionalSources?: AdditionalSources1
+            additionalSources?: AdditionalSources
             hasToken?: true
             tokenCredit?: string
             tokenCustom?: true
@@ -3462,123 +2227,64 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            environment?: [
-              (
-                | 'any'
-                | 'underwater'
-                | 'coastal'
-                | 'mountain'
-                | 'grassland'
-                | 'hill'
-                | 'arctic'
-                | 'urban'
-                | 'forest'
-                | 'swamp'
-                | 'underdark'
-                | 'desert'
-                | 'badlands'
-                | 'farmland'
-                | 'planar'
-                | 'planar, transitive'
-                | 'planar, elemental'
-                | 'planar, inner'
-                | 'planar, upper'
-                | 'planar, lower'
-                | 'planar, feywild'
-                | 'planar, shadowfell'
-                | 'planar, water'
-                | 'planar, earth'
-                | 'planar, fire'
-                | 'planar, air'
-                | 'planar, ooze'
-                | 'planar, magma'
-                | 'planar, ash'
-                | 'planar, ice'
-                | 'planar, elemental chaos'
-                | 'planar, ethereal'
-                | 'planar, astral'
-                | 'planar, arborea'
-                | 'planar, arcadia'
-                | 'planar, beastlands'
-                | 'planar, bytopia'
-                | 'planar, elysium'
-                | 'planar, mount celestia'
-                | 'planar, ysgard'
-                | 'planar, abyss'
-                | 'planar, acheron'
-                | 'planar, carceri'
-                | 'planar, gehenna'
-                | 'planar, hades'
-                | 'planar, nine hells'
-                | 'planar, pandemonium'
-                | 'planar, limbo'
-                | 'planar, mechanus'
-                | 'planar, outlands'
-                | 'planar, emerald dream'
-                | 'planar, twisting nether'
-              ),
-              ...(
-                | 'any'
-                | 'underwater'
-                | 'coastal'
-                | 'mountain'
-                | 'grassland'
-                | 'hill'
-                | 'arctic'
-                | 'urban'
-                | 'forest'
-                | 'swamp'
-                | 'underdark'
-                | 'desert'
-                | 'badlands'
-                | 'farmland'
-                | 'planar'
-                | 'planar, transitive'
-                | 'planar, elemental'
-                | 'planar, inner'
-                | 'planar, upper'
-                | 'planar, lower'
-                | 'planar, feywild'
-                | 'planar, shadowfell'
-                | 'planar, water'
-                | 'planar, earth'
-                | 'planar, fire'
-                | 'planar, air'
-                | 'planar, ooze'
-                | 'planar, magma'
-                | 'planar, ash'
-                | 'planar, ice'
-                | 'planar, elemental chaos'
-                | 'planar, ethereal'
-                | 'planar, astral'
-                | 'planar, arborea'
-                | 'planar, arcadia'
-                | 'planar, beastlands'
-                | 'planar, bytopia'
-                | 'planar, elysium'
-                | 'planar, mount celestia'
-                | 'planar, ysgard'
-                | 'planar, abyss'
-                | 'planar, acheron'
-                | 'planar, carceri'
-                | 'planar, gehenna'
-                | 'planar, hades'
-                | 'planar, nine hells'
-                | 'planar, pandemonium'
-                | 'planar, limbo'
-                | 'planar, mechanus'
-                | 'planar, outlands'
-                | 'planar, emerald dream'
-                | 'planar, twisting nether'
-              )[]
-            ]
+            environment?: (
+              | 'any'
+              | 'underwater'
+              | 'coastal'
+              | 'mountain'
+              | 'grassland'
+              | 'hill'
+              | 'arctic'
+              | 'urban'
+              | 'forest'
+              | 'swamp'
+              | 'underdark'
+              | 'desert'
+              | 'badlands'
+              | 'farmland'
+              | 'planar'
+              | 'planar, transitive'
+              | 'planar, elemental'
+              | 'planar, inner'
+              | 'planar, upper'
+              | 'planar, lower'
+              | 'planar, feywild'
+              | 'planar, shadowfell'
+              | 'planar, water'
+              | 'planar, earth'
+              | 'planar, fire'
+              | 'planar, air'
+              | 'planar, ooze'
+              | 'planar, magma'
+              | 'planar, ash'
+              | 'planar, ice'
+              | 'planar, elemental chaos'
+              | 'planar, ethereal'
+              | 'planar, astral'
+              | 'planar, arborea'
+              | 'planar, arcadia'
+              | 'planar, beastlands'
+              | 'planar, bytopia'
+              | 'planar, elysium'
+              | 'planar, mount celestia'
+              | 'planar, ysgard'
+              | 'planar, abyss'
+              | 'planar, acheron'
+              | 'planar, carceri'
+              | 'planar, gehenna'
+              | 'planar, hades'
+              | 'planar, nine hells'
+              | 'planar, pandemonium'
+              | 'planar, limbo'
+              | 'planar, mechanus'
+              | 'planar, outlands'
+              | 'planar, emerald dream'
+              | 'planar, twisting nether'
+            )[]
             /**
              * @minItems 1
              */
-            treasure?: [
-              'any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics',
-              ...('any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics')[]
-            ]
+            treasure?: ('any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics')[]
             soundClip?: MediaHref
             dragonCastingColor?:
               | 'black'
@@ -3746,54 +2452,9 @@ export type EntryStatblockInline =
             spellcastingTags?: (
               'P' | 'I' | 'F' | 'S' | 'O' | 'CA' | 'CB' | 'CC' | 'CD' | 'CP' | 'CR' | 'CS' | 'CL' | 'CW'
             )[]
-            /**
-             * Items: - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            damageTags?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
-            /**
-             * Items: - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            damageTagsSpell?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
-            /**
-             * Items: - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            damageTagsLegendary?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
+            damageTags?: DataDamageTags[]
+            damageTagsSpell?: DataDamageTags[]
+            damageTagsLegendary?: DataDamageTags[]
             /**
              * Items: - AOE: Has Areas of Effect
              * - CUR: Inflicts Curse
@@ -3814,7 +2475,7 @@ export type EntryStatblockInline =
              *
              * Items: A UID, e.g. "longsword|phb"
              */
-            attachedItems?: [string, ...string[]]
+            attachedItems?: string[]
             conditionInflict?: TagsConditions
             conditionInflictLegendary?: TagsConditions
             conditionInflictSpell?: TagsConditions
@@ -3825,7 +2486,7 @@ export type EntryStatblockInline =
              * Intended for homebrew use only.
              */
             footer?: Entry[]
-            legacy?: true
+            legacy?: Legacy
             /**
              * The spell used to summon this creature; specifically for TCE-esque summon spells.
              */
@@ -3849,7 +2510,7 @@ export type EntryStatblockInline =
              *
              * E.g. "axe beak|mm".
              */
-            seeAlsoItem?: [string, ...string[]]
+            seeAlsoItem?: string[]
             /**
              * An internal flag indicating this creature is a copy of another, and is a temporary/placeholder entry which will be factored out using the "_copy" format at a later date.
              */
@@ -3857,7 +2518,7 @@ export type EntryStatblockInline =
             _versions?: (
               | {
                   name: string
-                  source: string
+                  source: Source
                   _mod?: _ModObject
                   /**
                    * Note that this is currently largely unsupported and unstable, and may be adjusted/removed in future.
@@ -3867,35 +2528,41 @@ export type EntryStatblockInline =
                    * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
                    */
                   _preserve?: _PreserveObject
-                  [k: string]: unknown
                 }
               | {
                   _abstract: {
                     name: string
-                    source: string
+                    source: Source
                     _mod: _ModObject
                     /**
                      * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
                      */
                     _preserve?: _PreserveObject
-                    [k: string]: unknown
                   }
                   /**
                    * @minItems 1
                    */
-                  _implementations: [
-                    {_variables: {[k: string]: unknown}; [k: string]: unknown},
-                    ...{_variables: {[k: string]: unknown}; [k: string]: unknown}[]
-                  ]
+                  _implementations: {_variables: {[k: string]: unknown}}[]
+                  _mod?: never
+                  _preserve?: never
+                  _templates?: never
+                  name?: never
+                  source?: never
                 }
-              | CreatureData
+              | (CreatureData & {
+                  _abstract?: never
+                  _implementations?: never
+                  _mod?: never
+                  _preserve?: never
+                  _templates?: never
+                })
             )[]
             hasFluff?: true
             hasFluffImages?: true
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -3903,45 +2570,46 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'legendaryGroup'
       statblockData:
         | {
             name: string
-            source: string
-            page?: string | number
-            additionalSources?: AdditionalSources1
+            source: Source
+            page?: Page
+            additionalSources?: AdditionalSources
             /**
              * @minItems 1
              */
-            lairActions?: [Entry, ...Entry[]]
+            lairActions?: Entry[]
             /**
              * @minItems 1
              */
-            regionalEffects?: [Entry, ...Entry[]]
+            regionalEffects?: Entry[]
             /**
              * @minItems 1
              */
-            mythicEncounter?: [Entry, ...Entry[]]
+            mythicEncounter?: Entry[]
             _versions?: VersionsArray
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
-            additionalSources?: AdditionalSources1
+            source?: Source
+            page?: Page
+            additionalSources?: AdditionalSources
             /**
              * @minItems 1
              */
-            lairActions?: [Entry, ...Entry[]]
+            lairActions?: Entry[]
             /**
              * @minItems 1
              */
-            regionalEffects?: [Entry, ...Entry[]]
+            regionalEffects?: Entry[]
             /**
              * @minItems 1
              */
-            mythicEncounter?: [Entry, ...Entry[]]
+            mythicEncounter?: Entry[]
             _versions?: VersionsArray
             _copy: CopyBlockCopyGeneric
           }
@@ -3950,29 +2618,18 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'spell'
       statblockData:
         | {
             name: string
-            alias?: Alias1
+            alias?: Alias
             level: number
-            /**
-             * - A: Abjuration
-             * - C: Conjuration
-             * - D: Divination
-             * - E: Enchantment
-             * - V: Evocation
-             * - I: Illusion
-             * - N: Necromancy
-             * - T: Transmutation
-             * - P: Psychic
-             */
-            school: 'A' | 'C' | 'D' | 'E' | 'V' | 'I' | 'N' | 'T' | 'P'
+            school: SpellSchool
             /**
              * @minItems 1
              */
-            subschools?: ['contaminated', ...'contaminated'[]]
+            subschools?: 'contaminated'[]
             meta?: {ritual?: boolean; technomagic?: boolean}
             time: Time[]
             range: {
@@ -4014,142 +2671,32 @@ export type EntryStatblockInline =
             duration: DurationEffect
             entries: Entry[]
             entriesHigherLevel?: Entry[]
-            source: string
-            page?: string | number
-            additionalSources?: AdditionalSources1
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            damageInflict?: (
-              | 'acid'
-              | 'bludgeoning'
-              | 'cold'
-              | 'fire'
-              | 'force'
-              | 'lightning'
-              | 'necrotic'
-              | 'piercing'
-              | 'poison'
-              | 'psychic'
-              | 'radiant'
-              | 'slashing'
-              | 'thunder'
-            )[]
+            source: Source
+            page?: Page
+            additionalSources?: AdditionalSources
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            damageInflict?: DataDamageType[]
             /**
              * @minItems 1
              */
-            damageResist?: [
-              (
-                | 'acid'
-                | 'bludgeoning'
-                | 'cold'
-                | 'fire'
-                | 'force'
-                | 'lightning'
-                | 'necrotic'
-                | 'piercing'
-                | 'poison'
-                | 'psychic'
-                | 'radiant'
-                | 'slashing'
-                | 'thunder'
-              ),
-              ...(
-                | 'acid'
-                | 'bludgeoning'
-                | 'cold'
-                | 'fire'
-                | 'force'
-                | 'lightning'
-                | 'necrotic'
-                | 'piercing'
-                | 'poison'
-                | 'psychic'
-                | 'radiant'
-                | 'slashing'
-                | 'thunder'
-              )[]
-            ]
+            damageResist?: DataDamageType[]
             /**
              * @minItems 1
              */
-            damageImmune?: [
-              (
-                | 'acid'
-                | 'bludgeoning'
-                | 'cold'
-                | 'fire'
-                | 'force'
-                | 'lightning'
-                | 'necrotic'
-                | 'piercing'
-                | 'poison'
-                | 'psychic'
-                | 'radiant'
-                | 'slashing'
-                | 'thunder'
-              ),
-              ...(
-                | 'acid'
-                | 'bludgeoning'
-                | 'cold'
-                | 'fire'
-                | 'force'
-                | 'lightning'
-                | 'necrotic'
-                | 'piercing'
-                | 'poison'
-                | 'psychic'
-                | 'radiant'
-                | 'slashing'
-                | 'thunder'
-              )[]
-            ]
+            damageImmune?: DataDamageType[]
             /**
              * @minItems 1
              */
-            damageVulnerable?: [
-              (
-                | 'acid'
-                | 'bludgeoning'
-                | 'cold'
-                | 'fire'
-                | 'force'
-                | 'lightning'
-                | 'necrotic'
-                | 'piercing'
-                | 'poison'
-                | 'psychic'
-                | 'radiant'
-                | 'slashing'
-                | 'thunder'
-              ),
-              ...(
-                | 'acid'
-                | 'bludgeoning'
-                | 'cold'
-                | 'fire'
-                | 'force'
-                | 'lightning'
-                | 'necrotic'
-                | 'piercing'
-                | 'poison'
-                | 'psychic'
-                | 'radiant'
-                | 'slashing'
-                | 'thunder'
-              )[]
-            ]
+            damageVulnerable?: DataDamageType[]
             conditionInflict?: TagsConditions
             conditionImmune?: TagsConditions
             savingThrow?: TagsSavingThrow
             /**
              * @minItems 1
              */
-            abilityCheck?: [
-              'strength' | 'constitution' | 'dexterity' | 'intelligence' | 'wisdom' | 'charisma',
-              ...('strength' | 'constitution' | 'dexterity' | 'intelligence' | 'wisdom' | 'charisma')[]
-            ]
+            abilityCheck?: ('strength' | 'constitution' | 'dexterity' | 'intelligence' | 'wisdom' | 'charisma')[]
             /**
              * @minItems 1
              *
@@ -4157,7 +2704,7 @@ export type EntryStatblockInline =
              * - R: Ranged
              * - O: Other/Unknown
              */
-            spellAttack?: ['M' | 'R' | 'O', ...('M' | 'R' | 'O')[]]
+            spellAttack?: ('M' | 'R' | 'O')[]
             /**
              * By convention, only the effects of the spell cast at its base level are considered when populating these.
              *
@@ -4176,10 +2723,7 @@ export type EntryStatblockInline =
              *
              * @minItems 1
              */
-            areaTags?: [
-              'ST' | 'MT' | 'R' | 'N' | 'C' | 'Y' | 'H' | 'E' | 'L' | 'S' | 'Q' | 'W',
-              ...('ST' | 'MT' | 'R' | 'N' | 'C' | 'Y' | 'H' | 'E' | 'L' | 'S' | 'Q' | 'W')[]
-            ]
+            areaTags?: ('ST' | 'MT' | 'R' | 'N' | 'C' | 'Y' | 'H' | 'E' | 'L' | 'S' | 'Q' | 'W')[]
             /**
              * - AAD: Additional Attack Damage
              * - ADV: Grants Advantage
@@ -4209,132 +2753,56 @@ export type EntryStatblockInline =
              *
              * @minItems 1
              */
-            miscTags?: [
-              (
-                | 'AAD'
-                | 'ADV'
-                | 'ALT'
-                | 'BO'
-                | 'DFT'
-                | 'FMV'
-                | 'HL'
-                | 'LGT'
-                | 'LGTS'
-                | 'MAC'
-                | 'OBJ'
-                | 'OBS'
-                | 'PIR'
-                | 'PRM'
-                | 'PS'
-                | 'RO'
-                | 'SCL'
-                | 'SCT'
-                | 'SMN'
-                | 'SGT'
-                | 'THP'
-                | 'TP'
-                | 'UA'
-                | 'UBA'
-                | 'WLT'
-              ),
-              ...(
-                | 'AAD'
-                | 'ADV'
-                | 'ALT'
-                | 'BO'
-                | 'DFT'
-                | 'FMV'
-                | 'HL'
-                | 'LGT'
-                | 'LGTS'
-                | 'MAC'
-                | 'OBJ'
-                | 'OBS'
-                | 'PIR'
-                | 'PRM'
-                | 'PS'
-                | 'RO'
-                | 'SCL'
-                | 'SCT'
-                | 'SMN'
-                | 'SGT'
-                | 'THP'
-                | 'TP'
-                | 'UA'
-                | 'UBA'
-                | 'WLT'
-              )[]
-            ]
+            miscTags?: (
+              | 'AAD'
+              | 'ADV'
+              | 'ALT'
+              | 'BO'
+              | 'DFT'
+              | 'FMV'
+              | 'HL'
+              | 'LGT'
+              | 'LGTS'
+              | 'MAC'
+              | 'OBJ'
+              | 'OBS'
+              | 'PIR'
+              | 'PRM'
+              | 'PS'
+              | 'RO'
+              | 'SCL'
+              | 'SCT'
+              | 'SMN'
+              | 'SGT'
+              | 'THP'
+              | 'TP'
+              | 'UA'
+              | 'UBA'
+              | 'WLT'
+            )[]
             /**
              * @minItems 1
              */
-            affectsCreatureType?: [
-              (
-                | 'aberration'
-                | 'beast'
-                | 'celestial'
-                | 'construct'
-                | 'dragon'
-                | 'elemental'
-                | 'fey'
-                | 'fiend'
-                | 'giant'
-                | 'humanoid'
-                | 'monstrosity'
-                | 'ooze'
-                | 'plant'
-                | 'undead'
-                | 'vehicle'
-                | 'special'
-              ),
-              ...(
-                | 'aberration'
-                | 'beast'
-                | 'celestial'
-                | 'construct'
-                | 'dragon'
-                | 'elemental'
-                | 'fey'
-                | 'fiend'
-                | 'giant'
-                | 'humanoid'
-                | 'monstrosity'
-                | 'ooze'
-                | 'plant'
-                | 'undead'
-                | 'vehicle'
-                | 'special'
-              )[]
-            ]
-            legacy?: true
+            affectsCreatureType?: CreatureType[]
+            legacy?: Legacy
             scalingLevelDice?: ScalingLevelDiceItem[] | ScalingLevelDiceItem
             hasFluff?: boolean
             hasFluffImages?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
-            alias?: Alias1
+            alias?: Alias
             level?: number
-            /**
-             * - A: Abjuration
-             * - C: Conjuration
-             * - D: Divination
-             * - E: Enchantment
-             * - V: Evocation
-             * - I: Illusion
-             * - N: Necromancy
-             * - T: Transmutation
-             * - P: Psychic
-             */
-            school?: 'A' | 'C' | 'D' | 'E' | 'V' | 'I' | 'N' | 'T' | 'P'
+            school?: SpellSchool
             /**
              * @minItems 1
              */
-            subschools?: ['contaminated', ...'contaminated'[]]
+            subschools?: 'contaminated'[]
             meta?: {ritual?: boolean; technomagic?: boolean}
             time?: Time[]
             range?: {
@@ -4376,142 +2844,32 @@ export type EntryStatblockInline =
             duration?: DurationEffect
             entries?: Entry[]
             entriesHigherLevel?: Entry[]
-            source?: string
-            page?: string | number
-            additionalSources?: AdditionalSources1
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            damageInflict?: (
-              | 'acid'
-              | 'bludgeoning'
-              | 'cold'
-              | 'fire'
-              | 'force'
-              | 'lightning'
-              | 'necrotic'
-              | 'piercing'
-              | 'poison'
-              | 'psychic'
-              | 'radiant'
-              | 'slashing'
-              | 'thunder'
-            )[]
+            source?: Source
+            page?: Page
+            additionalSources?: AdditionalSources
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            damageInflict?: DataDamageType[]
             /**
              * @minItems 1
              */
-            damageResist?: [
-              (
-                | 'acid'
-                | 'bludgeoning'
-                | 'cold'
-                | 'fire'
-                | 'force'
-                | 'lightning'
-                | 'necrotic'
-                | 'piercing'
-                | 'poison'
-                | 'psychic'
-                | 'radiant'
-                | 'slashing'
-                | 'thunder'
-              ),
-              ...(
-                | 'acid'
-                | 'bludgeoning'
-                | 'cold'
-                | 'fire'
-                | 'force'
-                | 'lightning'
-                | 'necrotic'
-                | 'piercing'
-                | 'poison'
-                | 'psychic'
-                | 'radiant'
-                | 'slashing'
-                | 'thunder'
-              )[]
-            ]
+            damageResist?: DataDamageType[]
             /**
              * @minItems 1
              */
-            damageImmune?: [
-              (
-                | 'acid'
-                | 'bludgeoning'
-                | 'cold'
-                | 'fire'
-                | 'force'
-                | 'lightning'
-                | 'necrotic'
-                | 'piercing'
-                | 'poison'
-                | 'psychic'
-                | 'radiant'
-                | 'slashing'
-                | 'thunder'
-              ),
-              ...(
-                | 'acid'
-                | 'bludgeoning'
-                | 'cold'
-                | 'fire'
-                | 'force'
-                | 'lightning'
-                | 'necrotic'
-                | 'piercing'
-                | 'poison'
-                | 'psychic'
-                | 'radiant'
-                | 'slashing'
-                | 'thunder'
-              )[]
-            ]
+            damageImmune?: DataDamageType[]
             /**
              * @minItems 1
              */
-            damageVulnerable?: [
-              (
-                | 'acid'
-                | 'bludgeoning'
-                | 'cold'
-                | 'fire'
-                | 'force'
-                | 'lightning'
-                | 'necrotic'
-                | 'piercing'
-                | 'poison'
-                | 'psychic'
-                | 'radiant'
-                | 'slashing'
-                | 'thunder'
-              ),
-              ...(
-                | 'acid'
-                | 'bludgeoning'
-                | 'cold'
-                | 'fire'
-                | 'force'
-                | 'lightning'
-                | 'necrotic'
-                | 'piercing'
-                | 'poison'
-                | 'psychic'
-                | 'radiant'
-                | 'slashing'
-                | 'thunder'
-              )[]
-            ]
+            damageVulnerable?: DataDamageType[]
             conditionInflict?: TagsConditions
             conditionImmune?: TagsConditions
             savingThrow?: TagsSavingThrow
             /**
              * @minItems 1
              */
-            abilityCheck?: [
-              'strength' | 'constitution' | 'dexterity' | 'intelligence' | 'wisdom' | 'charisma',
-              ...('strength' | 'constitution' | 'dexterity' | 'intelligence' | 'wisdom' | 'charisma')[]
-            ]
+            abilityCheck?: ('strength' | 'constitution' | 'dexterity' | 'intelligence' | 'wisdom' | 'charisma')[]
             /**
              * @minItems 1
              *
@@ -4519,7 +2877,7 @@ export type EntryStatblockInline =
              * - R: Ranged
              * - O: Other/Unknown
              */
-            spellAttack?: ['M' | 'R' | 'O', ...('M' | 'R' | 'O')[]]
+            spellAttack?: ('M' | 'R' | 'O')[]
             /**
              * By convention, only the effects of the spell cast at its base level are considered when populating these.
              *
@@ -4538,10 +2896,7 @@ export type EntryStatblockInline =
              *
              * @minItems 1
              */
-            areaTags?: [
-              'ST' | 'MT' | 'R' | 'N' | 'C' | 'Y' | 'H' | 'E' | 'L' | 'S' | 'Q' | 'W',
-              ...('ST' | 'MT' | 'R' | 'N' | 'C' | 'Y' | 'H' | 'E' | 'L' | 'S' | 'Q' | 'W')[]
-            ]
+            areaTags?: ('ST' | 'MT' | 'R' | 'N' | 'C' | 'Y' | 'H' | 'E' | 'L' | 'S' | 'Q' | 'W')[]
             /**
              * - AAD: Additional Attack Damage
              * - ADV: Grants Advantage
@@ -4571,111 +2926,45 @@ export type EntryStatblockInline =
              *
              * @minItems 1
              */
-            miscTags?: [
-              (
-                | 'AAD'
-                | 'ADV'
-                | 'ALT'
-                | 'BO'
-                | 'DFT'
-                | 'FMV'
-                | 'HL'
-                | 'LGT'
-                | 'LGTS'
-                | 'MAC'
-                | 'OBJ'
-                | 'OBS'
-                | 'PIR'
-                | 'PRM'
-                | 'PS'
-                | 'RO'
-                | 'SCL'
-                | 'SCT'
-                | 'SMN'
-                | 'SGT'
-                | 'THP'
-                | 'TP'
-                | 'UA'
-                | 'UBA'
-                | 'WLT'
-              ),
-              ...(
-                | 'AAD'
-                | 'ADV'
-                | 'ALT'
-                | 'BO'
-                | 'DFT'
-                | 'FMV'
-                | 'HL'
-                | 'LGT'
-                | 'LGTS'
-                | 'MAC'
-                | 'OBJ'
-                | 'OBS'
-                | 'PIR'
-                | 'PRM'
-                | 'PS'
-                | 'RO'
-                | 'SCL'
-                | 'SCT'
-                | 'SMN'
-                | 'SGT'
-                | 'THP'
-                | 'TP'
-                | 'UA'
-                | 'UBA'
-                | 'WLT'
-              )[]
-            ]
+            miscTags?: (
+              | 'AAD'
+              | 'ADV'
+              | 'ALT'
+              | 'BO'
+              | 'DFT'
+              | 'FMV'
+              | 'HL'
+              | 'LGT'
+              | 'LGTS'
+              | 'MAC'
+              | 'OBJ'
+              | 'OBS'
+              | 'PIR'
+              | 'PRM'
+              | 'PS'
+              | 'RO'
+              | 'SCL'
+              | 'SCT'
+              | 'SMN'
+              | 'SGT'
+              | 'THP'
+              | 'TP'
+              | 'UA'
+              | 'UBA'
+              | 'WLT'
+            )[]
             /**
              * @minItems 1
              */
-            affectsCreatureType?: [
-              (
-                | 'aberration'
-                | 'beast'
-                | 'celestial'
-                | 'construct'
-                | 'dragon'
-                | 'elemental'
-                | 'fey'
-                | 'fiend'
-                | 'giant'
-                | 'humanoid'
-                | 'monstrosity'
-                | 'ooze'
-                | 'plant'
-                | 'undead'
-                | 'vehicle'
-                | 'special'
-              ),
-              ...(
-                | 'aberration'
-                | 'beast'
-                | 'celestial'
-                | 'construct'
-                | 'dragon'
-                | 'elemental'
-                | 'fey'
-                | 'fiend'
-                | 'giant'
-                | 'humanoid'
-                | 'monstrosity'
-                | 'ooze'
-                | 'plant'
-                | 'undead'
-                | 'vehicle'
-                | 'special'
-              )[]
-            ]
-            legacy?: true
+            affectsCreatureType?: CreatureType[]
+            legacy?: Legacy
             scalingLevelDice?: ScalingLevelDiceItem[] | ScalingLevelDiceItem
             hasFluff?: boolean
             hasFluffImages?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -4683,7 +2972,7 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'action'
       statblockData: Action
       style?: _EntryDataStyle
@@ -4691,14 +2980,14 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'item'
       statblockData:
-        | _Item
+        | (_Item & {_copy?: never})
         | {
             name?: string
-            alias?: Alias1
-            group?: Group1
+            alias?: Alias
+            group?: Group
             /**
              * - $|DMG: Treasure
              * - $A|DMG: Treasure (Art Object)
@@ -4974,20 +3263,15 @@ export type EntryStatblockInline =
               | 'WD|DMG'
               | 'WD|XDMG'
             rarity?:
-              | 'rare'
-              | 'uncommon'
-              | 'very rare'
-              | 'legendary'
-              | 'artifact'
-              | 'common'
+              | Rarity
               /**
                * "none" is for mundane items. "unknown (magic)" is for miscellaneous magical items. "unknown" is for miscellaneous mundane items. "varies" is for item groups, or for magic variants, where it has the special functionality of maintaining a base item's rarity when creating specific variants.
                */
               | ('none' | 'unknown' | 'unknown (magic)' | 'varies')
-            source?: string
-            page?: string | number
-            additionalSources?: AdditionalSources1
-            reprintedAs?: ReprintedAs1
+            source?: Source
+            page?: Page
+            additionalSources?: AdditionalSources
+            reprintedAs?: ReprintedAs
             baseItem?: string
             ac?: number
             age?: 'futuristic' | 'modern' | 'renaissance'
@@ -5000,22 +3284,7 @@ export type EntryStatblockInline =
              * The versatile or alternative damage dice of the weapon, e.g. "1d10"
              */
             dmg2?: string
-            /**
-             * - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            dmgType?: 'A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T'
+            dmgType?: DataDamageTags
             entries?: Entry[]
             additionalEntries?: Entry[]
             property?: ItemPropertyOrWrapperArray
@@ -5027,10 +3296,10 @@ export type EntryStatblockInline =
              */
             reqAttuneAlt?: string | boolean
             curse?: boolean
-            vulnerable?: DamageVulnerabilityArray1
-            resist?: DamageResistArray1
-            immune?: DamageImmunityArray1
-            conditionImmune?: ConditionImmunityArray1
+            vulnerable?: DamageVulnerabilityArray
+            resist?: DamageResistArray
+            immune?: DamageImmunityArray
+            conditionImmune?: ConditionImmunityArray
             /**
              * A descriptive field that can be used to complete entries in variants.
              */
@@ -5062,12 +3331,7 @@ export type EntryStatblockInline =
             value?: number | null
             valueMult?: number
             valueRarity?:
-              | 'rare'
-              | 'uncommon'
-              | 'very rare'
-              | 'legendary'
-              | 'artifact'
-              | 'common'
+              | Rarity
               /**
                * "none" is for mundane items. "unknown (magic)" is for miscellaneous magical items. "unknown" is for miscellaneous mundane items. "varies" is for item groups, or for magic variants, where it has the special functionality of maintaining a base item's rarity when creating specific variants.
                */
@@ -5122,7 +3386,7 @@ export type EntryStatblockInline =
             optionalfeatures?: ItemOptionalfeatures
             classFeatures?: ItemClassFeatures
             attachedSpells?:
-              | [string, ...string[]]
+              | string[]
               /**
                * Attached spells broken down by usage type.
                */
@@ -5139,7 +3403,7 @@ export type EntryStatblockInline =
                    * Optionally specify the ability score used for e.g. racial spellcasting
                    */
                   ability?:
-                    | {choose: ('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]}
+                    | {choose: AbilityScoreAbbreviation[]}
                     /**
                      * "inherit" is used for special cases, where the ability score matches a choice the player made when taking the feature
                      */
@@ -5171,9 +3435,9 @@ export type EntryStatblockInline =
             bonusProficiencyBonus?: string
             bonusSavingThrowConcentration?: string
             modifySpeed?: ItemModifySpeed
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            legacy?: true
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            legacy?: Legacy
             /**
              * If the item's pack contents should be treated as one atomic unit, rather than handled as individual sub-items.
              */
@@ -5187,12 +3451,7 @@ export type EntryStatblockInline =
                * Value in cubic feet.
                */
               volume?: number[]
-              item?: {
-                /**
-                 * This interface was referenced via the `patternProperty` ".*".
-                 */
-                [k: string]: number
-              }[]
+              item?: {[k: string]: number}[]
               /**
                * If the container renders its contents weightless.
                */
@@ -5223,7 +3482,7 @@ export type EntryStatblockInline =
              *
              * Ex.: "deck of many things|dmg".
              */
-            seeAlsoDeck?: [string, ...string[]]
+            seeAlsoDeck?: string[]
             /**
              * @minItems 1
              *
@@ -5231,7 +3490,7 @@ export type EntryStatblockInline =
              *
              * Ex.: "rowboat|gos".
              */
-            seeAlsoVehicle?: [string, ...string[]]
+            seeAlsoVehicle?: string[]
             reqAttuneTags?: ReqAttuneTags
             reqAttuneAltTags?: ReqAttuneTags
             miscTags?: ItemMiscTags
@@ -5248,10 +3507,10 @@ export type EntryStatblockInline =
              * Whether this item has references within its data to dedicated "itemEntry"s.
              */
             hasRefs?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -5259,14 +3518,14 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'background'
       statblockData:
         | {
             name: string
-            source: string
-            page?: string | number
-            reprintedAs?: ReprintedAs1
+            source: Source
+            page?: Page
+            reprintedAs?: ReprintedAs
             /**
              * A context-sensitive behaviour hint. Generally, entities marked with `"edition": "one"` will not be modified (as they are assumed to be up-to-date) prior to display/use, and entities lacking an `"edition"` or using `"edition": "classic"` may be modified to better suit modern rules. For example:
              * - Classes/subclasses: an edition mismatch between class and subclass will prompt the renderer to add a note that the subclass is from a different game edition, and that feature levels may have to be adjusted accordingly (notably, when rendering synthetic subclass copies)
@@ -5274,46 +3533,39 @@ export type EntryStatblockInline =
              */
             edition?: 'classic' | 'one'
             prerequisite?: Prerequisite
-            skillProficiencies: SkillProficiencies1
-            toolProficiencies?: ToolProficiencies1
-            languageProficiencies?: LanguageProficiencies1
-            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies1
-            weaponProficiencies?: WeaponProficiencies
-            /**
-             * Use "true" to match "weaponProficiencies".
-             */
-            itemMasteries?: WeaponProficiencies | true
-            itemMasteriesProgression?: ItemMasteriesProgression1
-            armorProficiencies?: ArmorProficiencies1
+            skillProficiencies: SkillProficiencies
+            toolProficiencies?: ToolProficiencies
+            languageProficiencies?: LanguageProficiencies
+            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies
+            weaponProficiencies?: _WeaponProficiencies
+            itemMasteries?: ItemMasteries
+            itemMasteriesProgression?: ItemMasteriesProgression
+            armorProficiencies?: ArmorProficiencies
             feats?: AdditionalFeatsArray
             entries: Entry[]
-            additionalSources?: AdditionalSources1
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
+            additionalSources?: AdditionalSources
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
             startingEquipment?: StartingEquipment
             additionalSpells?: AdditionalSpellsArray
-            ability?: AbilityScores1
+            ability?: AbilityScores
             /**
              * A lookup of other properties which should be tied to the "Feature: ..." entry. This is used when e.g. customizing a background during import to a VTT.
              */
-            fromFeature?: {
-              /**
-               * This interface was referenced via the `patternProperty` "^.*$".
-               */
-              [k: string]: true
-            }
+            fromFeature?: {[k: string]: true}
             hasFluff?: boolean
             hasFluffImages?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
-            reprintedAs?: ReprintedAs1
+            source?: Source
+            page?: Page
+            reprintedAs?: ReprintedAs
             /**
              * A context-sensitive behaviour hint. Generally, entities marked with `"edition": "one"` will not be modified (as they are assumed to be up-to-date) prior to display/use, and entities lacking an `"edition"` or using `"edition": "classic"` may be modified to better suit modern rules. For example:
              * - Classes/subclasses: an edition mismatch between class and subclass will prompt the renderer to add a note that the subclass is from a different game edition, and that feature levels may have to be adjusted accordingly (notably, when rendering synthetic subclass copies)
@@ -5321,40 +3573,32 @@ export type EntryStatblockInline =
              */
             edition?: 'classic' | 'one'
             prerequisite?: Prerequisite
-            skillProficiencies?: SkillProficiencies1
-            toolProficiencies?: ToolProficiencies1
-            languageProficiencies?: LanguageProficiencies1
-            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies1
-            weaponProficiencies?: WeaponProficiencies
-            /**
-             * Use "true" to match "weaponProficiencies".
-             */
-            itemMasteries?: WeaponProficiencies | true
-            itemMasteriesProgression?: ItemMasteriesProgression1
-            armorProficiencies?: ArmorProficiencies1
+            skillProficiencies?: SkillProficiencies
+            toolProficiencies?: ToolProficiencies
+            languageProficiencies?: LanguageProficiencies
+            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies
+            weaponProficiencies?: _WeaponProficiencies
+            itemMasteries?: ItemMasteries
+            itemMasteriesProgression?: ItemMasteriesProgression
+            armorProficiencies?: ArmorProficiencies
             feats?: AdditionalFeatsArray
             entries?: Entry[]
-            additionalSources?: AdditionalSources1
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
+            additionalSources?: AdditionalSources
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
             startingEquipment?: StartingEquipment
             additionalSpells?: AdditionalSpellsArray
-            ability?: AbilityScores1
+            ability?: AbilityScores
             /**
              * A lookup of other properties which should be tied to the "Feature: ..." entry. This is used when e.g. customizing a background during import to a VTT.
              */
-            fromFeature?: {
-              /**
-               * This interface was referenced via the `patternProperty` "^.*$".
-               */
-              [k: string]: true
-            }
+            fromFeature?: {[k: string]: true}
             hasFluff?: boolean
             hasFluffImages?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -5362,15 +3606,15 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'charoption'
       statblockData:
         | {
             name: string
             entries: Entry[]
-            source: string
-            page?: string | number
-            reprintedAs?: ReprintedAs1
+            source: Source
+            page?: Page
+            reprintedAs?: ReprintedAs
             /**
              * Items: - CS: Character Secret
              * - DG: Dark Gift
@@ -5380,22 +3624,23 @@ export type EntryStatblockInline =
              * - SG: Supernatural Gift
              */
             optionType: ('CS' | 'DG' | 'OF' | 'PTH' | 'RF:B' | 'SG')[]
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
             hasFluff?: boolean
             hasFluffImages?: boolean
             prerequisite?: Prerequisite
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
             entries?: Entry[]
-            source?: string
-            page?: string | number
-            reprintedAs?: ReprintedAs1
+            source?: Source
+            page?: Page
+            reprintedAs?: ReprintedAs
             /**
              * Items: - CS: Character Secret
              * - DG: Dark Gift
@@ -5405,15 +3650,15 @@ export type EntryStatblockInline =
              * - SG: Supernatural Gift
              */
             optionType?: ('CS' | 'DG' | 'OF' | 'PTH' | 'RF:B' | 'SG')[]
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
             hasFluff?: boolean
             hasFluffImages?: boolean
             prerequisite?: Prerequisite
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -5421,15 +3666,15 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'condition'
-      statblockData: Status
+      statblockData: _ConditionDiseaseBase
       style?: _EntryDataStyle
       collapsed?: true
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'disease'
       statblockData: Disease
       style?: _EntryDataStyle
@@ -5437,39 +3682,40 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'status'
-      statblockData: Status
+      statblockData: _ConditionDiseaseBase
       style?: _EntryDataStyle
       collapsed?: true
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'cult'
       statblockData:
         | {
             name: string
-            source: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            legacy?: true
+            source: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            legacy?: Legacy
             type?: 'Demonic' | 'Diabolical' | 'Elder Evil' | 'Elemental'
             goal?: {entry: string}
             cultists?: {entry: string}
             signatureSpells?: {entry: string}
             entries: Entry[]
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            legacy?: true
+            source?: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            legacy?: Legacy
             type?: 'Demonic' | 'Diabolical' | 'Elder Evil' | 'Elemental'
             goal?: {entry: string}
             cultists?: {entry: string}
@@ -5482,28 +3728,29 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'boon'
       statblockData:
         | {
             name: string
-            source: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
+            source: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
             type: 'Demonic'
             abilityEntry?: Entry
             signatureSpells?: {entry: Entry}
             entries: Entry[]
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
+            source?: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
             type?: 'Demonic'
             abilityEntry?: Entry
             signatureSpells?: {entry: Entry}
@@ -5515,30 +3762,17 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'deity'
       statblockData:
         | {
             name: string
-            alias?: Alias1
+            alias?: Alias
             reprintAlias?: string
             /**
              * @minItems 1
-             *
-             * Items: - L: Lawful
-             * - N: Neutral
-             * - NX: Neutral (law/chaos axis)
-             * - NY: Neutral (good/evil axis)
-             * - C: Chaotic
-             * - G: Good
-             * - E: Evil
-             * - U: Unaligned
-             * - A: Any
              */
-            alignment?: [
-              'L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A',
-              ...('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-            ]
+            alignment?: Alignment[]
             title?: string
             pantheon:
               | 'Amaranthine'
@@ -5572,84 +3806,44 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            domains?: [
-              (
-                | 'Arcana'
-                | 'Community'
-                | 'Death'
-                | 'Forge'
-                | 'Grave'
-                | 'Knowledge'
-                | 'Life'
-                | 'Light'
-                | 'Moon'
-                | 'Nature'
-                | 'Night'
-                | 'Order'
-                | 'Peace'
-                | 'Tempest'
-                | 'Trickery'
-                | 'Twilight'
-                | 'Unknown'
-                | 'War'
-                | 'Apocalypse'
-                | 'Wine'
-                | 'Cat'
-                | 'Darkness'
-                | 'Hunger'
-                | 'Hunting'
-                | 'Justice'
-                | 'Keeper'
-                | 'Labyrinth'
-                | 'Lust'
-                | 'Mercy'
-                | 'Ocean'
-                | 'Portal'
-                | 'Prophecy'
-                | 'Shadow'
-                | 'Travel'
-                | 'Void'
-                | 'Wind'
-              ),
-              ...(
-                | 'Arcana'
-                | 'Community'
-                | 'Death'
-                | 'Forge'
-                | 'Grave'
-                | 'Knowledge'
-                | 'Life'
-                | 'Light'
-                | 'Moon'
-                | 'Nature'
-                | 'Night'
-                | 'Order'
-                | 'Peace'
-                | 'Tempest'
-                | 'Trickery'
-                | 'Twilight'
-                | 'Unknown'
-                | 'War'
-                | 'Apocalypse'
-                | 'Wine'
-                | 'Cat'
-                | 'Darkness'
-                | 'Hunger'
-                | 'Hunting'
-                | 'Justice'
-                | 'Keeper'
-                | 'Labyrinth'
-                | 'Lust'
-                | 'Mercy'
-                | 'Ocean'
-                | 'Portal'
-                | 'Prophecy'
-                | 'Shadow'
-                | 'Travel'
-                | 'Void'
-                | 'Wind'
-              )[]
-            ]
+            domains?: (
+              | 'Arcana'
+              | 'Community'
+              | 'Death'
+              | 'Forge'
+              | 'Grave'
+              | 'Knowledge'
+              | 'Life'
+              | 'Light'
+              | 'Moon'
+              | 'Nature'
+              | 'Night'
+              | 'Order'
+              | 'Peace'
+              | 'Tempest'
+              | 'Trickery'
+              | 'Twilight'
+              | 'Unknown'
+              | 'War'
+              | 'Apocalypse'
+              | 'Wine'
+              | 'Cat'
+              | 'Darkness'
+              | 'Hunger'
+              | 'Hunting'
+              | 'Justice'
+              | 'Keeper'
+              | 'Labyrinth'
+              | 'Lust'
+              | 'Mercy'
+              | 'Ocean'
+              | 'Portal'
+              | 'Prophecy'
+              | 'Shadow'
+              | 'Travel'
+              | 'Void'
+              | 'Wind'
+            )[]
             /**
              * The nouveau form of "title", first seen in MTF
              */
@@ -5659,47 +3853,35 @@ export type EntryStatblockInline =
             favoredWeapons?: string
             plane?: string
             worshipers?: string
-            source: string
+            source: Source
             entries?: Entry[]
-            page?: string | number
-            additionalSources?: AdditionalSources1
+            page?: Page
+            additionalSources?: AdditionalSources
             /**
              * @minItems 1
              */
-            altNames?: [string, ...string[]]
+            altNames?: string[]
             symbolImg?: EntryImage
-            legacy?: true
+            legacy?: Legacy
             /**
              * A UID of an existing deity that this deity extends. e.g. "Bahgtru|Orc|SCAG"
              */
             customExtensionOf?: string
             piety?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
-            alias?: Alias1
+            alias?: Alias
             reprintAlias?: string
             /**
              * @minItems 1
-             *
-             * Items: - L: Lawful
-             * - N: Neutral
-             * - NX: Neutral (law/chaos axis)
-             * - NY: Neutral (good/evil axis)
-             * - C: Chaotic
-             * - G: Good
-             * - E: Evil
-             * - U: Unaligned
-             * - A: Any
              */
-            alignment?: [
-              'L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A',
-              ...('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-            ]
+            alignment?: Alignment[]
             title?: string
             pantheon?:
               | 'Amaranthine'
@@ -5733,84 +3915,44 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            domains?: [
-              (
-                | 'Arcana'
-                | 'Community'
-                | 'Death'
-                | 'Forge'
-                | 'Grave'
-                | 'Knowledge'
-                | 'Life'
-                | 'Light'
-                | 'Moon'
-                | 'Nature'
-                | 'Night'
-                | 'Order'
-                | 'Peace'
-                | 'Tempest'
-                | 'Trickery'
-                | 'Twilight'
-                | 'Unknown'
-                | 'War'
-                | 'Apocalypse'
-                | 'Wine'
-                | 'Cat'
-                | 'Darkness'
-                | 'Hunger'
-                | 'Hunting'
-                | 'Justice'
-                | 'Keeper'
-                | 'Labyrinth'
-                | 'Lust'
-                | 'Mercy'
-                | 'Ocean'
-                | 'Portal'
-                | 'Prophecy'
-                | 'Shadow'
-                | 'Travel'
-                | 'Void'
-                | 'Wind'
-              ),
-              ...(
-                | 'Arcana'
-                | 'Community'
-                | 'Death'
-                | 'Forge'
-                | 'Grave'
-                | 'Knowledge'
-                | 'Life'
-                | 'Light'
-                | 'Moon'
-                | 'Nature'
-                | 'Night'
-                | 'Order'
-                | 'Peace'
-                | 'Tempest'
-                | 'Trickery'
-                | 'Twilight'
-                | 'Unknown'
-                | 'War'
-                | 'Apocalypse'
-                | 'Wine'
-                | 'Cat'
-                | 'Darkness'
-                | 'Hunger'
-                | 'Hunting'
-                | 'Justice'
-                | 'Keeper'
-                | 'Labyrinth'
-                | 'Lust'
-                | 'Mercy'
-                | 'Ocean'
-                | 'Portal'
-                | 'Prophecy'
-                | 'Shadow'
-                | 'Travel'
-                | 'Void'
-                | 'Wind'
-              )[]
-            ]
+            domains?: (
+              | 'Arcana'
+              | 'Community'
+              | 'Death'
+              | 'Forge'
+              | 'Grave'
+              | 'Knowledge'
+              | 'Life'
+              | 'Light'
+              | 'Moon'
+              | 'Nature'
+              | 'Night'
+              | 'Order'
+              | 'Peace'
+              | 'Tempest'
+              | 'Trickery'
+              | 'Twilight'
+              | 'Unknown'
+              | 'War'
+              | 'Apocalypse'
+              | 'Wine'
+              | 'Cat'
+              | 'Darkness'
+              | 'Hunger'
+              | 'Hunting'
+              | 'Justice'
+              | 'Keeper'
+              | 'Labyrinth'
+              | 'Lust'
+              | 'Mercy'
+              | 'Ocean'
+              | 'Portal'
+              | 'Prophecy'
+              | 'Shadow'
+              | 'Travel'
+              | 'Void'
+              | 'Wind'
+            )[]
             /**
              * The nouveau form of "title", first seen in MTF
              */
@@ -5820,25 +3962,25 @@ export type EntryStatblockInline =
             favoredWeapons?: string
             plane?: string
             worshipers?: string
-            source?: string
+            source?: Source
             entries?: Entry[]
-            page?: string | number
-            additionalSources?: AdditionalSources1
+            page?: Page
+            additionalSources?: AdditionalSources
             /**
              * @minItems 1
              */
-            altNames?: [string, ...string[]]
+            altNames?: string[]
             symbolImg?: EntryImage
-            legacy?: true
+            legacy?: Legacy
             /**
              * A UID of an existing deity that this deity extends. e.g. "Bahgtru|Orc|SCAG"
              */
             customExtensionOf?: string
             piety?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -5846,51 +3988,38 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'feat'
       statblockData:
         | {
             name: string
-            alias?: Alias1
+            alias?: Alias
             prerequisite?: Prerequisite
-            source: string
-            additionalSources?: AdditionalSources1
-            page?: string | number
+            source: Source
+            additionalSources?: AdditionalSources
+            page?: Page
             entries: Entry[]
-            ability?: AbilityScores1
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
+            ability?: AbilityScores
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
             repeatable?: boolean
             repeatableNote?: string
             repeatableHidden?: true
-            /**
-             * - D: Dragonmark
-             * - DG: Dark Gift
-             * - G: General
-             * - O: Origin
-             * - FS: Fighting Style
-             * - FS:P: Fighting Style (Paladin)
-             * - FS:R: Fighting Style (Ranger)
-             * - EB: Epic Boon
-             */
-            category?: 'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB'
+            category?: DataFeatCategory
             additionalSpells?: AdditionalSpellsArray
-            languageProficiencies?: LanguageProficiencies1
-            skillProficiencies?: SkillProficiencies1
-            weaponProficiencies?: WeaponProficiencies
-            /**
-             * Use "true" to match "weaponProficiencies".
-             */
-            itemMasteries?: WeaponProficiencies | true
-            itemMasteriesProgression?: ItemMasteriesProgression1
-            armorProficiencies?: ArmorProficiencies1
-            toolProficiencies?: ToolProficiencies1
-            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies1
-            savingThrowProficiencies?: SavingThrowProficiencies1
+            languageProficiencies?: LanguageProficiencies
+            skillProficiencies?: SkillProficiencies
+            weaponProficiencies?: _WeaponProficiencies
+            itemMasteries?: ItemMasteries
+            itemMasteriesProgression?: ItemMasteriesProgression
+            armorProficiencies?: ArmorProficiencies
+            toolProficiencies?: ToolProficiencies
+            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies
+            savingThrowProficiencies?: SavingThrowProficiencies
             optionalfeatureProgression?: OptionalfeatureProgression
             featProgression?: FeatProgression
-            expertise?: Expertise1
+            expertise?: Expertise
             resist?: DamageResistArrayPlayer
             immune?: DamageImmunityArrayPlayer
             vulnerable?: DamageVulnerabilityArrayPlayer
@@ -5900,78 +4029,45 @@ export type EntryStatblockInline =
             /**
              * Additional filter-only tags, to be used when more specific data ("skillProficiencies", etc.) is not appropriate, due to e.g. conditional or temporary effects.
              */
-            traitTags?:
-              | (
-                  | 'Skill Proficiency'
-                  | 'Armor Proficiency'
-                  | 'Weapon Proficiency'
-                  | 'Tool Proficiency'
-                  | 'Language Proficiency'
-                  | 'Amphibious'
-                  | 'Improved Resting'
-                  | 'Magic Resistance'
-                  | 'Natural Armor'
-                  | 'Natural Weapon'
-                  | 'Powerful Build'
-                  | 'Skill Bonus Dice'
-                  | 'Sunlight Sensitivity'
-                  | 'Speed'
-                  | 'Tool Bonus Dice'
-                  | 'Damage Resistance'
-                  | 'Damage Immunity'
-                  | 'Condition Immunity'
-                )[]
-              | null
+            traitTags?: TraitTagCharacter[] | null
             hasFluff?: true
             hasFluffImages?: true
             _versions?: VersionsArray
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
-            alias?: Alias1
+            alias?: Alias
             prerequisite?: Prerequisite
-            source?: string
-            additionalSources?: AdditionalSources1
-            page?: string | number
+            source?: Source
+            additionalSources?: AdditionalSources
+            page?: Page
             entries?: Entry[]
-            ability?: AbilityScores1
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
+            ability?: AbilityScores
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
             repeatable?: boolean
             repeatableNote?: string
             repeatableHidden?: true
-            /**
-             * - D: Dragonmark
-             * - DG: Dark Gift
-             * - G: General
-             * - O: Origin
-             * - FS: Fighting Style
-             * - FS:P: Fighting Style (Paladin)
-             * - FS:R: Fighting Style (Ranger)
-             * - EB: Epic Boon
-             */
-            category?: 'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB'
+            category?: DataFeatCategory
             additionalSpells?: AdditionalSpellsArray
-            languageProficiencies?: LanguageProficiencies1
-            skillProficiencies?: SkillProficiencies1
-            weaponProficiencies?: WeaponProficiencies
-            /**
-             * Use "true" to match "weaponProficiencies".
-             */
-            itemMasteries?: WeaponProficiencies | true
-            itemMasteriesProgression?: ItemMasteriesProgression1
-            armorProficiencies?: ArmorProficiencies1
-            toolProficiencies?: ToolProficiencies1
-            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies1
-            savingThrowProficiencies?: SavingThrowProficiencies1
+            languageProficiencies?: LanguageProficiencies
+            skillProficiencies?: SkillProficiencies
+            weaponProficiencies?: _WeaponProficiencies
+            itemMasteries?: ItemMasteries
+            itemMasteriesProgression?: ItemMasteriesProgression
+            armorProficiencies?: ArmorProficiencies
+            toolProficiencies?: ToolProficiencies
+            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies
+            savingThrowProficiencies?: SavingThrowProficiencies
             optionalfeatureProgression?: OptionalfeatureProgression
             featProgression?: FeatProgression
-            expertise?: Expertise1
+            expertise?: Expertise
             resist?: DamageResistArrayPlayer
             immune?: DamageImmunityArrayPlayer
             vulnerable?: DamageVulnerabilityArrayPlayer
@@ -5981,35 +4077,14 @@ export type EntryStatblockInline =
             /**
              * Additional filter-only tags, to be used when more specific data ("skillProficiencies", etc.) is not appropriate, due to e.g. conditional or temporary effects.
              */
-            traitTags?:
-              | (
-                  | 'Skill Proficiency'
-                  | 'Armor Proficiency'
-                  | 'Weapon Proficiency'
-                  | 'Tool Proficiency'
-                  | 'Language Proficiency'
-                  | 'Amphibious'
-                  | 'Improved Resting'
-                  | 'Magic Resistance'
-                  | 'Natural Armor'
-                  | 'Natural Weapon'
-                  | 'Powerful Build'
-                  | 'Skill Bonus Dice'
-                  | 'Sunlight Sensitivity'
-                  | 'Speed'
-                  | 'Tool Bonus Dice'
-                  | 'Damage Resistance'
-                  | 'Damage Immunity'
-                  | 'Condition Immunity'
-                )[]
-              | null
+            traitTags?: TraitTagCharacter[] | null
             hasFluff?: true
             hasFluffImages?: true
             _versions?: VersionsArray
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -6017,23 +4092,23 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'language'
       statblockData:
         | {
             name: string
             entries?: Entry[]
-            source: string
-            page?: string | number
-            legacy?: true
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
+            source: Source
+            page?: Page
+            legacy?: Legacy
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
             typicalSpeakers?: string[]
             origin?: string
             script?: string
             type?: 'standard' | 'rare' | 'exotic' | 'secret'
-            additionalSources?: AdditionalSources1
+            additionalSources?: AdditionalSources
             dialects?: string[]
             /**
              * A list of direct URLs to font files.
@@ -6041,25 +4116,26 @@ export type EntryStatblockInline =
             fonts?: string[]
             hasFluff?: boolean
             hasFluffImages?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
             entries?: Entry[]
-            source?: string
-            page?: string | number
-            legacy?: true
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
+            source?: Source
+            page?: Page
+            legacy?: Legacy
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
             typicalSpeakers?: string[]
             origin?: string
             script?: string
             type?: 'standard' | 'rare' | 'exotic' | 'secret'
-            additionalSources?: AdditionalSources1
+            additionalSources?: AdditionalSources
             dialects?: string[]
             /**
              * A list of direct URLs to font files.
@@ -6067,10 +4143,10 @@ export type EntryStatblockInline =
             fonts?: string[]
             hasFluff?: boolean
             hasFluffImages?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -6078,44 +4154,16 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'object'
       statblockData:
         | {
             name: string
-            source: string
-            page?: string | number
-            reprintedAs?: ReprintedAs1
-            /**
-             * Items: - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size: ('T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V')[]
-            creatureType?:
-              | 'aberration'
-              | 'beast'
-              | 'celestial'
-              | 'construct'
-              | 'dragon'
-              | 'elemental'
-              | 'fey'
-              | 'fiend'
-              | 'giant'
-              | 'humanoid'
-              | 'monstrosity'
-              | 'ooze'
-              | 'plant'
-              | 'undead'
-              | 'vehicle'
-              | 'special'
+            source: Source
+            page?: Page
+            reprintedAs?: ReprintedAs
+            size: Size[]
+            creatureType?: CreatureType
             /**
              * - G: Generic
              * - SW: Siege Weapon
@@ -6130,49 +4178,12 @@ export type EntryStatblockInline =
             cha?: number
             ac?: number | {special: string}
             hp: number | {special: string}
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
-              | number
-              | 'Varies'
+            speed?: Speed
             senses?: string[]
-            resist?: DamageResistArray1
-            conditionImmune?: ConditionImmunityArray1
-            immune?: DamageImmunityArray1
-            vulnerable?: DamageVulnerabilityArray1
+            resist?: DamageResistArray
+            conditionImmune?: ConditionImmunityArray
+            immune?: DamageImmunityArray
+            vulnerable?: DamageVulnerabilityArray
             entries?: Entry[]
             /**
              * Actions available with the object, like firing a siege weapon. Uses the normal entries data.
@@ -6187,46 +4198,19 @@ export type EntryStatblockInline =
             hasToken?: boolean
             hasFluff?: true
             hasFluffImages?: true
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
-            reprintedAs?: ReprintedAs1
-            /**
-             * Items: - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size?: ('T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V')[]
-            creatureType?:
-              | 'aberration'
-              | 'beast'
-              | 'celestial'
-              | 'construct'
-              | 'dragon'
-              | 'elemental'
-              | 'fey'
-              | 'fiend'
-              | 'giant'
-              | 'humanoid'
-              | 'monstrosity'
-              | 'ooze'
-              | 'plant'
-              | 'undead'
-              | 'vehicle'
-              | 'special'
+            source?: Source
+            page?: Page
+            reprintedAs?: ReprintedAs
+            size?: Size[]
+            creatureType?: CreatureType
             /**
              * - G: Generic
              * - SW: Siege Weapon
@@ -6241,49 +4225,12 @@ export type EntryStatblockInline =
             cha?: number
             ac?: number | {special: string}
             hp?: number | {special: string}
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
-              | number
-              | 'Varies'
+            speed?: Speed
             senses?: string[]
-            resist?: DamageResistArray1
-            conditionImmune?: ConditionImmunityArray1
-            immune?: DamageImmunityArray1
-            vulnerable?: DamageVulnerabilityArray1
+            resist?: DamageResistArray
+            conditionImmune?: ConditionImmunityArray
+            immune?: DamageImmunityArray
+            vulnerable?: DamageVulnerabilityArray
             entries?: Entry[]
             /**
              * Actions available with the object, like firing a siege weapon. Uses the normal entries data.
@@ -6298,10 +4245,10 @@ export type EntryStatblockInline =
             hasToken?: boolean
             hasFluff?: true
             hasFluffImages?: true
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -6309,242 +4256,85 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'optionalfeature'
       statblockData:
         | {
             name: string
             prerequisite?: Prerequisite
             entries: Entry[]
-            previousVersion?: {name: string; source: string}
-            source: string
-            page?: string | number
-            /**
-             * Items: - AF: Alchemical Formula
-             * - AI: Artificer Infusion
-             * - AS: Arcane Shot
-             * - AS:V1-UA: Arcane Shot, V1 (UA)
-             * - AS:V2-UA: Arcane Shot, V2 (UA)
-             * - ED: Elemental Discipline
-             * - EI: Eldritch Invocation
-             * - FS:B: Fighting Style; Bard
-             * - FS:F: Fighting Style; Fighter
-             * - FS:P: Fighting Style; Paladin
-             * - FS:R: Fighting Style; Ranger
-             * - MM: Metamagic
-             * - MV: Maneuver
-             * - MV:B: Maneuver, Battle Master
-             * - MV:C2-UA: Maneuver, Cavalier V2 (UA)
-             * - OR: Onomancy Resonant
-             * - OTH: Other
-             * - PB: Pact Boon
-             * - RN: Rune Knight Rune
-             * - RP: Renown Perk
-             * - TT: Traveler's Trick
-             */
-            featureType: (
-              | 'ED'
-              | 'EI'
-              | 'MM'
-              | 'MV'
-              | 'MV:B'
-              | 'OTH'
-              | 'FS:F'
-              | 'FS:B'
-              | 'FS:R'
-              | 'FS:P'
-              | 'MV:C2-UA'
-              | 'AS:V1-UA'
-              | 'AS:V2-UA'
-              | 'AS'
-              | 'PB'
-              | 'AI'
-              | 'OR'
-              | 'RN'
-              | 'AF'
-              | 'TT'
-              | 'RP'
-            )[]
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            legacy?: true
-            reprintedAs?: ReprintedAs1
+            previousVersion?: {name: string; source: Source}
+            source: Source
+            page?: Page
+            featureType: DataOptionalfeatureType[]
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            legacy?: Legacy
+            reprintedAs?: ReprintedAs
             isClassFeatureVariant?: boolean
             additionalSpells?: AdditionalSpellsArray
-            languageProficiencies?: LanguageProficiencies1
-            skillProficiencies?: SkillProficiencies1
-            weaponProficiencies?: WeaponProficiencies
-            /**
-             * Use "true" to match "weaponProficiencies".
-             */
-            itemMasteries?: WeaponProficiencies | true
-            itemMasteriesProgression?: ItemMasteriesProgression1
-            armorProficiencies?: ArmorProficiencies1
-            toolProficiencies?: ToolProficiencies1
-            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies1
-            consumes?:
-              | {
-                  name:
-                    | 'Bardic Inspiration'
-                    | 'Superiority Die'
-                    | 'Ki'
-                    | 'Channel Divinity'
-                    | 'Psionic Energy Die'
-                    | 'Wild Shape'
-                    | 'Sorcery Point'
-                    | 'Arcane Shot'
-                    | 'Focus Point'
-                    | 'Rage'
-                    | 'Soul Fragment'
-                  amount?: number
-                }
-              | {
-                  name:
-                    | 'Bardic Inspiration'
-                    | 'Superiority Die'
-                    | 'Ki'
-                    | 'Channel Divinity'
-                    | 'Psionic Energy Die'
-                    | 'Wild Shape'
-                    | 'Sorcery Point'
-                    | 'Arcane Shot'
-                    | 'Focus Point'
-                    | 'Rage'
-                    | 'Soul Fragment'
-                  amountMin: number
-                  amountMax: number
-                }
+            languageProficiencies?: LanguageProficiencies
+            skillProficiencies?: SkillProficiencies
+            weaponProficiencies?: _WeaponProficiencies
+            itemMasteries?: ItemMasteries
+            itemMasteriesProgression?: ItemMasteriesProgression
+            armorProficiencies?: ArmorProficiencies
+            toolProficiencies?: ToolProficiencies
+            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies
+            consumes?: ConsumesObject
             senses?: SensesArray
             optionalfeatureProgression?: OptionalfeatureProgression
             featProgression?: FeatProgression
-            expertise?: Expertise1
+            expertise?: Expertise
             resist?: DamageResistArrayPlayer
             immune?: DamageImmunityArrayPlayer
             vulnerable?: DamageVulnerabilityArrayPlayer
             conditionImmune?: ConditionImmunityArrayPlayer
             hasFluff?: true
             hasFluffImages?: true
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
             prerequisite?: Prerequisite
             entries?: Entry[]
-            previousVersion?: {name: string; source: string}
-            source?: string
-            page?: string | number
-            /**
-             * Items: - AF: Alchemical Formula
-             * - AI: Artificer Infusion
-             * - AS: Arcane Shot
-             * - AS:V1-UA: Arcane Shot, V1 (UA)
-             * - AS:V2-UA: Arcane Shot, V2 (UA)
-             * - ED: Elemental Discipline
-             * - EI: Eldritch Invocation
-             * - FS:B: Fighting Style; Bard
-             * - FS:F: Fighting Style; Fighter
-             * - FS:P: Fighting Style; Paladin
-             * - FS:R: Fighting Style; Ranger
-             * - MM: Metamagic
-             * - MV: Maneuver
-             * - MV:B: Maneuver, Battle Master
-             * - MV:C2-UA: Maneuver, Cavalier V2 (UA)
-             * - OR: Onomancy Resonant
-             * - OTH: Other
-             * - PB: Pact Boon
-             * - RN: Rune Knight Rune
-             * - RP: Renown Perk
-             * - TT: Traveler's Trick
-             */
-            featureType?: (
-              | 'ED'
-              | 'EI'
-              | 'MM'
-              | 'MV'
-              | 'MV:B'
-              | 'OTH'
-              | 'FS:F'
-              | 'FS:B'
-              | 'FS:R'
-              | 'FS:P'
-              | 'MV:C2-UA'
-              | 'AS:V1-UA'
-              | 'AS:V2-UA'
-              | 'AS'
-              | 'PB'
-              | 'AI'
-              | 'OR'
-              | 'RN'
-              | 'AF'
-              | 'TT'
-              | 'RP'
-            )[]
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            legacy?: true
-            reprintedAs?: ReprintedAs1
+            previousVersion?: {name: string; source: Source}
+            source?: Source
+            page?: Page
+            featureType?: DataOptionalfeatureType[]
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            legacy?: Legacy
+            reprintedAs?: ReprintedAs
             isClassFeatureVariant?: boolean
             additionalSpells?: AdditionalSpellsArray
-            languageProficiencies?: LanguageProficiencies1
-            skillProficiencies?: SkillProficiencies1
-            weaponProficiencies?: WeaponProficiencies
-            /**
-             * Use "true" to match "weaponProficiencies".
-             */
-            itemMasteries?: WeaponProficiencies | true
-            itemMasteriesProgression?: ItemMasteriesProgression1
-            armorProficiencies?: ArmorProficiencies1
-            toolProficiencies?: ToolProficiencies1
-            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies1
-            consumes?:
-              | {
-                  name:
-                    | 'Bardic Inspiration'
-                    | 'Superiority Die'
-                    | 'Ki'
-                    | 'Channel Divinity'
-                    | 'Psionic Energy Die'
-                    | 'Wild Shape'
-                    | 'Sorcery Point'
-                    | 'Arcane Shot'
-                    | 'Focus Point'
-                    | 'Rage'
-                    | 'Soul Fragment'
-                  amount?: number
-                }
-              | {
-                  name:
-                    | 'Bardic Inspiration'
-                    | 'Superiority Die'
-                    | 'Ki'
-                    | 'Channel Divinity'
-                    | 'Psionic Energy Die'
-                    | 'Wild Shape'
-                    | 'Sorcery Point'
-                    | 'Arcane Shot'
-                    | 'Focus Point'
-                    | 'Rage'
-                    | 'Soul Fragment'
-                  amountMin: number
-                  amountMax: number
-                }
+            languageProficiencies?: LanguageProficiencies
+            skillProficiencies?: SkillProficiencies
+            weaponProficiencies?: _WeaponProficiencies
+            itemMasteries?: ItemMasteries
+            itemMasteriesProgression?: ItemMasteriesProgression
+            armorProficiencies?: ArmorProficiencies
+            toolProficiencies?: ToolProficiencies
+            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies
+            consumes?: ConsumesObject
             senses?: SensesArray
             optionalfeatureProgression?: OptionalfeatureProgression
             featProgression?: FeatProgression
-            expertise?: Expertise1
+            expertise?: Expertise
             resist?: DamageResistArrayPlayer
             immune?: DamageImmunityArrayPlayer
             vulnerable?: DamageVulnerabilityArrayPlayer
             conditionImmune?: ConditionImmunityArrayPlayer
             hasFluff?: true
             hasFluffImages?: true
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -6552,13 +4342,13 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'psionic'
       statblockData:
         | {
             name: string
-            source: string
-            page?: string | number
+            source: Source
+            page?: Page
             /**
              * - D: Discipline
              * - T: Talent
@@ -6569,40 +4359,23 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            modes?: [
-              {
-                cost?: {min: number; max: number}
-                concentration?: {duration: number; unit: 'hr' | 'min' | 'rnd'}
-                name: string
-                entries: Entry[]
-                /**
-                 * @minItems 1
-                 */
-                submodes?: [
-                  {cost: {min: number; max: number}; name: string; entries: Entry[]},
-                  ...{cost: {min: number; max: number}; name: string; entries: Entry[]}[]
-                ]
-              },
-              ...{
-                cost?: {min: number; max: number}
-                concentration?: {duration: number; unit: 'hr' | 'min' | 'rnd'}
-                name: string
-                entries: Entry[]
-                /**
-                 * @minItems 1
-                 */
-                submodes?: [
-                  {cost: {min: number; max: number}; name: string; entries: Entry[]},
-                  ...{cost: {min: number; max: number}; name: string; entries: Entry[]}[]
-                ]
-              }[]
-            ]
+            modes?: {
+              cost?: {min: number; max: number}
+              concentration?: {duration: number; unit: 'hr' | 'min' | 'rnd'}
+              name: string
+              entries: Entry[]
+              /**
+               * @minItems 1
+               */
+              submodes?: {cost: {min: number; max: number}; name: string; entries: Entry[]}[]
+            }[]
             entries?: Entry[]
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
+            source?: Source
+            page?: Page
             /**
              * - D: Discipline
              * - T: Talent
@@ -6613,34 +4386,16 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            modes?: [
-              {
-                cost?: {min: number; max: number}
-                concentration?: {duration: number; unit: 'hr' | 'min' | 'rnd'}
-                name: string
-                entries: Entry[]
-                /**
-                 * @minItems 1
-                 */
-                submodes?: [
-                  {cost: {min: number; max: number}; name: string; entries: Entry[]},
-                  ...{cost: {min: number; max: number}; name: string; entries: Entry[]}[]
-                ]
-              },
-              ...{
-                cost?: {min: number; max: number}
-                concentration?: {duration: number; unit: 'hr' | 'min' | 'rnd'}
-                name: string
-                entries: Entry[]
-                /**
-                 * @minItems 1
-                 */
-                submodes?: [
-                  {cost: {min: number; max: number}; name: string; entries: Entry[]},
-                  ...{cost: {min: number; max: number}; name: string; entries: Entry[]}[]
-                ]
-              }[]
-            ]
+            modes?: {
+              cost?: {min: number; max: number}
+              concentration?: {duration: number; unit: 'hr' | 'min' | 'rnd'}
+              name: string
+              entries: Entry[]
+              /**
+               * @minItems 1
+               */
+              submodes?: {cost: {min: number; max: number}; name: string; entries: Entry[]}[]
+            }[]
             entries?: Entry[]
             _copy: CopyBlockCopyGeneric
           }
@@ -6649,76 +4404,27 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'race'
       statblockData:
         | {
             name: string
-            alias?: Alias1
-            source: string
-            page?: string | number
-            otherSources?: OtherSources1 | null
-            referenceSources?: ReferenceSources1 | null
-            additionalSources?: AdditionalSources1
-            reprintedAs?: ReprintedAs1
+            alias?: Alias
+            source: Source
+            page?: Page
+            otherSources?: OtherSources | null
+            referenceSources?: ReferenceSources | null
+            additionalSources?: AdditionalSources
+            reprintedAs?: ReprintedAs
             /**
              * A context-sensitive behaviour hint. Generally, entities marked with `"edition": "one"` will not be modified (as they are assumed to be up-to-date) prior to display/use, and entities lacking an `"edition"` or using `"edition": "classic"` may be modified to better suit modern rules. For example:
              * - Classes/subclasses: an edition mismatch between class and subclass will prompt the renderer to add a note that the subclass is from a different game edition, and that feature levels may have to be adjusted accordingly (notably, when rendering synthetic subclass copies)
              * - Plutonium, when using the "Modern (2024)" rules version: non-"one" species will be stripped of their ability scores; non-"one" backgrounds will gain extra ability scores; etc.
              */
             edition?: 'classic' | 'one'
-            ability?: AbilityScores1
-            /**
-             * Items: - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size?: ('T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V')[]
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
-              | number
-              | 'Varies'
+            ability?: AbilityScores
+            size?: Size[]
+            speed?: Speed
             abilityEntry?: EntryItem
             creatureTypesEntry?: EntryItem
             sizeEntry?: EntryItem
@@ -6730,46 +4436,18 @@ export type EntryStatblockInline =
             /**
              * Additional filter-only tags, to be used when more specific data ("skillProficiencies", etc.) is not appropriate, due to e.g. conditional or temporary effects.
              */
-            traitTags?:
-              | (
-                  | 'Skill Proficiency'
-                  | 'Armor Proficiency'
-                  | 'Weapon Proficiency'
-                  | 'Tool Proficiency'
-                  | 'Language Proficiency'
-                  | 'Amphibious'
-                  | 'Improved Resting'
-                  | 'Magic Resistance'
-                  | 'Natural Armor'
-                  | 'Natural Weapon'
-                  | 'Powerful Build'
-                  | 'Skill Bonus Dice'
-                  | 'Sunlight Sensitivity'
-                  | 'Speed'
-                  | 'Tool Bonus Dice'
-                  | 'Damage Resistance'
-                  | 'Damage Immunity'
-                  | 'Condition Immunity'
-                  | 'Dragonmark'
-                  | 'Monstrous Race'
-                  | 'NPC Race'
-                  | 'Uncommon Race'
-                )[]
-              | null
+            traitTags?: (TraitTagCharacter | 'Dragonmark' | 'Monstrous Race' | 'NPC Race' | 'Uncommon Race')[] | null
             soundClip?: MediaHref
-            languageProficiencies?: LanguageProficiencies1
-            skillProficiencies?: SkillProficiencies1 | null
-            toolProficiencies?: ToolProficiencies1
-            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies1
-            expertise?: Expertise1
-            weaponProficiencies?: WeaponProficiencies
-            /**
-             * Use "true" to match "weaponProficiencies".
-             */
-            itemMasteries?: WeaponProficiencies | true
-            itemMasteriesProgression?: ItemMasteriesProgression1
-            armorProficiencies?: ArmorProficiencies1
-            legacy?: true
+            languageProficiencies?: LanguageProficiencies
+            skillProficiencies?: SkillProficiencies | null
+            toolProficiencies?: ToolProficiencies
+            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies
+            expertise?: Expertise
+            weaponProficiencies?: _WeaponProficiencies
+            itemMasteries?: ItemMasteries
+            itemMasteriesProgression?: ItemMasteriesProgression
+            armorProficiencies?: ArmorProficiencies
+            legacy?: Legacy
             lineage?:
               /**
                * For lineages that should be filterable using the "Lineage" filter, but should not have any modifications applied.
@@ -6787,124 +4465,39 @@ export type EntryStatblockInline =
             immune?: DamageImmunityArrayPlayer | null
             vulnerable?: DamageVulnerabilityArrayPlayer | null
             conditionImmune?: ConditionImmunityArrayPlayer | null
-            creatureTypes?: (
-              | {
-                  choose: (
-                    | 'aberration'
-                    | 'beast'
-                    | 'celestial'
-                    | 'construct'
-                    | 'dragon'
-                    | 'elemental'
-                    | 'fey'
-                    | 'fiend'
-                    | 'giant'
-                    | 'humanoid'
-                    | 'monstrosity'
-                    | 'ooze'
-                    | 'plant'
-                    | 'undead'
-                    | 'vehicle'
-                    | 'special'
-                  )[]
-                }
-              | 'aberration'
-              | 'beast'
-              | 'celestial'
-              | 'construct'
-              | 'dragon'
-              | 'elemental'
-              | 'fey'
-              | 'fiend'
-              | 'giant'
-              | 'humanoid'
-              | 'monstrosity'
-              | 'ooze'
-              | 'plant'
-              | 'undead'
-              | 'vehicle'
-              | 'special'
-            )[]
+            creatureTypes?: ({choose: CreatureType[]} | CreatureType)[]
             /**
              * @minItems 1
              */
-            creatureTypeTags?: [string, ...string[]]
+            creatureTypeTags?: string[]
             age?: Age
             hasFluff?: boolean
             hasFluffImages?: boolean
             _versions?: VersionsArray
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
-            alias?: Alias1
-            source?: string
-            page?: string | number
-            otherSources?: OtherSources1 | null
-            referenceSources?: ReferenceSources1 | null
-            additionalSources?: AdditionalSources1
-            reprintedAs?: ReprintedAs1
+            alias?: Alias
+            source?: Source
+            page?: Page
+            otherSources?: OtherSources | null
+            referenceSources?: ReferenceSources | null
+            additionalSources?: AdditionalSources
+            reprintedAs?: ReprintedAs
             /**
              * A context-sensitive behaviour hint. Generally, entities marked with `"edition": "one"` will not be modified (as they are assumed to be up-to-date) prior to display/use, and entities lacking an `"edition"` or using `"edition": "classic"` may be modified to better suit modern rules. For example:
              * - Classes/subclasses: an edition mismatch between class and subclass will prompt the renderer to add a note that the subclass is from a different game edition, and that feature levels may have to be adjusted accordingly (notably, when rendering synthetic subclass copies)
              * - Plutonium, when using the "Modern (2024)" rules version: non-"one" species will be stripped of their ability scores; non-"one" backgrounds will gain extra ability scores; etc.
              */
             edition?: 'classic' | 'one'
-            ability?: AbilityScores1
-            /**
-             * Items: - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size?: ('T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V')[]
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
-              | number
-              | 'Varies'
+            ability?: AbilityScores
+            size?: Size[]
+            speed?: Speed
             abilityEntry?: EntryItem
             creatureTypesEntry?: EntryItem
             sizeEntry?: EntryItem
@@ -6916,46 +4509,18 @@ export type EntryStatblockInline =
             /**
              * Additional filter-only tags, to be used when more specific data ("skillProficiencies", etc.) is not appropriate, due to e.g. conditional or temporary effects.
              */
-            traitTags?:
-              | (
-                  | 'Skill Proficiency'
-                  | 'Armor Proficiency'
-                  | 'Weapon Proficiency'
-                  | 'Tool Proficiency'
-                  | 'Language Proficiency'
-                  | 'Amphibious'
-                  | 'Improved Resting'
-                  | 'Magic Resistance'
-                  | 'Natural Armor'
-                  | 'Natural Weapon'
-                  | 'Powerful Build'
-                  | 'Skill Bonus Dice'
-                  | 'Sunlight Sensitivity'
-                  | 'Speed'
-                  | 'Tool Bonus Dice'
-                  | 'Damage Resistance'
-                  | 'Damage Immunity'
-                  | 'Condition Immunity'
-                  | 'Dragonmark'
-                  | 'Monstrous Race'
-                  | 'NPC Race'
-                  | 'Uncommon Race'
-                )[]
-              | null
+            traitTags?: (TraitTagCharacter | 'Dragonmark' | 'Monstrous Race' | 'NPC Race' | 'Uncommon Race')[] | null
             soundClip?: MediaHref
-            languageProficiencies?: LanguageProficiencies1
-            skillProficiencies?: SkillProficiencies1 | null
-            toolProficiencies?: ToolProficiencies1
-            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies1
-            expertise?: Expertise1
-            weaponProficiencies?: WeaponProficiencies
-            /**
-             * Use "true" to match "weaponProficiencies".
-             */
-            itemMasteries?: WeaponProficiencies | true
-            itemMasteriesProgression?: ItemMasteriesProgression1
-            armorProficiencies?: ArmorProficiencies1
-            legacy?: true
+            languageProficiencies?: LanguageProficiencies
+            skillProficiencies?: SkillProficiencies | null
+            toolProficiencies?: ToolProficiencies
+            skillToolLanguageProficiencies?: SkillToolLanguageProficiencies
+            expertise?: Expertise
+            weaponProficiencies?: _WeaponProficiencies
+            itemMasteries?: ItemMasteries
+            itemMasteriesProgression?: ItemMasteriesProgression
+            armorProficiencies?: ArmorProficiencies
+            legacy?: Legacy
             lineage?:
               /**
                * For lineages that should be filterable using the "Lineage" filter, but should not have any modifications applied.
@@ -6973,56 +4538,19 @@ export type EntryStatblockInline =
             immune?: DamageImmunityArrayPlayer | null
             vulnerable?: DamageVulnerabilityArrayPlayer | null
             conditionImmune?: ConditionImmunityArrayPlayer | null
-            creatureTypes?: (
-              | {
-                  choose: (
-                    | 'aberration'
-                    | 'beast'
-                    | 'celestial'
-                    | 'construct'
-                    | 'dragon'
-                    | 'elemental'
-                    | 'fey'
-                    | 'fiend'
-                    | 'giant'
-                    | 'humanoid'
-                    | 'monstrosity'
-                    | 'ooze'
-                    | 'plant'
-                    | 'undead'
-                    | 'vehicle'
-                    | 'special'
-                  )[]
-                }
-              | 'aberration'
-              | 'beast'
-              | 'celestial'
-              | 'construct'
-              | 'dragon'
-              | 'elemental'
-              | 'fey'
-              | 'fiend'
-              | 'giant'
-              | 'humanoid'
-              | 'monstrosity'
-              | 'ooze'
-              | 'plant'
-              | 'undead'
-              | 'vehicle'
-              | 'special'
-            )[]
+            creatureTypes?: ({choose: CreatureType[]} | CreatureType)[]
             /**
              * @minItems 1
              */
-            creatureTypeTags?: [string, ...string[]]
+            creatureTypeTags?: string[]
             age?: Age
             hasFluff?: boolean
             hasFluffImages?: boolean
             _versions?: VersionsArray
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -7030,22 +4558,24 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'recipe'
       statblockData:
         | {
             name: string
-            alias?: Alias1
-            source: string
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            page?: string | number
+            alias?: Alias
+            source: Source
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            page?: Page
             time?: {
               total?: number | {min: number; max: number}
               cooking?: number | {min: number; max: number}
               preparation?: number | {min: number; max: number}
             }
-            serves?: {min: number; max: number; note?: Entry} | {exact: number; note?: Entry}
+            serves?:
+              | {min: number; max: number; note?: Entry; exact?: never}
+              | {exact: number; note?: Entry; max?: never; min?: never}
             makes?: Entry
             ingredients: Entry[]
             equipment?: Entry[]
@@ -7095,97 +4625,65 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            miscTags?: ['alcohol' | 'feast', ...('alcohol' | 'feast')[]]
+            miscTags?: ('alcohol' | 'feast')[]
             /**
              * One of the 14 major food allergens; see https://erudus.com/food-allergens for more information.
              *
              * @minItems 1
              */
-            allergenGroups?: [
-              (
-                | 'celery'
-                | 'crustaceans'
-                | 'eggs'
-                | 'fish'
-                | 'gluten'
-                | 'lupin'
-                | 'milk'
-                | 'molluscs'
-                | 'mustard'
-                | 'nuts'
-                | 'peanuts'
-                | 'sesame'
-                | 'soya'
-                | 'sulphites'
-              ),
-              ...(
-                | 'celery'
-                | 'crustaceans'
-                | 'eggs'
-                | 'fish'
-                | 'gluten'
-                | 'lupin'
-                | 'milk'
-                | 'molluscs'
-                | 'mustard'
-                | 'nuts'
-                | 'peanuts'
-                | 'sesame'
-                | 'soya'
-                | 'sulphites'
-              )[]
-            ]
+            allergenGroups?: (
+              | 'celery'
+              | 'crustaceans'
+              | 'eggs'
+              | 'fish'
+              | 'gluten'
+              | 'lupin'
+              | 'milk'
+              | 'molluscs'
+              | 'mustard'
+              | 'nuts'
+              | 'peanuts'
+              | 'sesame'
+              | 'soya'
+              | 'sulphites'
+            )[]
             /**
              * @minItems 1
              */
-            dishTypes?: [
-              (
-                | 'appetizer'
-                | 'bread'
-                | 'cocktail'
-                | 'dessert'
-                | 'drink'
-                | 'entree'
-                | 'libation'
-                | 'pastry'
-                | 'salad'
-                | 'side'
-                | 'snack'
-                | 'soup'
-                | 'sweet'
-              ),
-              ...(
-                | 'appetizer'
-                | 'bread'
-                | 'cocktail'
-                | 'dessert'
-                | 'drink'
-                | 'entree'
-                | 'libation'
-                | 'pastry'
-                | 'salad'
-                | 'side'
-                | 'snack'
-                | 'soup'
-                | 'sweet'
-              )[]
-            ]
+            dishTypes?: (
+              | 'appetizer'
+              | 'bread'
+              | 'cocktail'
+              | 'dessert'
+              | 'drink'
+              | 'entree'
+              | 'libation'
+              | 'pastry'
+              | 'salad'
+              | 'side'
+              | 'snack'
+              | 'soup'
+              | 'sweet'
+            )[]
             hasFluff?: boolean
             hasFluffImages?: boolean
+            _copy?: never
           }
         | {
             name?: string
-            alias?: Alias1
-            source?: string
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            page?: string | number
+            alias?: Alias
+            source?: Source
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            page?: Page
             time?: {
               total?: number | {min: number; max: number}
               cooking?: number | {min: number; max: number}
               preparation?: number | {min: number; max: number}
             }
-            serves?: {min: number; max: number; note?: Entry} | {exact: number; note?: Entry}
+            serves?:
+              | {min: number; max: number; note?: Entry; exact?: never}
+              | {exact: number; note?: Entry; max?: never; min?: never}
             makes?: Entry
             ingredients?: Entry[]
             equipment?: Entry[]
@@ -7235,81 +4733,46 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            miscTags?: ['alcohol' | 'feast', ...('alcohol' | 'feast')[]]
+            miscTags?: ('alcohol' | 'feast')[]
             /**
              * One of the 14 major food allergens; see https://erudus.com/food-allergens for more information.
              *
              * @minItems 1
              */
-            allergenGroups?: [
-              (
-                | 'celery'
-                | 'crustaceans'
-                | 'eggs'
-                | 'fish'
-                | 'gluten'
-                | 'lupin'
-                | 'milk'
-                | 'molluscs'
-                | 'mustard'
-                | 'nuts'
-                | 'peanuts'
-                | 'sesame'
-                | 'soya'
-                | 'sulphites'
-              ),
-              ...(
-                | 'celery'
-                | 'crustaceans'
-                | 'eggs'
-                | 'fish'
-                | 'gluten'
-                | 'lupin'
-                | 'milk'
-                | 'molluscs'
-                | 'mustard'
-                | 'nuts'
-                | 'peanuts'
-                | 'sesame'
-                | 'soya'
-                | 'sulphites'
-              )[]
-            ]
+            allergenGroups?: (
+              | 'celery'
+              | 'crustaceans'
+              | 'eggs'
+              | 'fish'
+              | 'gluten'
+              | 'lupin'
+              | 'milk'
+              | 'molluscs'
+              | 'mustard'
+              | 'nuts'
+              | 'peanuts'
+              | 'sesame'
+              | 'soya'
+              | 'sulphites'
+            )[]
             /**
              * @minItems 1
              */
-            dishTypes?: [
-              (
-                | 'appetizer'
-                | 'bread'
-                | 'cocktail'
-                | 'dessert'
-                | 'drink'
-                | 'entree'
-                | 'libation'
-                | 'pastry'
-                | 'salad'
-                | 'side'
-                | 'snack'
-                | 'soup'
-                | 'sweet'
-              ),
-              ...(
-                | 'appetizer'
-                | 'bread'
-                | 'cocktail'
-                | 'dessert'
-                | 'drink'
-                | 'entree'
-                | 'libation'
-                | 'pastry'
-                | 'salad'
-                | 'side'
-                | 'snack'
-                | 'soup'
-                | 'sweet'
-              )[]
-            ]
+            dishTypes?: (
+              | 'appetizer'
+              | 'bread'
+              | 'cocktail'
+              | 'dessert'
+              | 'drink'
+              | 'entree'
+              | 'libation'
+              | 'pastry'
+              | 'salad'
+              | 'side'
+              | 'snack'
+              | 'soup'
+              | 'sweet'
+            )[]
             hasFluff?: boolean
             hasFluffImages?: boolean
             _copy: CopyBlockCopyGeneric
@@ -7319,17 +4782,17 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'reward'
       statblockData:
         | {
             name: string
-            source: string
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            page?: string | number
-            legacy?: true
-            reprintedAs?: ReprintedAs1
+            source: Source
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            page?: Page
+            legacy?: Legacy
+            reprintedAs?: ReprintedAs
             type:
               | 'Blessing'
               | 'Boon'
@@ -7341,7 +4804,7 @@ export type EntryStatblockInline =
               | 'Other'
               | 'Piety Trait'
             abilityEntry?: Entry
-            rarity?: 'rare' | 'uncommon' | 'very rare' | 'legendary' | 'artifact' | 'common'
+            rarity?: Rarity
             additionalSpells?: AdditionalSpellsArray
             entries: Entry[]
             /**
@@ -7351,18 +4814,19 @@ export type EntryStatblockInline =
              *
              * Ex.: "arcane study|xdmg".
              */
-            seeAlsoFacility?: [string, ...string[]]
+            seeAlsoFacility?: string[]
             hasFluff?: boolean
             hasFluffImages?: boolean
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            page?: string | number
-            legacy?: true
-            reprintedAs?: ReprintedAs1
+            source?: Source
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            page?: Page
+            legacy?: Legacy
+            reprintedAs?: ReprintedAs
             type?:
               | 'Blessing'
               | 'Boon'
@@ -7374,7 +4838,7 @@ export type EntryStatblockInline =
               | 'Other'
               | 'Piety Trait'
             abilityEntry?: Entry
-            rarity?: 'rare' | 'uncommon' | 'very rare' | 'legendary' | 'artifact' | 'common'
+            rarity?: Rarity
             additionalSpells?: AdditionalSpellsArray
             entries?: Entry[]
             /**
@@ -7384,7 +4848,7 @@ export type EntryStatblockInline =
              *
              * Ex.: "arcane study|xdmg".
              */
-            seeAlsoFacility?: [string, ...string[]]
+            seeAlsoFacility?: string[]
             hasFluff?: boolean
             hasFluffImages?: boolean
             _copy: CopyBlockCopyGeneric
@@ -7394,7 +4858,7 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'table'
       statblockData: TableData
       style?: _EntryDataStyle
@@ -7402,7 +4866,7 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'trap'
       statblockData:
         /**
@@ -7412,7 +4876,7 @@ export type EntryStatblockInline =
          */
         | {
             name: string
-            alias?: Alias1
+            alias?: Alias
             /**
              * - HAUNT: Haunted Trap
              * - MAG: Magical Trap
@@ -7420,23 +4884,31 @@ export type EntryStatblockInline =
              * - TRP: Trap
              */
             trapHazType: 'MECH' | 'MAG' | 'TRP' | 'HAUNT'
-            source: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
+            source: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
             trigger?: _TrapTrigger
             duration?: DurationEffect
             entries: Entry[]
             rating?: _TrapHazardRating
             hauntBonus?: string
-            legacy?: true
+            legacy?: Legacy
             hasFluff?: boolean
             hasFluffImages?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
+            countermeasures?: never
+            eActive?: never
+            eConstant?: never
+            eDynamic?: never
+            effect?: never
+            initiative?: never
+            initiativeNote?: never
           }
         /**
          * Older format, used in DMG.
@@ -7445,7 +4917,7 @@ export type EntryStatblockInline =
          */
         | {
             name?: string
-            alias?: Alias1
+            alias?: Alias
             /**
              * - HAUNT: Haunted Trap
              * - MAG: Magical Trap
@@ -7453,37 +4925,44 @@ export type EntryStatblockInline =
              * - TRP: Trap
              */
             trapHazType?: 'MECH' | 'MAG' | 'TRP' | 'HAUNT'
-            source?: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
+            source?: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
             trigger?: _TrapTrigger
             duration?: DurationEffect
             entries?: Entry[]
             rating?: _TrapHazardRating
             hauntBonus?: string
-            legacy?: true
+            legacy?: Legacy
             hasFluff?: boolean
             hasFluffImages?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
+            countermeasures?: never
+            eActive?: never
+            eConstant?: never
+            eDynamic?: never
+            effect?: never
+            initiative?: never
+            initiativeNote?: never
           }
         /**
          * XGE "Traps Revisited" Simple/Complex traps
          */
         | {
             name: string
-            alias?: Alias1
+            alias?: Alias
             trapHazType: 'SMPL' | 'CMPX'
-            source: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
+            source: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
             entries: Entry[]
             rating?: _TrapHazardRating
             trigger: _TrapTrigger
@@ -7494,26 +4973,29 @@ export type EntryStatblockInline =
             eDynamic?: Entry[]
             eConstant?: Entry[]
             countermeasures: Entry[]
-            legacy?: true
+            legacy?: Legacy
             hasFluff?: boolean
             hasFluffImages?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
+            duration?: never
+            hauntBonus?: never
           }
         /**
          * XGE "Traps Revisited" Simple/Complex traps
          */
         | {
             name?: string
-            alias?: Alias1
+            alias?: Alias
             trapHazType?: 'SMPL' | 'CMPX'
-            source?: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
+            source?: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
             entries?: Entry[]
             rating?: _TrapHazardRating
             trigger?: _TrapTrigger
@@ -7524,26 +5006,28 @@ export type EntryStatblockInline =
             eDynamic?: Entry[]
             eConstant?: Entry[]
             countermeasures?: Entry[]
-            legacy?: true
+            legacy?: Legacy
             hasFluff?: boolean
             hasFluffImages?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
+            duration?: never
+            hauntBonus?: never
           }
       style?: _EntryDataStyle
       collapsed?: true
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'hazard'
       statblockData:
         | {
             name: string
-            alias?: Alias1
+            alias?: Alias
             /**
              * - ENV: Environmental Hazard
              * - EST: Eldritch Storm
@@ -7552,23 +5036,24 @@ export type EntryStatblockInline =
              * - WLD: Wilderness Hazard
              */
             trapHazType?: 'ENV' | 'EST' | 'GEN' | 'WTH' | 'WLD'
-            source: string
-            page?: string | number
-            otherSources?: OtherSources1
-            reprintedAs?: ReprintedAs1
+            source: Source
+            page?: Page
+            otherSources?: OtherSources
+            reprintedAs?: ReprintedAs
             entries: Entry[]
-            legacy?: true
+            legacy?: Legacy
             rating?: _TrapHazardRating
             hasFluff?: boolean
             hasFluffImages?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
-            alias?: Alias1
+            alias?: Alias
             /**
              * - ENV: Environmental Hazard
              * - EST: Eldritch Storm
@@ -7577,19 +5062,19 @@ export type EntryStatblockInline =
              * - WLD: Wilderness Hazard
              */
             trapHazType?: 'ENV' | 'EST' | 'GEN' | 'WTH' | 'WLD'
-            source?: string
-            page?: string | number
-            otherSources?: OtherSources1
-            reprintedAs?: ReprintedAs1
+            source?: Source
+            page?: Page
+            otherSources?: OtherSources
+            reprintedAs?: ReprintedAs
             entries?: Entry[]
-            legacy?: true
+            legacy?: Legacy
             rating?: _TrapHazardRating
             hasFluff?: boolean
             hasFluffImages?: boolean
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -7597,15 +5082,15 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'variantrule'
       statblockData:
         | {
             name: string
             type?: string
             entries: Entry[]
-            source: string
-            page?: string | number
+            source: Source
+            page?: Page
             /**
              * - C: Core
              * - O: Optional
@@ -7615,22 +5100,23 @@ export type EntryStatblockInline =
              * - VV: Variant Variant
              */
             ruleType?: 'C' | 'O' | 'V' | 'VO' | 'VV'
-            legacy?: true
-            additionalSources?: AdditionalSources1
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            legacy?: Legacy
+            additionalSources?: AdditionalSources
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
             type?: string
             entries?: Entry[]
-            source?: string
-            page?: string | number
+            source?: Source
+            page?: Page
             /**
              * - C: Core
              * - O: Optional
@@ -7640,15 +5126,15 @@ export type EntryStatblockInline =
              * - VV: Variant Variant
              */
             ruleType?: 'C' | 'O' | 'V' | 'VO' | 'VV'
-            legacy?: true
-            additionalSources?: AdditionalSources1
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            legacy?: Legacy
+            additionalSources?: AdditionalSources
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -7656,32 +5142,20 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'vehicle'
       statblockData:
         | {
             name: string
-            source: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            legacy?: true
+            source: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            legacy?: Legacy
             vehicleType?: 'SHIP'
             terrain?: VehicleTerrain
-            /**
-             * - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size?: 'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
+            size?: Size
             dimensions?: string[]
             capCrew?: number
             capPassenger?: number
@@ -7693,10 +5167,10 @@ export type EntryStatblockInline =
             int?: number
             wis?: number
             cha?: number
-            resist?: DamageResistArray1
-            conditionImmune?: ConditionImmunityArray1
-            immune?: DamageImmunityArray1
-            vulnerable?: DamageVulnerabilityArray1
+            resist?: DamageResistArray
+            conditionImmune?: ConditionImmunityArray
+            immune?: DamageImmunityArray
+            vulnerable?: DamageVulnerabilityArray
             /**
              * A map of "number of vehicle actions": "number of remaining crew members"
              */
@@ -7771,30 +5245,19 @@ export type EntryStatblockInline =
             hasToken?: boolean
             hasFluff?: boolean
             hasFluffImages?: boolean
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            legacy?: true
+            source?: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            legacy?: Legacy
             vehicleType?: 'SHIP'
             terrain?: VehicleTerrain
-            /**
-             * - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size?: 'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
+            size?: Size
             dimensions?: string[]
             capCrew?: number
             capPassenger?: number
@@ -7806,10 +5269,10 @@ export type EntryStatblockInline =
             int?: number
             wis?: number
             cha?: number
-            resist?: DamageResistArray1
-            conditionImmune?: ConditionImmunityArray1
-            immune?: DamageImmunityArray1
-            vulnerable?: DamageVulnerabilityArray1
+            resist?: DamageResistArray
+            conditionImmune?: ConditionImmunityArray
+            immune?: DamageImmunityArray
+            vulnerable?: DamageVulnerabilityArray
             /**
              * A map of "number of vehicle actions": "number of remaining crew members"
              */
@@ -7888,12 +5351,12 @@ export type EntryStatblockInline =
           }
         | {
             name: string
-            source: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            legacy?: true
+            source: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            legacy?: Legacy
             vehicleType?: 'SPELLJAMMER'
             terrain?: VehicleTerrain
             dimensions?: string[]
@@ -7901,44 +5364,7 @@ export type EntryStatblockInline =
             capCrewNote?: string
             capCargo?: number | string
             pace?: SpelljammerElementalAirshipPaceObj
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
-              | number
-              | 'Varies'
+            speed?: Speed
             hull?: SpelljammerElementalAirshipHullObj
             /**
              * In copper pieces.
@@ -7947,22 +5373,23 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            weapon?: [SpelljammerElementalAirshipStation, ...SpelljammerElementalAirshipStation[]]
+            weapon?: SpelljammerElementalAirshipStation[]
             token?: Token
             tokenCredit?: string
             tokenCustom?: true
             hasToken?: boolean
             hasFluff?: boolean
             hasFluffImages?: boolean
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            legacy?: true
+            source?: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            legacy?: Legacy
             vehicleType?: 'SPELLJAMMER'
             terrain?: VehicleTerrain
             dimensions?: string[]
@@ -7970,44 +5397,7 @@ export type EntryStatblockInline =
             capCrewNote?: string
             capCargo?: number | string
             pace?: SpelljammerElementalAirshipPaceObj
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
-              | number
-              | 'Varies'
+            speed?: Speed
             hull?: SpelljammerElementalAirshipHullObj
             /**
              * In copper pieces.
@@ -8016,7 +5406,7 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            weapon?: [SpelljammerElementalAirshipStation, ...SpelljammerElementalAirshipStation[]]
+            weapon?: SpelljammerElementalAirshipStation[]
             token?: Token
             tokenCredit?: string
             tokenCustom?: true
@@ -8027,12 +5417,12 @@ export type EntryStatblockInline =
           }
         | {
             name: string
-            source: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            legacy?: true
+            source: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            legacy?: Legacy
             vehicleType?: 'ELEMENTAL_AIRSHIP'
             terrain?: VehicleTerrain
             capCrew?: number
@@ -8040,44 +5430,7 @@ export type EntryStatblockInline =
             capPassenger?: number
             capCargo?: number | string
             pace?: SpelljammerElementalAirshipPaceObj
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
-              | number
-              | 'Varies'
+            speed?: Speed
             hull?: SpelljammerElementalAirshipHullObj
             /**
              * In copper pieces.
@@ -8086,26 +5439,27 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            weapon?: [SpelljammerElementalAirshipStation, ...SpelljammerElementalAirshipStation[]]
+            weapon?: SpelljammerElementalAirshipStation[]
             /**
              * @minItems 1
              */
-            station?: [SpelljammerElementalAirshipStation, ...SpelljammerElementalAirshipStation[]]
+            station?: SpelljammerElementalAirshipStation[]
             token?: Token
             tokenCredit?: string
             tokenCustom?: true
             hasToken?: boolean
             hasFluff?: boolean
             hasFluffImages?: boolean
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            legacy?: true
+            source?: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            legacy?: Legacy
             vehicleType?: 'ELEMENTAL_AIRSHIP'
             terrain?: VehicleTerrain
             capCrew?: number
@@ -8113,44 +5467,7 @@ export type EntryStatblockInline =
             capPassenger?: number
             capCargo?: number | string
             pace?: SpelljammerElementalAirshipPaceObj
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
-              | number
-              | 'Varies'
+            speed?: Speed
             hull?: SpelljammerElementalAirshipHullObj
             /**
              * In copper pieces.
@@ -8159,11 +5476,11 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            weapon?: [SpelljammerElementalAirshipStation, ...SpelljammerElementalAirshipStation[]]
+            weapon?: SpelljammerElementalAirshipStation[]
             /**
              * @minItems 1
              */
-            station?: [SpelljammerElementalAirshipStation, ...SpelljammerElementalAirshipStation[]]
+            station?: SpelljammerElementalAirshipStation[]
             token?: Token
             tokenCredit?: string
             tokenCustom?: true
@@ -8174,27 +5491,15 @@ export type EntryStatblockInline =
           }
         | {
             name: string
-            source: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            legacy?: true
+            source: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            legacy?: Legacy
             vehicleType?: 'INFWAR'
             terrain?: VehicleTerrain
-            /**
-             * - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size?: 'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
+            size?: Size
             weight?: number
             capCreature?: number
             capCargo?: number
@@ -8220,46 +5525,35 @@ export type EntryStatblockInline =
               mt?: number
             }
             ac?: number
-            resist?: DamageResistArray1
-            conditionImmune?: ConditionImmunityArray1
-            immune?: DamageImmunityArray1
-            vulnerable?: DamageVulnerabilityArray1
-            trait?: {name?: string; entries?: Entry[]; [k: string]: unknown}[]
+            resist?: DamageResistArray
+            conditionImmune?: ConditionImmunityArray
+            immune?: DamageImmunityArray
+            vulnerable?: DamageVulnerabilityArray
+            trait?: {name?: string; entries?: Entry[]}[]
             /**
              * The Action Stations section of a vehicle block, for example the "Helm" or a weapon.
              */
-            actionStation?: {name?: string; entries?: Entry[]; [k: string]: unknown}[]
-            reaction?: {name?: string; entries?: Entry[]; [k: string]: unknown}[]
+            actionStation?: {name?: string; entries?: Entry[]}[]
+            reaction?: {name?: string; entries?: Entry[]}[]
             token?: Token
             tokenCredit?: string
             tokenCustom?: true
             hasToken?: boolean
             hasFluff?: boolean
             hasFluffImages?: boolean
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            legacy?: true
+            source?: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            legacy?: Legacy
             vehicleType?: 'INFWAR'
             terrain?: VehicleTerrain
-            /**
-             * - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size?: 'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
+            size?: Size
             weight?: number
             capCreature?: number
             capCargo?: number
@@ -8285,16 +5579,16 @@ export type EntryStatblockInline =
               mt?: number
             }
             ac?: number
-            resist?: DamageResistArray1
-            conditionImmune?: ConditionImmunityArray1
-            immune?: DamageImmunityArray1
-            vulnerable?: DamageVulnerabilityArray1
-            trait?: {name?: string; entries?: Entry[]; [k: string]: unknown}[]
+            resist?: DamageResistArray
+            conditionImmune?: ConditionImmunityArray
+            immune?: DamageImmunityArray
+            vulnerable?: DamageVulnerabilityArray
+            trait?: {name?: string; entries?: Entry[]}[]
             /**
              * The Action Stations section of a vehicle block, for example the "Helm" or a weapon.
              */
-            actionStation?: {name?: string; entries?: Entry[]; [k: string]: unknown}[]
-            reaction?: {name?: string; entries?: Entry[]; [k: string]: unknown}[]
+            actionStation?: {name?: string; entries?: Entry[]}[]
+            reaction?: {name?: string; entries?: Entry[]}[]
             token?: Token
             tokenCredit?: string
             tokenCustom?: true
@@ -8313,205 +5607,55 @@ export type EntryStatblockInline =
              * Alternatively use "true" if the "shortName" should be an exact copy of the creature's "name".
              */
             shortName?: string | boolean
-            alias?: Alias1
-            group?: Group1
+            alias?: Alias
+            group?: Group
             /**
              * Used in sidekicks, which can have levels (and generally do not have alignment)
              */
             level?: number
-            /**
-             * Items: - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size: ('T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V')[]
+            size: Size[]
             sizeNote?: string
             type:
               | {
-                  type:
-                    | 'aberration'
-                    | 'beast'
-                    | 'celestial'
-                    | 'construct'
-                    | 'dragon'
-                    | 'elemental'
-                    | 'fey'
-                    | 'fiend'
-                    | 'giant'
-                    | 'humanoid'
-                    | 'monstrosity'
-                    | 'ooze'
-                    | 'plant'
-                    | 'undead'
-                    | 'vehicle'
-                    | 'special'
-                    | {
-                        choose: (
-                          | 'aberration'
-                          | 'beast'
-                          | 'celestial'
-                          | 'construct'
-                          | 'dragon'
-                          | 'elemental'
-                          | 'fey'
-                          | 'fiend'
-                          | 'giant'
-                          | 'humanoid'
-                          | 'monstrosity'
-                          | 'ooze'
-                          | 'plant'
-                          | 'undead'
-                          | 'vehicle'
-                          | 'special'
-                        )[]
-                      }
+                  type: CreatureType | {choose: CreatureType[]}
                   typeHidden?: true
                   /**
                    * Size of the individual creatures that make up the swarm.
                    */
-                  swarmSize?:
-                    /**
-                     * - F: Fine
-                     * - D: Diminutive
-                     * - T: Tiny
-                     * - S: Small
-                     * - M: Medium
-                     * - L: Large
-                     * - H: Huge
-                     * - G: Gargantuan
-                     * - C: Colossal
-                     * - V: Varies.
-                     */
-                    'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
+                  swarmSize?: Size
                   tags?: (string | {tag: string; prefix: string; prefixHidden?: true})[]
                   sidekickType?: 'expert' | 'spellcaster' | 'warrior'
                   sidekickTags?: (string | {tag: string; prefix: string; prefixHidden?: true})[]
                   sidekickHidden?: true
                   note?: string
                 }
-              | 'aberration'
-              | 'beast'
-              | 'celestial'
-              | 'construct'
-              | 'dragon'
-              | 'elemental'
-              | 'fey'
-              | 'fiend'
-              | 'giant'
-              | 'humanoid'
-              | 'monstrosity'
-              | 'ooze'
-              | 'plant'
-              | 'undead'
-              | 'vehicle'
-              | 'special'
+              | CreatureType
             typeNote?: string
-            source: string
+            source: Source
             /**
              * Sub-source text that is shown when hovered.
              */
             sourceSub?: string
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            /**
-             * Prefer "reprintedAs", where available.
-             */
-            isReprinted?: true
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            isReprinted?: IsReprinted
             alignment?: (
-              /**
-               * - L: Lawful
-               * - N: Neutral
-               * - NX: Neutral (law/chaos axis)
-               * - NY: Neutral (good/evil axis)
-               * - C: Chaotic
-               * - G: Good
-               * - E: Evil
-               * - U: Unaligned
-               * - A: Any
-               */
-              | ('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')
-              | {
-                  /**
-                   * Items: - L: Lawful
-                   * - N: Neutral
-                   * - NX: Neutral (law/chaos axis)
-                   * - NY: Neutral (good/evil axis)
-                   * - C: Chaotic
-                   * - G: Good
-                   * - E: Evil
-                   * - U: Unaligned
-                   * - A: Any
-                   */
-                  alignment: ('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-                  chance?: number
-                  note?: string
-                }
-              | {special: string}
+              | Alignment
+              | {alignment: Alignment[]; chance?: number; note?: string; special?: never}
+              | {special: string; alignment?: never; chance?: never; note?: never}
             )[]
             alignmentPrefix?: string
-            ac?: ({ac: number; from?: string[]; condition?: string; braces?: true} | {special: string} | number)[]
-            hp?: {average: number; formula: string; isTemporary?: true} | {special: string; isTemporary?: true}
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
+            ac?: (
+              | {ac: number; from?: string[]; condition?: string; braces?: true; special?: never}
+              | {special: string; ac?: never; braces?: never; condition?: never; from?: never}
               | number
-              | 'Varies'
-            initiative?:
-              | {
-                  initiative?: number
-                  /**
-                   * - 1: Proficient
-                   * - 2: Expertise
-                   *
-                   * This interface was referenced via the `patternProperty` "".
-                   *
-                   * This interface was referenced via the `patternProperty` "".
-                   */
-                  proficiency?: 1 | 2
-                  advantageMode?: 'adv' | 'dis'
-                }
-              | number
+            )[]
+            hp?:
+              | {average: number; formula: string; isTemporary?: true; special?: never}
+              | {special: string; isTemporary?: true; average?: never; formula?: never}
+            speed?: Speed
+            initiative?: {initiative?: number; proficiency?: ProficiencyLevel; advantageMode?: 'adv' | 'dis'} | number
             str?: number | null | {special: string}
             dex?: number | null | {special: string}
             con?: number | null | {special: string}
@@ -8558,9 +5702,7 @@ export type EntryStatblockInline =
                   'sleight of hand'?: string
                   stealth?: string
                   survival?: string
-                  [k: string]: unknown
                 }
-                [k: string]: unknown
               }[]
               special?: Entry
             }
@@ -8622,112 +5764,101 @@ export type EntryStatblockInline =
                   displayName?: string
                 }
             )[]
-            senses?: [string, ...string[]] | null
+            senses?: string[] | null
             passive?: number | string | null
-            languages?: [string, ...string[]] | null
+            languages?: string[] | null
             pbNote?: string
             cr?: string | {cr: string; lair?: string; coven?: string; xp?: number; xpLair?: number; xpMythic?: number}
-            vulnerable?: DamageVulnerabilityArray1
-            resist?: DamageResistArray1
-            immune?: DamageImmunityArray1
-            conditionImmune?: ConditionImmunityArray1
+            vulnerable?: DamageVulnerabilityArray
+            resist?: DamageResistArray
+            immune?: DamageImmunityArray
+            conditionImmune?: ConditionImmunityArray
             spellcasting?: EntrySpellcasting[] | null
             trait?:
-              | [
-                  {
-                    name: string
-                    entries: Entry[]
-                    type?: 'entries' | 'inset'
-                    /**
-                     * Forces a sort order. Traits with sort orders will always be arranged before those without.
-                     */
-                    sort?: number
-                  },
-                  ...{
-                    name: string
-                    entries: Entry[]
-                    type?: 'entries' | 'inset'
-                    /**
-                     * Forces a sort order. Traits with sort orders will always be arranged before those without.
-                     */
-                    sort?: number
-                  }[]
-                ]
+              | {
+                  name: string
+                  entries: Entry[]
+                  type?: 'entries' | 'inset'
+                  /**
+                   * Forces a sort order. Traits with sort orders will always be arranged before those without.
+                   */
+                  sort?: number
+                }[]
               | null
             actionNote?: string
             /**
              * @minItems 1
              */
-            actionHeader?: [Entry, ...Entry[]]
-            action?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
+            actionHeader?: Entry[]
+            action?: {name: string; entries: Entry[]}[] | null
             bonusNote?: string
             /**
              * @minItems 1
              */
-            bonusHeader?: [Entry, ...Entry[]]
-            bonus?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
+            bonusHeader?: Entry[]
+            bonus?: {name: string; entries: Entry[]}[] | null
             reactionNote?: string
             /**
              * @minItems 1
              */
-            reactionHeader?: [Entry, ...Entry[]]
-            reaction?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
-            legendaryGroup?: {name: string; source: string}
+            reactionHeader?: Entry[]
+            reaction?: {name: string; entries: Entry[]}[] | null
+            legendaryGroup?: {name: string; source: Source}
             legendaryActions?: number
             legendaryActionsLair?: number
             legendaryActionsLairCondition?: string
             /**
              * @minItems 1
              */
-            legendaryHeader?: [Entry, ...Entry[]]
-            legendary?: [{name?: string; entries: Entry[]}, ...{name?: string; entries: Entry[]}[]] | null
+            legendaryHeader?: Entry[]
+            legendary?: {name?: string; entries: Entry[]}[] | null
             /**
              * @minItems 1
              */
-            mythicHeader?: [Entry, ...Entry[]]
-            mythic?: [{name?: string; entries: Entry[]}, ...{name?: string; entries: Entry[]}[]] | null
+            mythicHeader?: Entry[]
+            mythic?: {name?: string; entries: Entry[]}[] | null
             variant?:
               | (
                   | {
                       name: string
                       type: 'variant'
-                      source?: string
-                      page?: string | number
+                      source?: Source
+                      page?: Page
                       data?: _EntryDataData
                       id?: string
-                      srd?: boolean | string
-                      srd52?: boolean | string
-                      basicRules?: true
-                      basicRules2024?: true
+                      srd?: Srd
+                      srd52?: Srd
+                      basicRules?: BasicRules
+                      basicRules2024?: BasicRules
                       entries: Entry[]
-                      token?: {name: string; source: string; page?: string | number; [k: string]: unknown}
+                      token?: {name: string; source: Source; page?: Page}
                       _version?:
-                        | {name?: string; source?: string; addAs: string}
-                        | {name?: string; source?: string; addHeadersAs: string}
+                        | {name?: string; source?: Source; addAs: string; addHeadersAs?: never}
+                        | {name?: string; source?: Source; addHeadersAs: string; addAs?: never}
                     }
                   | {
                       name?: string
                       type: 'inset'
-                      source?: string
-                      page?: string | number
+                      source?: Source
+                      page?: Page
                       data?: _EntryDataData
                       id?: string
-                      srd?: boolean | string
-                      srd52?: boolean | string
-                      basicRules?: true
-                      basicRules2024?: true
+                      srd?: Srd
+                      srd52?: Srd
+                      basicRules?: BasicRules
+                      basicRules2024?: BasicRules
                       entries: Entry[]
                       style?: string
-                      token?: {name: string; source: string; page?: string | number; [k: string]: unknown}
+                      token?: {name: string; source: Source; page?: Page}
                       _version?:
-                        | {name?: string; source?: string; addAs: string}
-                        | {name?: string; source?: string; addHeadersAs: string}
+                        | {name?: string; source?: Source; addAs: string; addHeadersAs?: never}
+                        | {name?: string; source?: Source; addHeadersAs: string; addAs?: never}
                     }
                 )[]
               | null
-            page?: string | number
+            page?: Page
             familiar?: true | null
-            additionalSources?: AdditionalSources1
+            additionalSources?: AdditionalSources
             hasToken?: true
             tokenCredit?: string
             tokenCustom?: true
@@ -8742,123 +5873,64 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            environment?: [
-              (
-                | 'any'
-                | 'underwater'
-                | 'coastal'
-                | 'mountain'
-                | 'grassland'
-                | 'hill'
-                | 'arctic'
-                | 'urban'
-                | 'forest'
-                | 'swamp'
-                | 'underdark'
-                | 'desert'
-                | 'badlands'
-                | 'farmland'
-                | 'planar'
-                | 'planar, transitive'
-                | 'planar, elemental'
-                | 'planar, inner'
-                | 'planar, upper'
-                | 'planar, lower'
-                | 'planar, feywild'
-                | 'planar, shadowfell'
-                | 'planar, water'
-                | 'planar, earth'
-                | 'planar, fire'
-                | 'planar, air'
-                | 'planar, ooze'
-                | 'planar, magma'
-                | 'planar, ash'
-                | 'planar, ice'
-                | 'planar, elemental chaos'
-                | 'planar, ethereal'
-                | 'planar, astral'
-                | 'planar, arborea'
-                | 'planar, arcadia'
-                | 'planar, beastlands'
-                | 'planar, bytopia'
-                | 'planar, elysium'
-                | 'planar, mount celestia'
-                | 'planar, ysgard'
-                | 'planar, abyss'
-                | 'planar, acheron'
-                | 'planar, carceri'
-                | 'planar, gehenna'
-                | 'planar, hades'
-                | 'planar, nine hells'
-                | 'planar, pandemonium'
-                | 'planar, limbo'
-                | 'planar, mechanus'
-                | 'planar, outlands'
-                | 'planar, emerald dream'
-                | 'planar, twisting nether'
-              ),
-              ...(
-                | 'any'
-                | 'underwater'
-                | 'coastal'
-                | 'mountain'
-                | 'grassland'
-                | 'hill'
-                | 'arctic'
-                | 'urban'
-                | 'forest'
-                | 'swamp'
-                | 'underdark'
-                | 'desert'
-                | 'badlands'
-                | 'farmland'
-                | 'planar'
-                | 'planar, transitive'
-                | 'planar, elemental'
-                | 'planar, inner'
-                | 'planar, upper'
-                | 'planar, lower'
-                | 'planar, feywild'
-                | 'planar, shadowfell'
-                | 'planar, water'
-                | 'planar, earth'
-                | 'planar, fire'
-                | 'planar, air'
-                | 'planar, ooze'
-                | 'planar, magma'
-                | 'planar, ash'
-                | 'planar, ice'
-                | 'planar, elemental chaos'
-                | 'planar, ethereal'
-                | 'planar, astral'
-                | 'planar, arborea'
-                | 'planar, arcadia'
-                | 'planar, beastlands'
-                | 'planar, bytopia'
-                | 'planar, elysium'
-                | 'planar, mount celestia'
-                | 'planar, ysgard'
-                | 'planar, abyss'
-                | 'planar, acheron'
-                | 'planar, carceri'
-                | 'planar, gehenna'
-                | 'planar, hades'
-                | 'planar, nine hells'
-                | 'planar, pandemonium'
-                | 'planar, limbo'
-                | 'planar, mechanus'
-                | 'planar, outlands'
-                | 'planar, emerald dream'
-                | 'planar, twisting nether'
-              )[]
-            ]
+            environment?: (
+              | 'any'
+              | 'underwater'
+              | 'coastal'
+              | 'mountain'
+              | 'grassland'
+              | 'hill'
+              | 'arctic'
+              | 'urban'
+              | 'forest'
+              | 'swamp'
+              | 'underdark'
+              | 'desert'
+              | 'badlands'
+              | 'farmland'
+              | 'planar'
+              | 'planar, transitive'
+              | 'planar, elemental'
+              | 'planar, inner'
+              | 'planar, upper'
+              | 'planar, lower'
+              | 'planar, feywild'
+              | 'planar, shadowfell'
+              | 'planar, water'
+              | 'planar, earth'
+              | 'planar, fire'
+              | 'planar, air'
+              | 'planar, ooze'
+              | 'planar, magma'
+              | 'planar, ash'
+              | 'planar, ice'
+              | 'planar, elemental chaos'
+              | 'planar, ethereal'
+              | 'planar, astral'
+              | 'planar, arborea'
+              | 'planar, arcadia'
+              | 'planar, beastlands'
+              | 'planar, bytopia'
+              | 'planar, elysium'
+              | 'planar, mount celestia'
+              | 'planar, ysgard'
+              | 'planar, abyss'
+              | 'planar, acheron'
+              | 'planar, carceri'
+              | 'planar, gehenna'
+              | 'planar, hades'
+              | 'planar, nine hells'
+              | 'planar, pandemonium'
+              | 'planar, limbo'
+              | 'planar, mechanus'
+              | 'planar, outlands'
+              | 'planar, emerald dream'
+              | 'planar, twisting nether'
+            )[]
             /**
              * @minItems 1
              */
-            treasure?: [
-              'any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics',
-              ...('any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics')[]
-            ]
+            treasure?: ('any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics')[]
             soundClip?: MediaHref
             dragonCastingColor?:
               | 'black'
@@ -9026,54 +6098,9 @@ export type EntryStatblockInline =
             spellcastingTags?: (
               'P' | 'I' | 'F' | 'S' | 'O' | 'CA' | 'CB' | 'CC' | 'CD' | 'CP' | 'CR' | 'CS' | 'CL' | 'CW'
             )[]
-            /**
-             * Items: - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            damageTags?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
-            /**
-             * Items: - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            damageTagsSpell?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
-            /**
-             * Items: - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            damageTagsLegendary?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
+            damageTags?: DataDamageTags[]
+            damageTagsSpell?: DataDamageTags[]
+            damageTagsLegendary?: DataDamageTags[]
             /**
              * Items: - AOE: Has Areas of Effect
              * - CUR: Inflicts Curse
@@ -9094,7 +6121,7 @@ export type EntryStatblockInline =
              *
              * Items: A UID, e.g. "longsword|phb"
              */
-            attachedItems?: [string, ...string[]]
+            attachedItems?: string[]
             conditionInflict?: TagsConditions
             conditionInflictLegendary?: TagsConditions
             conditionInflictSpell?: TagsConditions
@@ -9105,7 +6132,7 @@ export type EntryStatblockInline =
              * Intended for homebrew use only.
              */
             footer?: Entry[]
-            legacy?: true
+            legacy?: Legacy
             /**
              * The spell used to summon this creature; specifically for TCE-esque summon spells.
              */
@@ -9129,7 +6156,7 @@ export type EntryStatblockInline =
              *
              * E.g. "axe beak|mm".
              */
-            seeAlsoItem?: [string, ...string[]]
+            seeAlsoItem?: string[]
             /**
              * An internal flag indicating this creature is a copy of another, and is a temporary/placeholder entry which will be factored out using the "_copy" format at a later date.
              */
@@ -9137,7 +6164,7 @@ export type EntryStatblockInline =
             _versions?: (
               | {
                   name: string
-                  source: string
+                  source: Source
                   _mod?: _ModObject
                   /**
                    * Note that this is currently largely unsupported and unstable, and may be adjusted/removed in future.
@@ -9147,37 +6174,44 @@ export type EntryStatblockInline =
                    * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
                    */
                   _preserve?: _PreserveObject
-                  [k: string]: unknown
                 }
               | {
                   _abstract: {
                     name: string
-                    source: string
+                    source: Source
                     _mod: _ModObject
                     /**
                      * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
                      */
                     _preserve?: _PreserveObject
-                    [k: string]: unknown
                   }
                   /**
                    * @minItems 1
                    */
-                  _implementations: [
-                    {_variables: {[k: string]: unknown}; [k: string]: unknown},
-                    ...{_variables: {[k: string]: unknown}; [k: string]: unknown}[]
-                  ]
+                  _implementations: {_variables: {[k: string]: unknown}}[]
+                  _mod?: never
+                  _preserve?: never
+                  _templates?: never
+                  name?: never
+                  source?: never
                 }
-              | CreatureData
+              | (CreatureData & {
+                  _abstract?: never
+                  _implementations?: never
+                  _mod?: never
+                  _preserve?: never
+                  _templates?: never
+                })
             )[]
             hasFluff?: true
             hasFluffImages?: true
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             vehicleType: 'CREATURE'
             terrain: VehicleTerrain
+            _copy?: never
           }
         | {
             name?: string
@@ -9189,205 +6223,55 @@ export type EntryStatblockInline =
              * Alternatively use "true" if the "shortName" should be an exact copy of the creature's "name".
              */
             shortName?: string | boolean
-            alias?: Alias1
-            group?: Group1
+            alias?: Alias
+            group?: Group
             /**
              * Used in sidekicks, which can have levels (and generally do not have alignment)
              */
             level?: number
-            /**
-             * Items: - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size?: ('T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V')[]
+            size?: Size[]
             sizeNote?: string
             type?:
               | {
-                  type:
-                    | 'aberration'
-                    | 'beast'
-                    | 'celestial'
-                    | 'construct'
-                    | 'dragon'
-                    | 'elemental'
-                    | 'fey'
-                    | 'fiend'
-                    | 'giant'
-                    | 'humanoid'
-                    | 'monstrosity'
-                    | 'ooze'
-                    | 'plant'
-                    | 'undead'
-                    | 'vehicle'
-                    | 'special'
-                    | {
-                        choose: (
-                          | 'aberration'
-                          | 'beast'
-                          | 'celestial'
-                          | 'construct'
-                          | 'dragon'
-                          | 'elemental'
-                          | 'fey'
-                          | 'fiend'
-                          | 'giant'
-                          | 'humanoid'
-                          | 'monstrosity'
-                          | 'ooze'
-                          | 'plant'
-                          | 'undead'
-                          | 'vehicle'
-                          | 'special'
-                        )[]
-                      }
+                  type: CreatureType | {choose: CreatureType[]}
                   typeHidden?: true
                   /**
                    * Size of the individual creatures that make up the swarm.
                    */
-                  swarmSize?:
-                    /**
-                     * - F: Fine
-                     * - D: Diminutive
-                     * - T: Tiny
-                     * - S: Small
-                     * - M: Medium
-                     * - L: Large
-                     * - H: Huge
-                     * - G: Gargantuan
-                     * - C: Colossal
-                     * - V: Varies.
-                     */
-                    'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
+                  swarmSize?: Size
                   tags?: (string | {tag: string; prefix: string; prefixHidden?: true})[]
                   sidekickType?: 'expert' | 'spellcaster' | 'warrior'
                   sidekickTags?: (string | {tag: string; prefix: string; prefixHidden?: true})[]
                   sidekickHidden?: true
                   note?: string
                 }
-              | 'aberration'
-              | 'beast'
-              | 'celestial'
-              | 'construct'
-              | 'dragon'
-              | 'elemental'
-              | 'fey'
-              | 'fiend'
-              | 'giant'
-              | 'humanoid'
-              | 'monstrosity'
-              | 'ooze'
-              | 'plant'
-              | 'undead'
-              | 'vehicle'
-              | 'special'
+              | CreatureType
             typeNote?: string
-            source?: string
+            source?: Source
             /**
              * Sub-source text that is shown when hovered.
              */
             sourceSub?: string
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            /**
-             * Prefer "reprintedAs", where available.
-             */
-            isReprinted?: true
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            isReprinted?: IsReprinted
             alignment?: (
-              /**
-               * - L: Lawful
-               * - N: Neutral
-               * - NX: Neutral (law/chaos axis)
-               * - NY: Neutral (good/evil axis)
-               * - C: Chaotic
-               * - G: Good
-               * - E: Evil
-               * - U: Unaligned
-               * - A: Any
-               */
-              | ('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')
-              | {
-                  /**
-                   * Items: - L: Lawful
-                   * - N: Neutral
-                   * - NX: Neutral (law/chaos axis)
-                   * - NY: Neutral (good/evil axis)
-                   * - C: Chaotic
-                   * - G: Good
-                   * - E: Evil
-                   * - U: Unaligned
-                   * - A: Any
-                   */
-                  alignment: ('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-                  chance?: number
-                  note?: string
-                }
-              | {special: string}
+              | Alignment
+              | {alignment: Alignment[]; chance?: number; note?: string; special?: never}
+              | {special: string; alignment?: never; chance?: never; note?: never}
             )[]
             alignmentPrefix?: string
-            ac?: ({ac: number; from?: string[]; condition?: string; braces?: true} | {special: string} | number)[]
-            hp?: {average: number; formula: string; isTemporary?: true} | {special: string; isTemporary?: true}
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
+            ac?: (
+              | {ac: number; from?: string[]; condition?: string; braces?: true; special?: never}
+              | {special: string; ac?: never; braces?: never; condition?: never; from?: never}
               | number
-              | 'Varies'
-            initiative?:
-              | {
-                  initiative?: number
-                  /**
-                   * - 1: Proficient
-                   * - 2: Expertise
-                   *
-                   * This interface was referenced via the `patternProperty` "".
-                   *
-                   * This interface was referenced via the `patternProperty` "".
-                   */
-                  proficiency?: 1 | 2
-                  advantageMode?: 'adv' | 'dis'
-                }
-              | number
+            )[]
+            hp?:
+              | {average: number; formula: string; isTemporary?: true; special?: never}
+              | {special: string; isTemporary?: true; average?: never; formula?: never}
+            speed?: Speed
+            initiative?: {initiative?: number; proficiency?: ProficiencyLevel; advantageMode?: 'adv' | 'dis'} | number
             str?: number | null | {special: string}
             dex?: number | null | {special: string}
             con?: number | null | {special: string}
@@ -9434,9 +6318,7 @@ export type EntryStatblockInline =
                   'sleight of hand'?: string
                   stealth?: string
                   survival?: string
-                  [k: string]: unknown
                 }
-                [k: string]: unknown
               }[]
               special?: Entry
             }
@@ -9498,112 +6380,101 @@ export type EntryStatblockInline =
                   displayName?: string
                 }
             )[]
-            senses?: [string, ...string[]] | null
+            senses?: string[] | null
             passive?: number | string | null
-            languages?: [string, ...string[]] | null
+            languages?: string[] | null
             pbNote?: string
             cr?: string | {cr: string; lair?: string; coven?: string; xp?: number; xpLair?: number; xpMythic?: number}
-            vulnerable?: DamageVulnerabilityArray1
-            resist?: DamageResistArray1
-            immune?: DamageImmunityArray1
-            conditionImmune?: ConditionImmunityArray1
+            vulnerable?: DamageVulnerabilityArray
+            resist?: DamageResistArray
+            immune?: DamageImmunityArray
+            conditionImmune?: ConditionImmunityArray
             spellcasting?: EntrySpellcasting[] | null
             trait?:
-              | [
-                  {
-                    name: string
-                    entries: Entry[]
-                    type?: 'entries' | 'inset'
-                    /**
-                     * Forces a sort order. Traits with sort orders will always be arranged before those without.
-                     */
-                    sort?: number
-                  },
-                  ...{
-                    name: string
-                    entries: Entry[]
-                    type?: 'entries' | 'inset'
-                    /**
-                     * Forces a sort order. Traits with sort orders will always be arranged before those without.
-                     */
-                    sort?: number
-                  }[]
-                ]
+              | {
+                  name: string
+                  entries: Entry[]
+                  type?: 'entries' | 'inset'
+                  /**
+                   * Forces a sort order. Traits with sort orders will always be arranged before those without.
+                   */
+                  sort?: number
+                }[]
               | null
             actionNote?: string
             /**
              * @minItems 1
              */
-            actionHeader?: [Entry, ...Entry[]]
-            action?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
+            actionHeader?: Entry[]
+            action?: {name: string; entries: Entry[]}[] | null
             bonusNote?: string
             /**
              * @minItems 1
              */
-            bonusHeader?: [Entry, ...Entry[]]
-            bonus?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
+            bonusHeader?: Entry[]
+            bonus?: {name: string; entries: Entry[]}[] | null
             reactionNote?: string
             /**
              * @minItems 1
              */
-            reactionHeader?: [Entry, ...Entry[]]
-            reaction?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
-            legendaryGroup?: {name: string; source: string}
+            reactionHeader?: Entry[]
+            reaction?: {name: string; entries: Entry[]}[] | null
+            legendaryGroup?: {name: string; source: Source}
             legendaryActions?: number
             legendaryActionsLair?: number
             legendaryActionsLairCondition?: string
             /**
              * @minItems 1
              */
-            legendaryHeader?: [Entry, ...Entry[]]
-            legendary?: [{name?: string; entries: Entry[]}, ...{name?: string; entries: Entry[]}[]] | null
+            legendaryHeader?: Entry[]
+            legendary?: {name?: string; entries: Entry[]}[] | null
             /**
              * @minItems 1
              */
-            mythicHeader?: [Entry, ...Entry[]]
-            mythic?: [{name?: string; entries: Entry[]}, ...{name?: string; entries: Entry[]}[]] | null
+            mythicHeader?: Entry[]
+            mythic?: {name?: string; entries: Entry[]}[] | null
             variant?:
               | (
                   | {
                       name: string
                       type: 'variant'
-                      source?: string
-                      page?: string | number
+                      source?: Source
+                      page?: Page
                       data?: _EntryDataData
                       id?: string
-                      srd?: boolean | string
-                      srd52?: boolean | string
-                      basicRules?: true
-                      basicRules2024?: true
+                      srd?: Srd
+                      srd52?: Srd
+                      basicRules?: BasicRules
+                      basicRules2024?: BasicRules
                       entries: Entry[]
-                      token?: {name: string; source: string; page?: string | number; [k: string]: unknown}
+                      token?: {name: string; source: Source; page?: Page}
                       _version?:
-                        | {name?: string; source?: string; addAs: string}
-                        | {name?: string; source?: string; addHeadersAs: string}
+                        | {name?: string; source?: Source; addAs: string; addHeadersAs?: never}
+                        | {name?: string; source?: Source; addHeadersAs: string; addAs?: never}
                     }
                   | {
                       name?: string
                       type: 'inset'
-                      source?: string
-                      page?: string | number
+                      source?: Source
+                      page?: Page
                       data?: _EntryDataData
                       id?: string
-                      srd?: boolean | string
-                      srd52?: boolean | string
-                      basicRules?: true
-                      basicRules2024?: true
+                      srd?: Srd
+                      srd52?: Srd
+                      basicRules?: BasicRules
+                      basicRules2024?: BasicRules
                       entries: Entry[]
                       style?: string
-                      token?: {name: string; source: string; page?: string | number; [k: string]: unknown}
+                      token?: {name: string; source: Source; page?: Page}
                       _version?:
-                        | {name?: string; source?: string; addAs: string}
-                        | {name?: string; source?: string; addHeadersAs: string}
+                        | {name?: string; source?: Source; addAs: string; addHeadersAs?: never}
+                        | {name?: string; source?: Source; addHeadersAs: string; addAs?: never}
                     }
                 )[]
               | null
-            page?: string | number
+            page?: Page
             familiar?: true | null
-            additionalSources?: AdditionalSources1
+            additionalSources?: AdditionalSources
             hasToken?: true
             tokenCredit?: string
             tokenCustom?: true
@@ -9618,123 +6489,64 @@ export type EntryStatblockInline =
             /**
              * @minItems 1
              */
-            environment?: [
-              (
-                | 'any'
-                | 'underwater'
-                | 'coastal'
-                | 'mountain'
-                | 'grassland'
-                | 'hill'
-                | 'arctic'
-                | 'urban'
-                | 'forest'
-                | 'swamp'
-                | 'underdark'
-                | 'desert'
-                | 'badlands'
-                | 'farmland'
-                | 'planar'
-                | 'planar, transitive'
-                | 'planar, elemental'
-                | 'planar, inner'
-                | 'planar, upper'
-                | 'planar, lower'
-                | 'planar, feywild'
-                | 'planar, shadowfell'
-                | 'planar, water'
-                | 'planar, earth'
-                | 'planar, fire'
-                | 'planar, air'
-                | 'planar, ooze'
-                | 'planar, magma'
-                | 'planar, ash'
-                | 'planar, ice'
-                | 'planar, elemental chaos'
-                | 'planar, ethereal'
-                | 'planar, astral'
-                | 'planar, arborea'
-                | 'planar, arcadia'
-                | 'planar, beastlands'
-                | 'planar, bytopia'
-                | 'planar, elysium'
-                | 'planar, mount celestia'
-                | 'planar, ysgard'
-                | 'planar, abyss'
-                | 'planar, acheron'
-                | 'planar, carceri'
-                | 'planar, gehenna'
-                | 'planar, hades'
-                | 'planar, nine hells'
-                | 'planar, pandemonium'
-                | 'planar, limbo'
-                | 'planar, mechanus'
-                | 'planar, outlands'
-                | 'planar, emerald dream'
-                | 'planar, twisting nether'
-              ),
-              ...(
-                | 'any'
-                | 'underwater'
-                | 'coastal'
-                | 'mountain'
-                | 'grassland'
-                | 'hill'
-                | 'arctic'
-                | 'urban'
-                | 'forest'
-                | 'swamp'
-                | 'underdark'
-                | 'desert'
-                | 'badlands'
-                | 'farmland'
-                | 'planar'
-                | 'planar, transitive'
-                | 'planar, elemental'
-                | 'planar, inner'
-                | 'planar, upper'
-                | 'planar, lower'
-                | 'planar, feywild'
-                | 'planar, shadowfell'
-                | 'planar, water'
-                | 'planar, earth'
-                | 'planar, fire'
-                | 'planar, air'
-                | 'planar, ooze'
-                | 'planar, magma'
-                | 'planar, ash'
-                | 'planar, ice'
-                | 'planar, elemental chaos'
-                | 'planar, ethereal'
-                | 'planar, astral'
-                | 'planar, arborea'
-                | 'planar, arcadia'
-                | 'planar, beastlands'
-                | 'planar, bytopia'
-                | 'planar, elysium'
-                | 'planar, mount celestia'
-                | 'planar, ysgard'
-                | 'planar, abyss'
-                | 'planar, acheron'
-                | 'planar, carceri'
-                | 'planar, gehenna'
-                | 'planar, hades'
-                | 'planar, nine hells'
-                | 'planar, pandemonium'
-                | 'planar, limbo'
-                | 'planar, mechanus'
-                | 'planar, outlands'
-                | 'planar, emerald dream'
-                | 'planar, twisting nether'
-              )[]
-            ]
+            environment?: (
+              | 'any'
+              | 'underwater'
+              | 'coastal'
+              | 'mountain'
+              | 'grassland'
+              | 'hill'
+              | 'arctic'
+              | 'urban'
+              | 'forest'
+              | 'swamp'
+              | 'underdark'
+              | 'desert'
+              | 'badlands'
+              | 'farmland'
+              | 'planar'
+              | 'planar, transitive'
+              | 'planar, elemental'
+              | 'planar, inner'
+              | 'planar, upper'
+              | 'planar, lower'
+              | 'planar, feywild'
+              | 'planar, shadowfell'
+              | 'planar, water'
+              | 'planar, earth'
+              | 'planar, fire'
+              | 'planar, air'
+              | 'planar, ooze'
+              | 'planar, magma'
+              | 'planar, ash'
+              | 'planar, ice'
+              | 'planar, elemental chaos'
+              | 'planar, ethereal'
+              | 'planar, astral'
+              | 'planar, arborea'
+              | 'planar, arcadia'
+              | 'planar, beastlands'
+              | 'planar, bytopia'
+              | 'planar, elysium'
+              | 'planar, mount celestia'
+              | 'planar, ysgard'
+              | 'planar, abyss'
+              | 'planar, acheron'
+              | 'planar, carceri'
+              | 'planar, gehenna'
+              | 'planar, hades'
+              | 'planar, nine hells'
+              | 'planar, pandemonium'
+              | 'planar, limbo'
+              | 'planar, mechanus'
+              | 'planar, outlands'
+              | 'planar, emerald dream'
+              | 'planar, twisting nether'
+            )[]
             /**
              * @minItems 1
              */
-            treasure?: [
-              'any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics',
-              ...('any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics')[]
-            ]
+            treasure?: ('any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics')[]
             soundClip?: MediaHref
             dragonCastingColor?:
               | 'black'
@@ -9902,54 +6714,9 @@ export type EntryStatblockInline =
             spellcastingTags?: (
               'P' | 'I' | 'F' | 'S' | 'O' | 'CA' | 'CB' | 'CC' | 'CD' | 'CP' | 'CR' | 'CS' | 'CL' | 'CW'
             )[]
-            /**
-             * Items: - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            damageTags?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
-            /**
-             * Items: - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            damageTagsSpell?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
-            /**
-             * Items: - A: Acid
-             * - B: Bludgeoning
-             * - C: Cold
-             * - F: Fire
-             * - O: Force
-             * - L: Lightning
-             * - N: Necrotic
-             * - P: Piercing
-             * - I: Poison
-             * - Y: Psychic
-             * - R: Radiant
-             * - S: Slashing
-             * - T: Thunder
-             */
-            damageTagsLegendary?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
+            damageTags?: DataDamageTags[]
+            damageTagsSpell?: DataDamageTags[]
+            damageTagsLegendary?: DataDamageTags[]
             /**
              * Items: - AOE: Has Areas of Effect
              * - CUR: Inflicts Curse
@@ -9970,7 +6737,7 @@ export type EntryStatblockInline =
              *
              * Items: A UID, e.g. "longsword|phb"
              */
-            attachedItems?: [string, ...string[]]
+            attachedItems?: string[]
             conditionInflict?: TagsConditions
             conditionInflictLegendary?: TagsConditions
             conditionInflictSpell?: TagsConditions
@@ -9981,7 +6748,7 @@ export type EntryStatblockInline =
              * Intended for homebrew use only.
              */
             footer?: Entry[]
-            legacy?: true
+            legacy?: Legacy
             /**
              * The spell used to summon this creature; specifically for TCE-esque summon spells.
              */
@@ -10005,7 +6772,7 @@ export type EntryStatblockInline =
              *
              * E.g. "axe beak|mm".
              */
-            seeAlsoItem?: [string, ...string[]]
+            seeAlsoItem?: string[]
             /**
              * An internal flag indicating this creature is a copy of another, and is a temporary/placeholder entry which will be factored out using the "_copy" format at a later date.
              */
@@ -10013,7 +6780,7 @@ export type EntryStatblockInline =
             _versions?: (
               | {
                   name: string
-                  source: string
+                  source: Source
                   _mod?: _ModObject
                   /**
                    * Note that this is currently largely unsupported and unstable, and may be adjusted/removed in future.
@@ -10023,74 +6790,52 @@ export type EntryStatblockInline =
                    * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
                    */
                   _preserve?: _PreserveObject
-                  [k: string]: unknown
                 }
               | {
                   _abstract: {
                     name: string
-                    source: string
+                    source: Source
                     _mod: _ModObject
                     /**
                      * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
                      */
                     _preserve?: _PreserveObject
-                    [k: string]: unknown
                   }
                   /**
                    * @minItems 1
                    */
-                  _implementations: [
-                    {_variables: {[k: string]: unknown}; [k: string]: unknown},
-                    ...{_variables: {[k: string]: unknown}; [k: string]: unknown}[]
-                  ]
+                  _implementations: {_variables: {[k: string]: unknown}}[]
+                  _mod?: never
+                  _preserve?: never
+                  _templates?: never
+                  name?: never
+                  source?: never
                 }
-              | CreatureData
+              | (CreatureData & {
+                  _abstract?: never
+                  _implementations?: never
+                  _mod?: never
+                  _preserve?: never
+                  _templates?: never
+                })
             )[]
             hasFluff?: true
             hasFluffImages?: true
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             vehicleType?: 'CREATURE'
             terrain?: VehicleTerrain
             _copy: CopyBlockCopyGeneric
           }
         | {
             name: string
-            source: string
-            page?: string | number
-            reprintedAs?: ReprintedAs1
-            /**
-             * Items: - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size: ('T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V')[]
-            creatureType?:
-              | 'aberration'
-              | 'beast'
-              | 'celestial'
-              | 'construct'
-              | 'dragon'
-              | 'elemental'
-              | 'fey'
-              | 'fiend'
-              | 'giant'
-              | 'humanoid'
-              | 'monstrosity'
-              | 'ooze'
-              | 'plant'
-              | 'undead'
-              | 'vehicle'
-              | 'special'
+            source: Source
+            page?: Page
+            reprintedAs?: ReprintedAs
+            size: Size[]
+            creatureType?: CreatureType
             /**
              * - G: Generic
              * - SW: Siege Weapon
@@ -10105,49 +6850,12 @@ export type EntryStatblockInline =
             cha?: number
             ac?: number | {special: string}
             hp?: number | {special: string}
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
-              | number
-              | 'Varies'
+            speed?: Speed
             senses?: string[]
-            resist?: DamageResistArray1
-            conditionImmune?: ConditionImmunityArray1
-            immune?: DamageImmunityArray1
-            vulnerable?: DamageVulnerabilityArray1
+            resist?: DamageResistArray
+            conditionImmune?: ConditionImmunityArray
+            immune?: DamageImmunityArray
+            vulnerable?: DamageVulnerabilityArray
             entries?: Entry[]
             /**
              * Actions available with the object, like firing a siege weapon. Uses the normal entries data.
@@ -10162,52 +6870,25 @@ export type EntryStatblockInline =
             hasToken?: boolean
             hasFluff?: true
             hasFluffImages?: true
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             capCrew?: number
             capPassenger?: number
             capCargo?: number | string
             dimensions?: string[]
             vehicleType: 'OBJECT'
             terrain: VehicleTerrain
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
-            reprintedAs?: ReprintedAs1
-            /**
-             * Items: - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            size?: ('T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V')[]
-            creatureType?:
-              | 'aberration'
-              | 'beast'
-              | 'celestial'
-              | 'construct'
-              | 'dragon'
-              | 'elemental'
-              | 'fey'
-              | 'fiend'
-              | 'giant'
-              | 'humanoid'
-              | 'monstrosity'
-              | 'ooze'
-              | 'plant'
-              | 'undead'
-              | 'vehicle'
-              | 'special'
+            source?: Source
+            page?: Page
+            reprintedAs?: ReprintedAs
+            size?: Size[]
+            creatureType?: CreatureType
             /**
              * - G: Generic
              * - SW: Siege Weapon
@@ -10222,49 +6903,12 @@ export type EntryStatblockInline =
             cha?: number
             ac?: number | {special: string}
             hp?: number | {special: string}
-            speed?:
-              | {
-                  walk?: {number: number; condition: string} | number | true
-                  burrow?: {number: number; condition: string} | number | true
-                  climb?: {number: number; condition: string} | number | true
-                  fly?: {number: number; condition: string} | number | true
-                  canHover?: true
-                  swim?: {number: number; condition: string} | number | true
-                  choose?: {
-                    /**
-                     * @minItems 2
-                     */
-                    from: [
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                      ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                    ]
-                    amount: number
-                    note?: string
-                  }
-                  alternate?: {
-                    walk?: ({number: number; condition: string} | number | true)[]
-                    burrow?: ({number: number; condition: string} | number | true)[]
-                    climb?: ({number: number; condition: string} | number | true)[]
-                    fly?: ({number: number; condition: string} | number | true)[]
-                    swim?: ({number: number; condition: string} | number | true)[]
-                    [k: string]: unknown
-                  }
-                  /**
-                   * @minItems 1
-                   */
-                  hidden?: [
-                    'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-                    ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-                  ]
-                }
-              | number
-              | 'Varies'
+            speed?: Speed
             senses?: string[]
-            resist?: DamageResistArray1
-            conditionImmune?: ConditionImmunityArray1
-            immune?: DamageImmunityArray1
-            vulnerable?: DamageVulnerabilityArray1
+            resist?: DamageResistArray
+            conditionImmune?: ConditionImmunityArray
+            immune?: DamageImmunityArray
+            vulnerable?: DamageVulnerabilityArray
             entries?: Entry[]
             /**
              * Actions available with the object, like firing a siege weapon. Uses the normal entries data.
@@ -10279,10 +6923,10 @@ export type EntryStatblockInline =
             hasToken?: boolean
             hasFluff?: true
             hasFluffImages?: true
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             capCrew?: number
             capPassenger?: number
             capCargo?: number | string
@@ -10296,66 +6940,43 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'vehicleUpgrade'
       statblockData:
         | {
             name: string
             entries: Entry[]
-            source: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            legacy?: true
+            source: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            legacy?: Legacy
             /**
              * @minItems 1
-             *
-             * Items: - IWM:A: Infernal War Machine Upgrade, Armor
-             * - IWM:G: Infernal War Machine Upgrade, Gadget
-             * - IWM:W: Infernal War Machine Variant, Weapon
-             * - SHP:F: Ship Upgrade, Figurehead
-             * - SHP:H: Ship Upgrade, Hull
-             * - SHP:M: Ship Upgrade, Movement
-             * - SHP:O: Ship Upgrade, Miscellaneous
-             * - SHP:W: Ship Upgrade, Weapon
              */
-            upgradeType: [
-              'SHP:H' | 'SHP:M' | 'SHP:W' | 'SHP:F' | 'SHP:O' | 'IWM:W' | 'IWM:A' | 'IWM:G',
-              ...('SHP:H' | 'SHP:M' | 'SHP:W' | 'SHP:F' | 'SHP:O' | 'IWM:W' | 'IWM:A' | 'IWM:G')[]
-            ]
+            upgradeType: DataVehicleUpgradeType[]
             /**
              * In copper pieces.
              */
             cost?: number
             hasFluff?: boolean
             hasFluffImages?: boolean
+            _copy?: never
           }
         | {
             name?: string
             entries?: Entry[]
-            source?: string
-            page?: string | number
-            otherSources?: OtherSources1
-            referenceSources?: ReferenceSources1
-            reprintedAs?: ReprintedAs1
-            legacy?: true
+            source?: Source
+            page?: Page
+            otherSources?: OtherSources
+            referenceSources?: ReferenceSources
+            reprintedAs?: ReprintedAs
+            legacy?: Legacy
             /**
              * @minItems 1
-             *
-             * Items: - IWM:A: Infernal War Machine Upgrade, Armor
-             * - IWM:G: Infernal War Machine Upgrade, Gadget
-             * - IWM:W: Infernal War Machine Variant, Weapon
-             * - SHP:F: Ship Upgrade, Figurehead
-             * - SHP:H: Ship Upgrade, Hull
-             * - SHP:M: Ship Upgrade, Movement
-             * - SHP:O: Ship Upgrade, Miscellaneous
-             * - SHP:W: Ship Upgrade, Weapon
              */
-            upgradeType?: [
-              'SHP:H' | 'SHP:M' | 'SHP:W' | 'SHP:F' | 'SHP:O' | 'IWM:W' | 'IWM:A' | 'IWM:G',
-              ...('SHP:H' | 'SHP:M' | 'SHP:W' | 'SHP:F' | 'SHP:O' | 'IWM:W' | 'IWM:A' | 'IWM:G')[]
-            ]
+            upgradeType?: DataVehicleUpgradeType[]
             /**
              * In copper pieces.
              */
@@ -10369,32 +6990,33 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'skill'
       statblockData:
         | {
             name: string
-            source: string
-            page?: string | number
-            reprintedAs?: ReprintedAs1
-            ability?: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'
+            source: Source
+            page?: Page
+            reprintedAs?: ReprintedAs
+            ability?: AbilityScoreAbbreviation
             entries: Entry[]
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
-            reprintedAs?: ReprintedAs1
-            ability?: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'
+            source?: Source
+            page?: Page
+            reprintedAs?: ReprintedAs
+            ability?: AbilityScoreAbbreviation
             entries?: Entry[]
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
@@ -10402,228 +7024,197 @@ export type EntryStatblockInline =
     }
   | {
       type: 'statblockInline'
-      dependencies?: MetaDependenciesArray1
+      dependencies?: MetaDependenciesArray
       statblockType: 'sense'
       statblockData:
         | {
             name: string
-            source: string
-            page?: string | number
-            reprintedAs?: ReprintedAs1
+            source: Source
+            page?: Page
+            reprintedAs?: ReprintedAs
             entries: Entry[]
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
+            _copy?: never
           }
         | {
             name?: string
-            source?: string
-            page?: string | number
-            reprintedAs?: ReprintedAs1
+            source?: Source
+            page?: Page
+            reprintedAs?: ReprintedAs
             entries?: Entry[]
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             _copy: CopyBlockCopyGeneric
           }
       style?: _EntryDataStyle
       collapsed?: true
     }
 /**
- * @minItems 1
+ * - F: Fine
+ * - D: Diminutive
+ * - T: Tiny
+ * - S: Small
+ * - M: Medium
+ * - L: Large
+ * - H: Huge
+ * - G: Gargantuan
+ * - C: Colossal
+ * - V: Varies.
  */
-export type MetaDependenciesArray1 = [string, ...string[]]
+export type Size = 'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
+export type CreatureType =
+  | 'aberration'
+  | 'beast'
+  | 'celestial'
+  | 'construct'
+  | 'dragon'
+  | 'elemental'
+  | 'fey'
+  | 'fiend'
+  | 'giant'
+  | 'humanoid'
+  | 'monstrosity'
+  | 'ooze'
+  | 'plant'
+  | 'undead'
+  | 'vehicle'
+  | 'special'
 /**
- * A group name, indexed by page search. E.g. searching "Lycanthrope" would otherwise fail to find anything.
- *
- * Only works on a given page, and not in Omnisearch.
+ * - L: Lawful
+ * - N: Neutral
+ * - NX: Neutral (law/chaos axis)
+ * - NY: Neutral (good/evil axis)
+ * - C: Chaotic
+ * - G: Good
+ * - E: Evil
+ * - U: Unaligned
+ * - A: Any
  */
-export type Group1 = null | string[]
+export type Alignment = 'L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A'
+export type Speed =
+  | {
+      walk?: _SpeedVal
+      burrow?: _SpeedVal
+      climb?: _SpeedVal
+      fly?: _SpeedVal
+      canHover?: true
+      swim?: _SpeedVal
+      choose?: {
+        /**
+         * @minItems 2
+         */
+        from: _SpeedMode[]
+        amount: number
+        note?: string
+      }
+      alternate?: {walk?: _SpeedVal[]; burrow?: _SpeedVal[]; climb?: _SpeedVal[]; fly?: _SpeedVal[]; swim?: _SpeedVal[]}
+      /**
+       * @minItems 1
+       */
+      hidden?: _SpeedMode[]
+    }
+  | number
+  | 'Varies'
+export type _SpeedVal = {number: number; condition: string} | number | true
+export type _SpeedMode = 'walk' | 'burrow' | 'climb' | 'fly' | 'swim'
 /**
- * Other sources in which this entity is defined.
- *
- * @minItems 1
+ * - 1: Proficient
+ * - 2: Expertise
  */
-export type OtherSources1 = [{source: string; page?: string | number}, ...{source: string; page?: string | number}[]]
-/**
- * Sources which reference this entity (e.g. in bold text).
- *
- * @minItems 1
- */
-export type ReferenceSources1 = [string, ...string[]]
-export type DamageVulnerabilityArray1 =
+export type ProficiencyLevel = 1 | 2
+export type DamageVulnerabilityArray =
   | (
-      | 'acid'
-      | 'bludgeoning'
-      | 'cold'
-      | 'fire'
-      | 'force'
-      | 'lightning'
-      | 'necrotic'
-      | 'piercing'
-      | 'poison'
-      | 'psychic'
-      | 'radiant'
-      | 'slashing'
-      | 'thunder'
-      | {special: string}
-      | {preNote?: string; vulnerable: DamageVulnerabilityArray1; note?: string; cond?: true}
+      | DataDamageType
+      | {special: string; cond?: never; note?: never; preNote?: never; vulnerable?: never}
+      | {preNote?: string; vulnerable: DamageVulnerabilityArray; note?: string; cond?: true; special?: never}
     )[]
   | null
-export type DamageResistArray1 =
-  | [
-      (
-        | (
-            | 'acid'
-            | 'bludgeoning'
-            | 'cold'
-            | 'fire'
-            | 'force'
-            | 'lightning'
-            | 'necrotic'
-            | 'piercing'
-            | 'poison'
-            | 'psychic'
-            | 'radiant'
-            | 'slashing'
-            | 'thunder'
-          )
-        | {special: string}
-        | {preNote?: string; resist: DamageResistArray1; note?: string; cond?: true}
-      ),
-      ...(
-        | (
-            | 'acid'
-            | 'bludgeoning'
-            | 'cold'
-            | 'fire'
-            | 'force'
-            | 'lightning'
-            | 'necrotic'
-            | 'piercing'
-            | 'poison'
-            | 'psychic'
-            | 'radiant'
-            | 'slashing'
-            | 'thunder'
-          )
-        | {special: string}
-        | {preNote?: string; resist: DamageResistArray1; note?: string; cond?: true}
-      )[]
-    ]
+export type DataDamageType =
+  | 'acid'
+  | 'bludgeoning'
+  | 'cold'
+  | 'fire'
+  | 'force'
+  | 'lightning'
+  | 'necrotic'
+  | 'piercing'
+  | 'poison'
+  | 'psychic'
+  | 'radiant'
+  | 'slashing'
+  | 'thunder'
+export type DamageResistArray =
+  | (
+      | DataDamageType
+      | {special: string; cond?: never; note?: never; preNote?: never; resist?: never}
+      | {preNote?: string; resist: DamageResistArray; note?: string; cond?: true; special?: never}
+    )[]
   | null
-export type DamageImmunityArray1 =
-  | [
-      (
-        | (
-            | 'acid'
-            | 'bludgeoning'
-            | 'cold'
-            | 'fire'
-            | 'force'
-            | 'lightning'
-            | 'necrotic'
-            | 'piercing'
-            | 'poison'
-            | 'psychic'
-            | 'radiant'
-            | 'slashing'
-            | 'thunder'
-          )
-        | {special: string}
-        | {preNote?: string; immune: DamageImmunityArray1; note?: string; cond?: true}
-      ),
-      ...(
-        | (
-            | 'acid'
-            | 'bludgeoning'
-            | 'cold'
-            | 'fire'
-            | 'force'
-            | 'lightning'
-            | 'necrotic'
-            | 'piercing'
-            | 'poison'
-            | 'psychic'
-            | 'radiant'
-            | 'slashing'
-            | 'thunder'
-          )
-        | {special: string}
-        | {preNote?: string; immune: DamageImmunityArray1; note?: string; cond?: true}
-      )[]
-    ]
+export type DamageImmunityArray =
+  | (
+      | DataDamageType
+      | {special: string; cond?: never; immune?: never; note?: never; preNote?: never}
+      | {preNote?: string; immune: DamageImmunityArray; note?: string; cond?: true; special?: never}
+    )[]
   | null
-export type ConditionImmunityArray1 =
-  | [
-      (
-        | (
-            | 'blinded'
-            | 'charmed'
-            | 'deafened'
-            | 'exhaustion'
-            | 'frightened'
-            | 'grappled'
-            | 'incapacitated'
-            | 'invisible'
-            | 'paralyzed'
-            | 'petrified'
-            | 'poisoned'
-            | 'prone'
-            | 'restrained'
-            | 'stunned'
-            | 'unconscious'
-            | 'disease'
-          )
-        | {special: string}
-        | {preNote?: string; conditionImmune: ConditionImmunityArray1; note?: string; cond?: true}
-      ),
-      ...(
-        | (
-            | 'blinded'
-            | 'charmed'
-            | 'deafened'
-            | 'exhaustion'
-            | 'frightened'
-            | 'grappled'
-            | 'incapacitated'
-            | 'invisible'
-            | 'paralyzed'
-            | 'petrified'
-            | 'poisoned'
-            | 'prone'
-            | 'restrained'
-            | 'stunned'
-            | 'unconscious'
-            | 'disease'
-          )
-        | {special: string}
-        | {preNote?: string; conditionImmune: ConditionImmunityArray1; note?: string; cond?: true}
-      )[]
-    ]
+export type ConditionImmunityArray =
+  | (
+      | DataCondition
+      | {special: string; cond?: never; conditionImmune?: never; note?: never; preNote?: never}
+      | {preNote?: string; conditionImmune: ConditionImmunityArray; note?: string; cond?: true; special?: never}
+    )[]
   | null
+export type DataCondition =
+  | 'blinded'
+  | 'charmed'
+  | 'deafened'
+  | 'exhaustion'
+  | 'frightened'
+  | 'grappled'
+  | 'incapacitated'
+  | 'invisible'
+  | 'paralyzed'
+  | 'petrified'
+  | 'poisoned'
+  | 'prone'
+  | 'restrained'
+  | 'stunned'
+  | 'unconscious'
+  | 'disease'
 /**
  * This interface was referenced by `EntrySpellcastingFrequency`'s JSON-Schema definition
  * via the `patternProperty` "^[1-9][0-9]?e?$".
  */
-export type _ArrayOfSpell = (string | {entry: string; hidden: boolean; [k: string]: unknown})[]
+export type _ArrayOfSpell = (string | {entry: string; hidden: boolean})[]
 /**
  * @minItems 1
  */
-export type AdditionalSources1 = [
-  {source: string; page?: string | number},
-  ...{source: string; page?: string | number}[]
-]
+export type _AltArtTokenTags = 'topDown'[]
 /**
  * @minItems 1
  */
-export type AltArt = [_AltArtItemSite, ..._AltArtItemSite[]]
+export type AltArt = _AltArtItemSite[]
 /**
- * @minItems 1
+ * - A: Acid
+ * - B: Bludgeoning
+ * - C: Cold
+ * - F: Fire
+ * - O: Force
+ * - L: Lightning
+ * - N: Necrotic
+ * - P: Piercing
+ * - I: Poison
+ * - Y: Psychic
+ * - R: Radiant
+ * - S: Slashing
+ * - T: Thunder
  */
-export type _AltArtTokenTags = ['topDown', ...'topDown'[]]
+export type DataDamageTags = 'A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T'
 export type TagsConditions = (
   | 'blinded'
   | 'charmed'
@@ -10644,98 +7235,72 @@ export type TagsConditions = (
 /**
  * @minItems 1
  */
-export type TagsSavingThrow = [
-  'strength' | 'constitution' | 'dexterity' | 'intelligence' | 'wisdom' | 'charisma',
-  ...('strength' | 'constitution' | 'dexterity' | 'intelligence' | 'wisdom' | 'charisma')[]
-]
+export type TagsSavingThrow = ('strength' | 'constitution' | 'dexterity' | 'intelligence' | 'wisdom' | 'charisma')[]
+export type Legacy = true
 /**
  * @minItems 1
  */
-export type _TemplatesArray = [{name: string; source: string}, ...{name: string; source: string}[]]
+export type _TemplatesArray = {name: string; source: Source}[]
 export type _EntryDataStyle = 'inset' | 'narrow'
 /**
  * @minItems 1
  */
-export type VersionsArray = [
-  (
-    | {
+export type VersionsArray = (
+  | {
+      name: string
+      source: Source
+      _mod?: _ModObject
+      /**
+       * Note that this is currently largely unsupported and unstable, and may be adjusted/removed in future.
+       */
+      _templates?: _TemplatesArray
+      /**
+       * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
+       */
+      _preserve?: _PreserveObject
+    }
+  | {
+      _abstract: {
         name: string
-        source: string
-        _mod?: _ModObject
-        /**
-         * Note that this is currently largely unsupported and unstable, and may be adjusted/removed in future.
-         */
-        _templates?: _TemplatesArray
+        source: Source
+        _mod: _ModObject
         /**
          * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
          */
         _preserve?: _PreserveObject
-        [k: string]: unknown
       }
-    | {
-        _abstract: {
-          name: string
-          source: string
-          _mod: _ModObject
-          /**
-           * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
-           */
-          _preserve?: _PreserveObject
-          [k: string]: unknown
-        }
-        /**
-         * @minItems 1
-         */
-        _implementations: [
-          {_variables: {[k: string]: unknown}; [k: string]: unknown},
-          ...{_variables: {[k: string]: unknown}; [k: string]: unknown}[]
-        ]
-      }
-  ),
-  ...(
-    | {
-        name: string
-        source: string
-        _mod?: _ModObject
-        /**
-         * Note that this is currently largely unsupported and unstable, and may be adjusted/removed in future.
-         */
-        _templates?: _TemplatesArray
-        /**
-         * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
-         */
-        _preserve?: _PreserveObject
-        [k: string]: unknown
-      }
-    | {
-        _abstract: {
-          name: string
-          source: string
-          _mod: _ModObject
-          /**
-           * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
-           */
-          _preserve?: _PreserveObject
-          [k: string]: unknown
-        }
-        /**
-         * @minItems 1
-         */
-        _implementations: [
-          {_variables: {[k: string]: unknown}; [k: string]: unknown},
-          ...{_variables: {[k: string]: unknown}; [k: string]: unknown}[]
-        ]
-      }
-  )[]
-]
+      /**
+       * @minItems 1
+       */
+      _implementations: {_variables: {[k: string]: unknown}}[]
+      _mod?: never
+      _preserve?: never
+      _templates?: never
+      name?: never
+      source?: never
+    }
+)[]
+/**
+ * - A: Abjuration
+ * - C: Conjuration
+ * - D: Divination
+ * - E: Enchantment
+ * - V: Evocation
+ * - I: Illusion
+ * - N: Necromancy
+ * - T: Transmutation
+ * - P: Psychic
+ */
+export type SpellSchool = 'A' | 'C' | 'D' | 'E' | 'V' | 'I' | 'N' | 'T' | 'P'
 /**
  * @minItems 1
  */
-export type DurationEffect = [_DurationEffectItem, ..._DurationEffectItem[]]
+export type DurationEffect = _DurationEffectItem[]
+export type Rarity = 'rare' | 'uncommon' | 'very rare' | 'legendary' | 'artifact' | 'common'
 /**
  * @minItems 1
  */
-export type ItemPropertyOrWrapperArray = [
+export type ItemPropertyOrWrapperArray = (
   /**
    * - 2H: Two-Handed
    * - 2H|XPHB: Two-Handed
@@ -10766,8 +7331,68 @@ export type ItemPropertyOrWrapperArray = [
    * - V|XPHB: Versatile
    * - Vst|EGW: Vestige of Divergence
    */
-  (
-    | (
+  | (
+      | '2H'
+      | '2H|XPHB'
+      | 'A'
+      | 'A|XPHB'
+      | 'AF|DMG'
+      | 'AF|XDMG'
+      | 'BF|DMG'
+      | 'BF|XDMG'
+      | 'Evo|AU'
+      | 'F'
+      | 'F|XPHB'
+      | 'H'
+      | 'H|XPHB'
+      | 'L'
+      | 'L|XPHB'
+      | 'LD'
+      | 'LD|XPHB'
+      | 'OTH'
+      | 'R'
+      | 'R|XPHB'
+      | 'RLD'
+      | 'RLD|XDMG'
+      | 'S'
+      | 'T'
+      | 'T|XPHB'
+      | 'V'
+      | 'V|XPHB'
+      | 'Vst|EGW'
+    )
+  | {
+      /**
+       * - 2H: Two-Handed
+       * - 2H|XPHB: Two-Handed
+       * - A: Ammunition
+       * - A|XPHB: Ammunition
+       * - AF|DMG: Ammunition (futuristic)
+       * - AF|XDMG: Ammunition (futuristic)
+       * - BF|DMG: Burst Fire
+       * - BF|XDMG: Burst Fire
+       * - Evo|AU: Evolving Item
+       * - F: Finesse
+       * - F|XPHB: Finesse
+       * - H: Heavy
+       * - H|XPHB: Heavy
+       * - L: Light
+       * - L|XPHB: Light
+       * - LD: Loading
+       * - LD|XPHB: Loading
+       * - OTH: Other
+       * - R: Reach
+       * - R|XPHB: Reach
+       * - RLD: Reload
+       * - RLD|XDMG: Reload
+       * - S: Special
+       * - T: Thrown
+       * - T|XPHB: Thrown
+       * - V: Versatile
+       * - V|XPHB: Versatile
+       * - Vst|EGW: Vestige of Divergence
+       */
+      uid:
         | '2H'
         | '2H|XPHB'
         | 'A'
@@ -10796,195 +7421,9 @@ export type ItemPropertyOrWrapperArray = [
         | 'V'
         | 'V|XPHB'
         | 'Vst|EGW'
-      )
-    | {
-        /**
-         * - 2H: Two-Handed
-         * - 2H|XPHB: Two-Handed
-         * - A: Ammunition
-         * - A|XPHB: Ammunition
-         * - AF|DMG: Ammunition (futuristic)
-         * - AF|XDMG: Ammunition (futuristic)
-         * - BF|DMG: Burst Fire
-         * - BF|XDMG: Burst Fire
-         * - Evo|AU: Evolving Item
-         * - F: Finesse
-         * - F|XPHB: Finesse
-         * - H: Heavy
-         * - H|XPHB: Heavy
-         * - L: Light
-         * - L|XPHB: Light
-         * - LD: Loading
-         * - LD|XPHB: Loading
-         * - OTH: Other
-         * - R: Reach
-         * - R|XPHB: Reach
-         * - RLD: Reload
-         * - RLD|XDMG: Reload
-         * - S: Special
-         * - T: Thrown
-         * - T|XPHB: Thrown
-         * - V: Versatile
-         * - V|XPHB: Versatile
-         * - Vst|EGW: Vestige of Divergence
-         */
-        uid:
-          | '2H'
-          | '2H|XPHB'
-          | 'A'
-          | 'A|XPHB'
-          | 'AF|DMG'
-          | 'AF|XDMG'
-          | 'BF|DMG'
-          | 'BF|XDMG'
-          | 'Evo|AU'
-          | 'F'
-          | 'F|XPHB'
-          | 'H'
-          | 'H|XPHB'
-          | 'L'
-          | 'L|XPHB'
-          | 'LD'
-          | 'LD|XPHB'
-          | 'OTH'
-          | 'R'
-          | 'R|XPHB'
-          | 'RLD'
-          | 'RLD|XDMG'
-          | 'S'
-          | 'T'
-          | 'T|XPHB'
-          | 'V'
-          | 'V|XPHB'
-          | 'Vst|EGW'
-        note: string
-      }
-  ),
-  ...(
-    /**
-     * - 2H: Two-Handed
-     * - 2H|XPHB: Two-Handed
-     * - A: Ammunition
-     * - A|XPHB: Ammunition
-     * - AF|DMG: Ammunition (futuristic)
-     * - AF|XDMG: Ammunition (futuristic)
-     * - BF|DMG: Burst Fire
-     * - BF|XDMG: Burst Fire
-     * - Evo|AU: Evolving Item
-     * - F: Finesse
-     * - F|XPHB: Finesse
-     * - H: Heavy
-     * - H|XPHB: Heavy
-     * - L: Light
-     * - L|XPHB: Light
-     * - LD: Loading
-     * - LD|XPHB: Loading
-     * - OTH: Other
-     * - R: Reach
-     * - R|XPHB: Reach
-     * - RLD: Reload
-     * - RLD|XDMG: Reload
-     * - S: Special
-     * - T: Thrown
-     * - T|XPHB: Thrown
-     * - V: Versatile
-     * - V|XPHB: Versatile
-     * - Vst|EGW: Vestige of Divergence
-     */
-    | (
-        | '2H'
-        | '2H|XPHB'
-        | 'A'
-        | 'A|XPHB'
-        | 'AF|DMG'
-        | 'AF|XDMG'
-        | 'BF|DMG'
-        | 'BF|XDMG'
-        | 'Evo|AU'
-        | 'F'
-        | 'F|XPHB'
-        | 'H'
-        | 'H|XPHB'
-        | 'L'
-        | 'L|XPHB'
-        | 'LD'
-        | 'LD|XPHB'
-        | 'OTH'
-        | 'R'
-        | 'R|XPHB'
-        | 'RLD'
-        | 'RLD|XDMG'
-        | 'S'
-        | 'T'
-        | 'T|XPHB'
-        | 'V'
-        | 'V|XPHB'
-        | 'Vst|EGW'
-      )
-    | {
-        /**
-         * - 2H: Two-Handed
-         * - 2H|XPHB: Two-Handed
-         * - A: Ammunition
-         * - A|XPHB: Ammunition
-         * - AF|DMG: Ammunition (futuristic)
-         * - AF|XDMG: Ammunition (futuristic)
-         * - BF|DMG: Burst Fire
-         * - BF|XDMG: Burst Fire
-         * - Evo|AU: Evolving Item
-         * - F: Finesse
-         * - F|XPHB: Finesse
-         * - H: Heavy
-         * - H|XPHB: Heavy
-         * - L: Light
-         * - L|XPHB: Light
-         * - LD: Loading
-         * - LD|XPHB: Loading
-         * - OTH: Other
-         * - R: Reach
-         * - R|XPHB: Reach
-         * - RLD: Reload
-         * - RLD|XDMG: Reload
-         * - S: Special
-         * - T: Thrown
-         * - T|XPHB: Thrown
-         * - V: Versatile
-         * - V|XPHB: Versatile
-         * - Vst|EGW: Vestige of Divergence
-         */
-        uid:
-          | '2H'
-          | '2H|XPHB'
-          | 'A'
-          | 'A|XPHB'
-          | 'AF|DMG'
-          | 'AF|XDMG'
-          | 'BF|DMG'
-          | 'BF|XDMG'
-          | 'Evo|AU'
-          | 'F'
-          | 'F|XPHB'
-          | 'H'
-          | 'H|XPHB'
-          | 'L'
-          | 'L|XPHB'
-          | 'LD'
-          | 'LD|XPHB'
-          | 'OTH'
-          | 'R'
-          | 'R|XPHB'
-          | 'RLD'
-          | 'RLD|XDMG'
-          | 'S'
-          | 'T'
-          | 'T|XPHB'
-          | 'V'
-          | 'V|XPHB'
-          | 'Vst|EGW'
-        note: string
-      }
-  )[]
-]
+      note: string
+    }
+)[]
 export type ItemOptionalfeatures = string[]
 export type ItemClassFeatures = string[]
 /**
@@ -10999,217 +7438,33 @@ export type ItemClassFeatures = string[]
  * This interface was referenced by `_ItemAttachedSpellsCharges`'s JSON-Schema definition
  * via the `patternProperty` "^\d+$".
  */
-export type _ItemAttachedSpellsArrayOfSpell = [string, ...string[]]
+export type _ItemAttachedSpellsArrayOfSpell = string[]
 export type PackContents = (
-  string | {special: string; quantity?: number} | {item: string; quantity?: number; displayName?: string}
+  | string
+  | {special: string; quantity?: number; displayName?: never; item?: never}
+  | {item: string; quantity?: number; displayName?: string; special?: never}
 )[]
 /**
  * @minItems 1
  */
-export type ReqAttuneTags = [
-  {
-    background?: string
-    race?: string
-    creatureType?:
-      | 'aberration'
-      | 'beast'
-      | 'celestial'
-      | 'construct'
-      | 'dragon'
-      | 'elemental'
-      | 'fey'
-      | 'fiend'
-      | 'giant'
-      | 'humanoid'
-      | 'monstrosity'
-      | 'ooze'
-      | 'plant'
-      | 'undead'
-      | 'vehicle'
-      | 'special'
-    /**
-     * - F: Fine
-     * - D: Diminutive
-     * - T: Tiny
-     * - S: Small
-     * - M: Medium
-     * - L: Large
-     * - H: Huge
-     * - G: Gargantuan
-     * - C: Colossal
-     * - V: Varies.
-     */
-    size?: 'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
-    class?: string
-    languageProficiency?:
-      | 'abyssal'
-      | 'aquan'
-      | 'auran'
-      | 'celestial'
-      | 'common'
-      | 'common sign language'
-      | 'deep speech'
-      | 'draconic'
-      | 'druidic'
-      | 'dwarvish'
-      | 'elvish'
-      | 'giant'
-      | 'gith'
-      | 'gnomish'
-      | 'goblin'
-      | 'halfling'
-      | 'ignan'
-      | 'infernal'
-      | 'orc'
-      | 'other'
-      | 'primordial'
-      | 'sylvan'
-      | 'terran'
-      | "thieves' cant"
-      | 'undercommon'
-    skillProficiency?:
-      | 'athletics'
-      | 'acrobatics'
-      | 'sleight of hand'
-      | 'stealth'
-      | 'arcana'
-      | 'history'
-      | 'investigation'
-      | 'nature'
-      | 'religion'
-      | 'animal handling'
-      | 'insight'
-      | 'medicine'
-      | 'perception'
-      | 'survival'
-      | 'deception'
-      | 'intimidation'
-      | 'performance'
-      | 'persuasion'
-    /**
-     * Items: - L: Lawful
-     * - N: Neutral
-     * - NX: Neutral (law/chaos axis)
-     * - NY: Neutral (good/evil axis)
-     * - C: Chaotic
-     * - G: Good
-     * - E: Evil
-     * - U: Unaligned
-     * - A: Any
-     */
-    alignment?: ('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-    str?: number
-    dex?: number
-    con?: number
-    int?: number
-    wis?: number
-    cha?: number
-    spellcasting?: true
-    psionics?: true
-    [k: string]: unknown
-  },
-  ...{
-    background?: string
-    race?: string
-    creatureType?:
-      | 'aberration'
-      | 'beast'
-      | 'celestial'
-      | 'construct'
-      | 'dragon'
-      | 'elemental'
-      | 'fey'
-      | 'fiend'
-      | 'giant'
-      | 'humanoid'
-      | 'monstrosity'
-      | 'ooze'
-      | 'plant'
-      | 'undead'
-      | 'vehicle'
-      | 'special'
-    /**
-     * - F: Fine
-     * - D: Diminutive
-     * - T: Tiny
-     * - S: Small
-     * - M: Medium
-     * - L: Large
-     * - H: Huge
-     * - G: Gargantuan
-     * - C: Colossal
-     * - V: Varies.
-     */
-    size?: 'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
-    class?: string
-    languageProficiency?:
-      | 'abyssal'
-      | 'aquan'
-      | 'auran'
-      | 'celestial'
-      | 'common'
-      | 'common sign language'
-      | 'deep speech'
-      | 'draconic'
-      | 'druidic'
-      | 'dwarvish'
-      | 'elvish'
-      | 'giant'
-      | 'gith'
-      | 'gnomish'
-      | 'goblin'
-      | 'halfling'
-      | 'ignan'
-      | 'infernal'
-      | 'orc'
-      | 'other'
-      | 'primordial'
-      | 'sylvan'
-      | 'terran'
-      | "thieves' cant"
-      | 'undercommon'
-    skillProficiency?:
-      | 'athletics'
-      | 'acrobatics'
-      | 'sleight of hand'
-      | 'stealth'
-      | 'arcana'
-      | 'history'
-      | 'investigation'
-      | 'nature'
-      | 'religion'
-      | 'animal handling'
-      | 'insight'
-      | 'medicine'
-      | 'perception'
-      | 'survival'
-      | 'deception'
-      | 'intimidation'
-      | 'performance'
-      | 'persuasion'
-    /**
-     * Items: - L: Lawful
-     * - N: Neutral
-     * - NX: Neutral (law/chaos axis)
-     * - NY: Neutral (good/evil axis)
-     * - C: Chaotic
-     * - G: Good
-     * - E: Evil
-     * - U: Unaligned
-     * - A: Any
-     */
-    alignment?: ('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-    str?: number
-    dex?: number
-    con?: number
-    int?: number
-    wis?: number
-    cha?: number
-    spellcasting?: true
-    psionics?: true
-    [k: string]: unknown
-  }[]
-]
+export type ReqAttuneTags = {
+  background?: string
+  race?: string
+  creatureType?: CreatureType
+  size?: Size
+  class?: string
+  languageProficiency?: LanguageNameLower
+  skillProficiency?: SkillNameLower
+  alignment?: Alignment[]
+  str?: number
+  dex?: number
+  con?: number
+  int?: number
+  wis?: number
+  cha?: number
+  spellcasting?: true
+  psionics?: true
+}[]
 /**
  * Items: - CF/W: Creates Food/Water
  * - CNS: Consumable
@@ -11221,1703 +7476,22 @@ export type ItemMiscTags = ('CF/W' | 'CNS' | 'DRK' | 'FOD' | 'TT')[]
 /**
  * @minItems 1
  */
-export type ItemMastery = [string | {uid: string; note: string}, ...(string | {uid: string; note: string})[]]
+export type ItemMastery = (string | {uid: string; note: string})[]
 /**
  * @minItems 1
  */
-export type ItemLight = [
-  {dim?: number; bright?: number; shape?: 'radius' | 'cone'},
-  ...{dim?: number; bright?: number; shape?: 'radius' | 'cone'}[]
-]
+export type ItemLight = {dim?: number; bright?: number; shape?: 'radius' | 'cone'}[]
 /**
- * @minItems 1
+ * - D: Dragonmark
+ * - DG: Dark Gift
+ * - G: General
+ * - O: Origin
+ * - FS: Fighting Style
+ * - FS:P: Fighting Style (Paladin)
+ * - FS:R: Fighting Style (Ranger)
+ * - EB: Epic Boon
  */
-export type Prerequisite = [
-  {
-    level?:
-      | {
-          level: number
-          class?: {
-            name: string
-            source?: string
-            /**
-             * Governs whether or not the class name is visible in the list display/prerequisite line. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations. This functions as a combination of "visibleStats" and "visibleList".
-             */
-            visible?: true
-            /**
-             * Governs whether or not the class name is visible in the prerequisite line.
-             */
-            visibleStats?: true
-            /**
-             * Governs whether or not the class name is visible in the list display. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations.
-             */
-            visibleList?: true
-          }
-          subclass?: {
-            name: string
-            source?: string
-            /**
-             * Governs whether or not the class name is visible in the list display/prerequisite line. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations. This functions as a combination of "visibleStats" and "visibleList".
-             */
-            visible?: true
-            /**
-             * Governs whether or not the class name is visible in the prerequisite line.
-             */
-            visibleStats?: true
-            /**
-             * Governs whether or not the class name is visible in the list display. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations.
-             */
-            visibleList?: true
-          }
-        }
-      | number
-    pact?: 'Chain' | 'Tome' | 'Blade' | 'Talisman'
-    patron?: 'The Archfey' | 'The Fiend' | 'The Great Old One' | 'The Hexblade' | 'The Raven Queen' | 'The Seeker'
-    /**
-     * @minItems 1
-     */
-    spell?: [
-      (
-        | string
-        | {
-            /**
-             * A range prerequisite spells, formatted similarly to the options in a {@filter ...} tag.
-             *
-             * For example: "level=0|class=Wizard"
-             */
-            choose: string
-            entry: string
-            /**
-             * Used in short/list displays
-             */
-            entrySummary?: string
-          }
-      ),
-      ...(
-        | string
-        | {
-            /**
-             * A range prerequisite spells, formatted similarly to the options in a {@filter ...} tag.
-             *
-             * For example: "level=0|class=Wizard"
-             */
-            choose: string
-            entry: string
-            /**
-             * Used in short/list displays
-             */
-            entrySummary?: string
-          }
-      )[]
-    ]
-    /**
-     * @minItems 1
-     */
-    feat?: [string, ...string[]]
-    /**
-     * @minItems 1
-     */
-    featCategory?: [
-      /**
-       * - D: Dragonmark
-       * - DG: Dark Gift
-       * - G: General
-       * - O: Origin
-       * - FS: Fighting Style
-       * - FS:P: Fighting Style (Paladin)
-       * - FS:R: Fighting Style (Ranger)
-       * - EB: Epic Boon
-       */
-      (
-        | ('D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB')
-        | {
-            /**
-             * - D: Dragonmark
-             * - DG: Dark Gift
-             * - G: General
-             * - O: Origin
-             * - FS: Fighting Style
-             * - FS:P: Fighting Style (Paladin)
-             * - FS:R: Fighting Style (Ranger)
-             * - EB: Epic Boon
-             */
-            category: 'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB'
-            count: number
-          }
-      ),
-      ...(
-        /**
-         * - D: Dragonmark
-         * - DG: Dark Gift
-         * - G: General
-         * - O: Origin
-         * - FS: Fighting Style
-         * - FS:P: Fighting Style (Paladin)
-         * - FS:R: Fighting Style (Ranger)
-         * - EB: Epic Boon
-         */
-        | ('D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB')
-        | {
-            /**
-             * - D: Dragonmark
-             * - DG: Dark Gift
-             * - G: General
-             * - O: Origin
-             * - FS: Fighting Style
-             * - FS:P: Fighting Style (Paladin)
-             * - FS:R: Fighting Style (Ranger)
-             * - EB: Epic Boon
-             */
-            category: 'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB'
-            count: number
-          }
-      )[]
-    ]
-    /**
-     * @minItems 1
-     *
-     * Items: - D: Dragonmark
-     * - DG: Dark Gift
-     * - G: General
-     * - O: Origin
-     * - FS: Fighting Style
-     * - FS:P: Fighting Style (Paladin)
-     * - FS:R: Fighting Style (Ranger)
-     * - EB: Epic Boon
-     */
-    exclusiveFeatCategory?: [
-      'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB',
-      ...('D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB')[]
-    ]
-    /**
-     * @minItems 1
-     */
-    optionalfeature?: [string, ...string[]]
-    /**
-     * @minItems 1
-     */
-    feature?: [string, ...string[]]
-    item?: string[]
-    /**
-     * @minItems 1
-     *
-     * Items: - $|DMG: Treasure
-     * - $A|DMG: Treasure (Art Object)
-     * - $A|XDMG: Treasure (Art Object)
-     * - $C: Treasure (Coinage)
-     * - $C|XPHB: Treasure (Coinage)
-     * - $G|DMG: Treasure (Gemstone)
-     * - $G|XDMG: Treasure (Gemstone)
-     * - A: Ammunition
-     * - A|XPHB: Ammunition
-     * - AF|DMG: Ammunition (futuristic)
-     * - AF|XDMG: Ammunition (futuristic)
-     * - AIR|DMG: Vehicle (air)
-     * - AIR|XPHB: Vehicle (air)
-     * - AT: Artisan Tool
-     * - AT|XPHB: Artisan Tool
-     * - EXP|DMG: Explosive
-     * - EXP|XDMG: Explosive
-     * - FD: Food and Drink
-     * - FD|XPHB: Food and Drink
-     * - G: Adventuring Gear
-     * - G|XPHB: Adventuring Gear
-     * - GS: Gaming Set
-     * - GS|XPHB: Gaming Set
-     * - GV|DMG: Generic Variant
-     * - GV|XDMG: Generic Variant
-     * - HA: Heavy Armor
-     * - HA|XPHB: Heavy Armor
-     * - INS: Instrument
-     * - INS|XPHB: Instrument
-     * - LA: Light Armor
-     * - LA|XPHB: Light Armor
-     * - M: Melee Weapon
-     * - M|XPHB: Melee Weapon
-     * - MA: Medium Armor
-     * - MA|XPHB: Medium Armor
-     * - MNT: Mount
-     * - MNT|XPHB: Mount
-     * - OTH: Other
-     * - OTH|XPHB: Other
-     * - P: Potion
-     * - P|XPHB: Potion
-     * - R: Ranged Weapon
-     * - R|XPHB: Ranged Weapon
-     * - RD|DMG: Rod
-     * - RD|XDMG: Rod
-     * - RG|DMG: Ring
-     * - RG|XDMG: Ring
-     * - S: Shield
-     * - S|XPHB: Shield
-     * - SC|DMG: Scroll
-     * - SC|XPHB: Scroll
-     * - SCF: Spellcasting Focus
-     * - SCF|XPHB: Spellcasting Focus
-     * - SHP: Vehicle (water)
-     * - SHP|XPHB: Vehicle (water)
-     * - SPC|AAG: Vehicle (space)
-     * - T: Tool
-     * - T|XPHB: Tool
-     * - TAH: Tack and Harness
-     * - TAH|XPHB: Tack and Harness
-     * - TB|XDMG: Trade Bar
-     * - TG: Trade Good
-     * - TG|XPHB: Trade Good
-     * - VEH: Vehicle (land)
-     * - VEH|XPHB: Vehicle (land)
-     * - WD|DMG: Wand
-     * - WD|XDMG: Wand
-     */
-    itemType?: [
-      (
-        | '$|DMG'
-        | '$A|DMG'
-        | '$A|XDMG'
-        | '$C'
-        | '$C|XPHB'
-        | '$G|DMG'
-        | '$G|XDMG'
-        | 'A'
-        | 'A|XPHB'
-        | 'AF|DMG'
-        | 'AF|XDMG'
-        | 'AIR|DMG'
-        | 'AIR|XPHB'
-        | 'AT'
-        | 'AT|XPHB'
-        | 'EXP|DMG'
-        | 'EXP|XDMG'
-        | 'FD'
-        | 'FD|XPHB'
-        | 'G'
-        | 'G|XPHB'
-        | 'GS'
-        | 'GS|XPHB'
-        | 'GV|DMG'
-        | 'GV|XDMG'
-        | 'HA'
-        | 'HA|XPHB'
-        | 'INS'
-        | 'INS|XPHB'
-        | 'LA'
-        | 'LA|XPHB'
-        | 'M'
-        | 'M|XPHB'
-        | 'MA'
-        | 'MA|XPHB'
-        | 'MNT'
-        | 'MNT|XPHB'
-        | 'OTH'
-        | 'OTH|XPHB'
-        | 'P'
-        | 'P|XPHB'
-        | 'R'
-        | 'R|XPHB'
-        | 'RD|DMG'
-        | 'RD|XDMG'
-        | 'RG|DMG'
-        | 'RG|XDMG'
-        | 'S'
-        | 'S|XPHB'
-        | 'SC|DMG'
-        | 'SC|XPHB'
-        | 'SCF'
-        | 'SCF|XPHB'
-        | 'SHP'
-        | 'SHP|XPHB'
-        | 'SPC|AAG'
-        | 'T'
-        | 'T|XPHB'
-        | 'TAH'
-        | 'TAH|XPHB'
-        | 'TB|XDMG'
-        | 'TG'
-        | 'TG|XDMG'
-        | 'VEH'
-        | 'VEH|XPHB'
-        | 'WD|DMG'
-        | 'WD|XDMG'
-      ),
-      ...(
-        | '$|DMG'
-        | '$A|DMG'
-        | '$A|XDMG'
-        | '$C'
-        | '$C|XPHB'
-        | '$G|DMG'
-        | '$G|XDMG'
-        | 'A'
-        | 'A|XPHB'
-        | 'AF|DMG'
-        | 'AF|XDMG'
-        | 'AIR|DMG'
-        | 'AIR|XPHB'
-        | 'AT'
-        | 'AT|XPHB'
-        | 'EXP|DMG'
-        | 'EXP|XDMG'
-        | 'FD'
-        | 'FD|XPHB'
-        | 'G'
-        | 'G|XPHB'
-        | 'GS'
-        | 'GS|XPHB'
-        | 'GV|DMG'
-        | 'GV|XDMG'
-        | 'HA'
-        | 'HA|XPHB'
-        | 'INS'
-        | 'INS|XPHB'
-        | 'LA'
-        | 'LA|XPHB'
-        | 'M'
-        | 'M|XPHB'
-        | 'MA'
-        | 'MA|XPHB'
-        | 'MNT'
-        | 'MNT|XPHB'
-        | 'OTH'
-        | 'OTH|XPHB'
-        | 'P'
-        | 'P|XPHB'
-        | 'R'
-        | 'R|XPHB'
-        | 'RD|DMG'
-        | 'RD|XDMG'
-        | 'RG|DMG'
-        | 'RG|XDMG'
-        | 'S'
-        | 'S|XPHB'
-        | 'SC|DMG'
-        | 'SC|XPHB'
-        | 'SCF'
-        | 'SCF|XPHB'
-        | 'SHP'
-        | 'SHP|XPHB'
-        | 'SPC|AAG'
-        | 'T'
-        | 'T|XPHB'
-        | 'TAH'
-        | 'TAH|XPHB'
-        | 'TB|XDMG'
-        | 'TG'
-        | 'TG|XDMG'
-        | 'VEH'
-        | 'VEH|XPHB'
-        | 'WD|DMG'
-        | 'WD|XDMG'
-      )[]
-    ]
-    itemProperty?: ItemPropertyArray | null
-    /**
-     * A free text prerequisite
-     */
-    other?: string
-    /**
-     * A free text prerequisite, with a shortened form for list display.
-     */
-    otherSummary?: {
-      entry: string
-      /**
-       * Used in short/list displays
-       */
-      entrySummary: string
-      [k: string]: unknown
-    }
-    /**
-     * @minItems 1
-     */
-    race?: [
-      {
-        name: string
-        /**
-         * Optional long-form name to be used in the rendered entity.
-         */
-        displayEntry?: string
-        subrace?: string
-      },
-      ...{
-        name: string
-        /**
-         * Optional long-form name to be used in the rendered entity.
-         */
-        displayEntry?: string
-        subrace?: string
-      }[]
-    ]
-    background?: {
-      name: string
-      /**
-       * Optional long-form name to be used in the rendered entity.
-       */
-      displayEntry?: string
-    }[]
-    /**
-     * @minItems 1
-     */
-    ability?: [
-      {str?: number; dex?: number; con?: number; int?: number; wis?: number; cha?: number},
-      ...{str?: number; dex?: number; con?: number; int?: number; wis?: number; cha?: number}[]
-    ]
-    spellcasting?: true
-    /**
-     * Renders with the updated text found in UA2020: Feats
-     */
-    spellcasting2020?: true
-    /**
-     * A more restrictive spellcasting variant; specifically "Spellcasting Feature"
-     */
-    spellcastingFeature?: true
-    /**
-     * A more restrictive spellcasting variant; specifically "Spellcasting feature from a class that prepares spells"
-     */
-    spellcastingPrepared?: true
-    psionics?: true
-    spellcastingFocus?:
-      | true
-      | [
-          'arcane' | 'druid' | 'holy' | 'tool' | 'artisansTool',
-          ...('arcane' | 'druid' | 'holy' | 'tool' | 'artisansTool')[]
-        ]
-    /**
-     * @minItems 1
-     */
-    proficiency?: [
-      {
-        armor?: 'light' | 'medium' | 'heavy' | 'shield'
-        /**
-         * Any <simple|martial> weapon.
-         */
-        weapon?: 'simple' | 'martial'
-        /**
-         * All <simple|martial> weapons.
-         */
-        weaponGroup?: 'simple' | 'martial'
-        skill?:
-          | true
-          | [
-              (
-                | 'athletics'
-                | 'acrobatics'
-                | 'sleight of hand'
-                | 'stealth'
-                | 'arcana'
-                | 'history'
-                | 'investigation'
-                | 'nature'
-                | 'religion'
-                | 'animal handling'
-                | 'insight'
-                | 'medicine'
-                | 'perception'
-                | 'survival'
-                | 'deception'
-                | 'intimidation'
-                | 'performance'
-                | 'persuasion'
-              ),
-              ...(
-                | 'athletics'
-                | 'acrobatics'
-                | 'sleight of hand'
-                | 'stealth'
-                | 'arcana'
-                | 'history'
-                | 'investigation'
-                | 'nature'
-                | 'religion'
-                | 'animal handling'
-                | 'insight'
-                | 'medicine'
-                | 'perception'
-                | 'survival'
-                | 'deception'
-                | 'intimidation'
-                | 'performance'
-                | 'persuasion'
-              )[]
-            ]
-        tool?:
-          | true
-          | [
-              (
-                | "artisan's tools"
-                | "alchemist's supplies"
-                | "brewer's supplies"
-                | "calligrapher's supplies"
-                | "carpenter's tools"
-                | "cartographer's tools"
-                | "cobbler's tools"
-                | "cook's utensils"
-                | "glassblower's tools"
-                | "jeweler's tools"
-                | "leatherworker's tools"
-                | "mason's tools"
-                | "painter's supplies"
-                | "potter's tools"
-                | "smith's tools"
-                | "tinker's tools"
-                | "weaver's tools"
-                | "woodcarver's tools"
-                | 'disguise kit'
-                | 'forgery kit'
-                | 'gaming set'
-                | 'dragonchess set'
-                | 'dice set'
-                | 'three-dragon ante set'
-                | 'playing card set'
-                | 'herbalism kit'
-                | 'musical instrument'
-                | 'bagpipes'
-                | 'drum'
-                | 'dulcimer'
-                | 'flute'
-                | 'horn'
-                | 'lute'
-                | 'lyre'
-                | 'pan flute'
-                | 'shawm'
-                | 'viol'
-                | "navigator's tools"
-                | "thieves' tools"
-                | "poisoner's kit"
-                | 'vehicles'
-                | 'vehicles (air)'
-                | 'vehicles (land)'
-                | 'vehicles (water)'
-                | 'vehicles (space)'
-              ),
-              ...(
-                | "artisan's tools"
-                | "alchemist's supplies"
-                | "brewer's supplies"
-                | "calligrapher's supplies"
-                | "carpenter's tools"
-                | "cartographer's tools"
-                | "cobbler's tools"
-                | "cook's utensils"
-                | "glassblower's tools"
-                | "jeweler's tools"
-                | "leatherworker's tools"
-                | "mason's tools"
-                | "painter's supplies"
-                | "potter's tools"
-                | "smith's tools"
-                | "tinker's tools"
-                | "weaver's tools"
-                | "woodcarver's tools"
-                | 'disguise kit'
-                | 'forgery kit'
-                | 'gaming set'
-                | 'dragonchess set'
-                | 'dice set'
-                | 'three-dragon ante set'
-                | 'playing card set'
-                | 'herbalism kit'
-                | 'musical instrument'
-                | 'bagpipes'
-                | 'drum'
-                | 'dulcimer'
-                | 'flute'
-                | 'horn'
-                | 'lute'
-                | 'lyre'
-                | 'pan flute'
-                | 'shawm'
-                | 'viol'
-                | "navigator's tools"
-                | "thieves' tools"
-                | "poisoner's kit"
-                | 'vehicles'
-                | 'vehicles (air)'
-                | 'vehicles (land)'
-                | 'vehicles (water)'
-                | 'vehicles (space)'
-              )[]
-            ]
-      },
-      ...{
-        armor?: 'light' | 'medium' | 'heavy' | 'shield'
-        /**
-         * Any <simple|martial> weapon.
-         */
-        weapon?: 'simple' | 'martial'
-        /**
-         * All <simple|martial> weapons.
-         */
-        weaponGroup?: 'simple' | 'martial'
-        skill?:
-          | true
-          | [
-              (
-                | 'athletics'
-                | 'acrobatics'
-                | 'sleight of hand'
-                | 'stealth'
-                | 'arcana'
-                | 'history'
-                | 'investigation'
-                | 'nature'
-                | 'religion'
-                | 'animal handling'
-                | 'insight'
-                | 'medicine'
-                | 'perception'
-                | 'survival'
-                | 'deception'
-                | 'intimidation'
-                | 'performance'
-                | 'persuasion'
-              ),
-              ...(
-                | 'athletics'
-                | 'acrobatics'
-                | 'sleight of hand'
-                | 'stealth'
-                | 'arcana'
-                | 'history'
-                | 'investigation'
-                | 'nature'
-                | 'religion'
-                | 'animal handling'
-                | 'insight'
-                | 'medicine'
-                | 'perception'
-                | 'survival'
-                | 'deception'
-                | 'intimidation'
-                | 'performance'
-                | 'persuasion'
-              )[]
-            ]
-        tool?:
-          | true
-          | [
-              (
-                | "artisan's tools"
-                | "alchemist's supplies"
-                | "brewer's supplies"
-                | "calligrapher's supplies"
-                | "carpenter's tools"
-                | "cartographer's tools"
-                | "cobbler's tools"
-                | "cook's utensils"
-                | "glassblower's tools"
-                | "jeweler's tools"
-                | "leatherworker's tools"
-                | "mason's tools"
-                | "painter's supplies"
-                | "potter's tools"
-                | "smith's tools"
-                | "tinker's tools"
-                | "weaver's tools"
-                | "woodcarver's tools"
-                | 'disguise kit'
-                | 'forgery kit'
-                | 'gaming set'
-                | 'dragonchess set'
-                | 'dice set'
-                | 'three-dragon ante set'
-                | 'playing card set'
-                | 'herbalism kit'
-                | 'musical instrument'
-                | 'bagpipes'
-                | 'drum'
-                | 'dulcimer'
-                | 'flute'
-                | 'horn'
-                | 'lute'
-                | 'lyre'
-                | 'pan flute'
-                | 'shawm'
-                | 'viol'
-                | "navigator's tools"
-                | "thieves' tools"
-                | "poisoner's kit"
-                | 'vehicles'
-                | 'vehicles (air)'
-                | 'vehicles (land)'
-                | 'vehicles (water)'
-                | 'vehicles (space)'
-              ),
-              ...(
-                | "artisan's tools"
-                | "alchemist's supplies"
-                | "brewer's supplies"
-                | "calligrapher's supplies"
-                | "carpenter's tools"
-                | "cartographer's tools"
-                | "cobbler's tools"
-                | "cook's utensils"
-                | "glassblower's tools"
-                | "jeweler's tools"
-                | "leatherworker's tools"
-                | "mason's tools"
-                | "painter's supplies"
-                | "potter's tools"
-                | "smith's tools"
-                | "tinker's tools"
-                | "weaver's tools"
-                | "woodcarver's tools"
-                | 'disguise kit'
-                | 'forgery kit'
-                | 'gaming set'
-                | 'dragonchess set'
-                | 'dice set'
-                | 'three-dragon ante set'
-                | 'playing card set'
-                | 'herbalism kit'
-                | 'musical instrument'
-                | 'bagpipes'
-                | 'drum'
-                | 'dulcimer'
-                | 'flute'
-                | 'horn'
-                | 'lute'
-                | 'lyre'
-                | 'pan flute'
-                | 'shawm'
-                | 'viol'
-                | "navigator's tools"
-                | "thieves' tools"
-                | "poisoner's kit"
-                | 'vehicles'
-                | 'vehicles (air)'
-                | 'vehicles (land)'
-                | 'vehicles (water)'
-                | 'vehicles (space)'
-              )[]
-            ]
-      }[]
-    ]
-    /**
-     * @minItems 1
-     */
-    expertise?: [{skill?: true}, ...{skill?: true}[]]
-    /**
-     * @minItems 1
-     *
-     * Items: - L: Lawful
-     * - N: Neutral
-     * - NX: Neutral (law/chaos axis)
-     * - NY: Neutral (good/evil axis)
-     * - C: Chaotic
-     * - G: Good
-     * - E: Evil
-     * - U: Unaligned
-     * - A: Any
-     */
-    alignment?: [
-      'L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A',
-      ...('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-    ]
-    /**
-     * @minItems 1
-     */
-    campaign?: [
-      'Dragonlance' | 'Planescape' | 'Eberron' | 'Ravenloft' | 'World of Warcraft',
-      ...('Dragonlance' | 'Planescape' | 'Eberron' | 'Ravenloft' | 'World of Warcraft')[]
-    ]
-    /**
-     * @minItems 1
-     */
-    culture?: [string, ...string[]]
-    /**
-     * @minItems 1
-     */
-    membership?: [
-      (
-        | 'Bejeweled Conclave'
-        | 'Bringers of Cosmic Dawn'
-        | 'Covenant of the Grave'
-        | 'Crucible Keepers'
-        | 'Cult of the Dragon'
-        | 'Emerald Enclave'
-        | 'Harpers'
-        | 'Horizon Weavers'
-        | "Lords' Alliance"
-        | 'Ninth Quill'
-        | 'Order of the Gauntlet'
-        | 'Phantasmic Circus'
-        | 'Purple Dragon Knights'
-        | 'Red Wizards'
-        | 'Seers of Sea and Sky'
-        | 'Sheltering Hands'
-        | 'Zhentarim'
-      ),
-      ...(
-        | 'Bejeweled Conclave'
-        | 'Bringers of Cosmic Dawn'
-        | 'Covenant of the Grave'
-        | 'Crucible Keepers'
-        | 'Cult of the Dragon'
-        | 'Emerald Enclave'
-        | 'Harpers'
-        | 'Horizon Weavers'
-        | "Lords' Alliance"
-        | 'Ninth Quill'
-        | 'Order of the Gauntlet'
-        | 'Phantasmic Circus'
-        | 'Purple Dragon Knights'
-        | 'Red Wizards'
-        | 'Seers of Sea and Sky'
-        | 'Sheltering Hands'
-        | 'Zhentarim'
-      )[]
-    ]
-    /**
-     * @minItems 1
-     */
-    group?: ['expert' | 'mage' | 'priest' | 'warrior', ...('expert' | 'mage' | 'priest' | 'warrior')[]]
-    /**
-     * An additional note that accompanies the proficiencies, but is not part of them.
-     */
-    note?: string
-  },
-  ...{
-    level?:
-      | {
-          level: number
-          class?: {
-            name: string
-            source?: string
-            /**
-             * Governs whether or not the class name is visible in the list display/prerequisite line. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations. This functions as a combination of "visibleStats" and "visibleList".
-             */
-            visible?: true
-            /**
-             * Governs whether or not the class name is visible in the prerequisite line.
-             */
-            visibleStats?: true
-            /**
-             * Governs whether or not the class name is visible in the list display. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations.
-             */
-            visibleList?: true
-          }
-          subclass?: {
-            name: string
-            source?: string
-            /**
-             * Governs whether or not the class name is visible in the list display/prerequisite line. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations. This functions as a combination of "visibleStats" and "visibleList".
-             */
-            visible?: true
-            /**
-             * Governs whether or not the class name is visible in the prerequisite line.
-             */
-            visibleStats?: true
-            /**
-             * Governs whether or not the class name is visible in the list display. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations.
-             */
-            visibleList?: true
-          }
-        }
-      | number
-    pact?: 'Chain' | 'Tome' | 'Blade' | 'Talisman'
-    patron?: 'The Archfey' | 'The Fiend' | 'The Great Old One' | 'The Hexblade' | 'The Raven Queen' | 'The Seeker'
-    /**
-     * @minItems 1
-     */
-    spell?: [
-      (
-        | string
-        | {
-            /**
-             * A range prerequisite spells, formatted similarly to the options in a {@filter ...} tag.
-             *
-             * For example: "level=0|class=Wizard"
-             */
-            choose: string
-            entry: string
-            /**
-             * Used in short/list displays
-             */
-            entrySummary?: string
-          }
-      ),
-      ...(
-        | string
-        | {
-            /**
-             * A range prerequisite spells, formatted similarly to the options in a {@filter ...} tag.
-             *
-             * For example: "level=0|class=Wizard"
-             */
-            choose: string
-            entry: string
-            /**
-             * Used in short/list displays
-             */
-            entrySummary?: string
-          }
-      )[]
-    ]
-    /**
-     * @minItems 1
-     */
-    feat?: [string, ...string[]]
-    /**
-     * @minItems 1
-     */
-    featCategory?: [
-      /**
-       * - D: Dragonmark
-       * - DG: Dark Gift
-       * - G: General
-       * - O: Origin
-       * - FS: Fighting Style
-       * - FS:P: Fighting Style (Paladin)
-       * - FS:R: Fighting Style (Ranger)
-       * - EB: Epic Boon
-       */
-      (
-        | ('D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB')
-        | {
-            /**
-             * - D: Dragonmark
-             * - DG: Dark Gift
-             * - G: General
-             * - O: Origin
-             * - FS: Fighting Style
-             * - FS:P: Fighting Style (Paladin)
-             * - FS:R: Fighting Style (Ranger)
-             * - EB: Epic Boon
-             */
-            category: 'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB'
-            count: number
-          }
-      ),
-      ...(
-        /**
-         * - D: Dragonmark
-         * - DG: Dark Gift
-         * - G: General
-         * - O: Origin
-         * - FS: Fighting Style
-         * - FS:P: Fighting Style (Paladin)
-         * - FS:R: Fighting Style (Ranger)
-         * - EB: Epic Boon
-         */
-        | ('D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB')
-        | {
-            /**
-             * - D: Dragonmark
-             * - DG: Dark Gift
-             * - G: General
-             * - O: Origin
-             * - FS: Fighting Style
-             * - FS:P: Fighting Style (Paladin)
-             * - FS:R: Fighting Style (Ranger)
-             * - EB: Epic Boon
-             */
-            category: 'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB'
-            count: number
-          }
-      )[]
-    ]
-    /**
-     * @minItems 1
-     *
-     * Items: - D: Dragonmark
-     * - DG: Dark Gift
-     * - G: General
-     * - O: Origin
-     * - FS: Fighting Style
-     * - FS:P: Fighting Style (Paladin)
-     * - FS:R: Fighting Style (Ranger)
-     * - EB: Epic Boon
-     */
-    exclusiveFeatCategory?: [
-      'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB',
-      ...('D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB')[]
-    ]
-    /**
-     * @minItems 1
-     */
-    optionalfeature?: [string, ...string[]]
-    /**
-     * @minItems 1
-     */
-    feature?: [string, ...string[]]
-    item?: string[]
-    /**
-     * @minItems 1
-     *
-     * Items: - $|DMG: Treasure
-     * - $A|DMG: Treasure (Art Object)
-     * - $A|XDMG: Treasure (Art Object)
-     * - $C: Treasure (Coinage)
-     * - $C|XPHB: Treasure (Coinage)
-     * - $G|DMG: Treasure (Gemstone)
-     * - $G|XDMG: Treasure (Gemstone)
-     * - A: Ammunition
-     * - A|XPHB: Ammunition
-     * - AF|DMG: Ammunition (futuristic)
-     * - AF|XDMG: Ammunition (futuristic)
-     * - AIR|DMG: Vehicle (air)
-     * - AIR|XPHB: Vehicle (air)
-     * - AT: Artisan Tool
-     * - AT|XPHB: Artisan Tool
-     * - EXP|DMG: Explosive
-     * - EXP|XDMG: Explosive
-     * - FD: Food and Drink
-     * - FD|XPHB: Food and Drink
-     * - G: Adventuring Gear
-     * - G|XPHB: Adventuring Gear
-     * - GS: Gaming Set
-     * - GS|XPHB: Gaming Set
-     * - GV|DMG: Generic Variant
-     * - GV|XDMG: Generic Variant
-     * - HA: Heavy Armor
-     * - HA|XPHB: Heavy Armor
-     * - INS: Instrument
-     * - INS|XPHB: Instrument
-     * - LA: Light Armor
-     * - LA|XPHB: Light Armor
-     * - M: Melee Weapon
-     * - M|XPHB: Melee Weapon
-     * - MA: Medium Armor
-     * - MA|XPHB: Medium Armor
-     * - MNT: Mount
-     * - MNT|XPHB: Mount
-     * - OTH: Other
-     * - OTH|XPHB: Other
-     * - P: Potion
-     * - P|XPHB: Potion
-     * - R: Ranged Weapon
-     * - R|XPHB: Ranged Weapon
-     * - RD|DMG: Rod
-     * - RD|XDMG: Rod
-     * - RG|DMG: Ring
-     * - RG|XDMG: Ring
-     * - S: Shield
-     * - S|XPHB: Shield
-     * - SC|DMG: Scroll
-     * - SC|XPHB: Scroll
-     * - SCF: Spellcasting Focus
-     * - SCF|XPHB: Spellcasting Focus
-     * - SHP: Vehicle (water)
-     * - SHP|XPHB: Vehicle (water)
-     * - SPC|AAG: Vehicle (space)
-     * - T: Tool
-     * - T|XPHB: Tool
-     * - TAH: Tack and Harness
-     * - TAH|XPHB: Tack and Harness
-     * - TB|XDMG: Trade Bar
-     * - TG: Trade Good
-     * - TG|XPHB: Trade Good
-     * - VEH: Vehicle (land)
-     * - VEH|XPHB: Vehicle (land)
-     * - WD|DMG: Wand
-     * - WD|XDMG: Wand
-     */
-    itemType?: [
-      (
-        | '$|DMG'
-        | '$A|DMG'
-        | '$A|XDMG'
-        | '$C'
-        | '$C|XPHB'
-        | '$G|DMG'
-        | '$G|XDMG'
-        | 'A'
-        | 'A|XPHB'
-        | 'AF|DMG'
-        | 'AF|XDMG'
-        | 'AIR|DMG'
-        | 'AIR|XPHB'
-        | 'AT'
-        | 'AT|XPHB'
-        | 'EXP|DMG'
-        | 'EXP|XDMG'
-        | 'FD'
-        | 'FD|XPHB'
-        | 'G'
-        | 'G|XPHB'
-        | 'GS'
-        | 'GS|XPHB'
-        | 'GV|DMG'
-        | 'GV|XDMG'
-        | 'HA'
-        | 'HA|XPHB'
-        | 'INS'
-        | 'INS|XPHB'
-        | 'LA'
-        | 'LA|XPHB'
-        | 'M'
-        | 'M|XPHB'
-        | 'MA'
-        | 'MA|XPHB'
-        | 'MNT'
-        | 'MNT|XPHB'
-        | 'OTH'
-        | 'OTH|XPHB'
-        | 'P'
-        | 'P|XPHB'
-        | 'R'
-        | 'R|XPHB'
-        | 'RD|DMG'
-        | 'RD|XDMG'
-        | 'RG|DMG'
-        | 'RG|XDMG'
-        | 'S'
-        | 'S|XPHB'
-        | 'SC|DMG'
-        | 'SC|XPHB'
-        | 'SCF'
-        | 'SCF|XPHB'
-        | 'SHP'
-        | 'SHP|XPHB'
-        | 'SPC|AAG'
-        | 'T'
-        | 'T|XPHB'
-        | 'TAH'
-        | 'TAH|XPHB'
-        | 'TB|XDMG'
-        | 'TG'
-        | 'TG|XDMG'
-        | 'VEH'
-        | 'VEH|XPHB'
-        | 'WD|DMG'
-        | 'WD|XDMG'
-      ),
-      ...(
-        | '$|DMG'
-        | '$A|DMG'
-        | '$A|XDMG'
-        | '$C'
-        | '$C|XPHB'
-        | '$G|DMG'
-        | '$G|XDMG'
-        | 'A'
-        | 'A|XPHB'
-        | 'AF|DMG'
-        | 'AF|XDMG'
-        | 'AIR|DMG'
-        | 'AIR|XPHB'
-        | 'AT'
-        | 'AT|XPHB'
-        | 'EXP|DMG'
-        | 'EXP|XDMG'
-        | 'FD'
-        | 'FD|XPHB'
-        | 'G'
-        | 'G|XPHB'
-        | 'GS'
-        | 'GS|XPHB'
-        | 'GV|DMG'
-        | 'GV|XDMG'
-        | 'HA'
-        | 'HA|XPHB'
-        | 'INS'
-        | 'INS|XPHB'
-        | 'LA'
-        | 'LA|XPHB'
-        | 'M'
-        | 'M|XPHB'
-        | 'MA'
-        | 'MA|XPHB'
-        | 'MNT'
-        | 'MNT|XPHB'
-        | 'OTH'
-        | 'OTH|XPHB'
-        | 'P'
-        | 'P|XPHB'
-        | 'R'
-        | 'R|XPHB'
-        | 'RD|DMG'
-        | 'RD|XDMG'
-        | 'RG|DMG'
-        | 'RG|XDMG'
-        | 'S'
-        | 'S|XPHB'
-        | 'SC|DMG'
-        | 'SC|XPHB'
-        | 'SCF'
-        | 'SCF|XPHB'
-        | 'SHP'
-        | 'SHP|XPHB'
-        | 'SPC|AAG'
-        | 'T'
-        | 'T|XPHB'
-        | 'TAH'
-        | 'TAH|XPHB'
-        | 'TB|XDMG'
-        | 'TG'
-        | 'TG|XDMG'
-        | 'VEH'
-        | 'VEH|XPHB'
-        | 'WD|DMG'
-        | 'WD|XDMG'
-      )[]
-    ]
-    itemProperty?: ItemPropertyArray | null
-    /**
-     * A free text prerequisite
-     */
-    other?: string
-    /**
-     * A free text prerequisite, with a shortened form for list display.
-     */
-    otherSummary?: {
-      entry: string
-      /**
-       * Used in short/list displays
-       */
-      entrySummary: string
-      [k: string]: unknown
-    }
-    /**
-     * @minItems 1
-     */
-    race?: [
-      {
-        name: string
-        /**
-         * Optional long-form name to be used in the rendered entity.
-         */
-        displayEntry?: string
-        subrace?: string
-      },
-      ...{
-        name: string
-        /**
-         * Optional long-form name to be used in the rendered entity.
-         */
-        displayEntry?: string
-        subrace?: string
-      }[]
-    ]
-    background?: {
-      name: string
-      /**
-       * Optional long-form name to be used in the rendered entity.
-       */
-      displayEntry?: string
-    }[]
-    /**
-     * @minItems 1
-     */
-    ability?: [
-      {str?: number; dex?: number; con?: number; int?: number; wis?: number; cha?: number},
-      ...{str?: number; dex?: number; con?: number; int?: number; wis?: number; cha?: number}[]
-    ]
-    spellcasting?: true
-    /**
-     * Renders with the updated text found in UA2020: Feats
-     */
-    spellcasting2020?: true
-    /**
-     * A more restrictive spellcasting variant; specifically "Spellcasting Feature"
-     */
-    spellcastingFeature?: true
-    /**
-     * A more restrictive spellcasting variant; specifically "Spellcasting feature from a class that prepares spells"
-     */
-    spellcastingPrepared?: true
-    psionics?: true
-    spellcastingFocus?:
-      | true
-      | [
-          'arcane' | 'druid' | 'holy' | 'tool' | 'artisansTool',
-          ...('arcane' | 'druid' | 'holy' | 'tool' | 'artisansTool')[]
-        ]
-    /**
-     * @minItems 1
-     */
-    proficiency?: [
-      {
-        armor?: 'light' | 'medium' | 'heavy' | 'shield'
-        /**
-         * Any <simple|martial> weapon.
-         */
-        weapon?: 'simple' | 'martial'
-        /**
-         * All <simple|martial> weapons.
-         */
-        weaponGroup?: 'simple' | 'martial'
-        skill?:
-          | true
-          | [
-              (
-                | 'athletics'
-                | 'acrobatics'
-                | 'sleight of hand'
-                | 'stealth'
-                | 'arcana'
-                | 'history'
-                | 'investigation'
-                | 'nature'
-                | 'religion'
-                | 'animal handling'
-                | 'insight'
-                | 'medicine'
-                | 'perception'
-                | 'survival'
-                | 'deception'
-                | 'intimidation'
-                | 'performance'
-                | 'persuasion'
-              ),
-              ...(
-                | 'athletics'
-                | 'acrobatics'
-                | 'sleight of hand'
-                | 'stealth'
-                | 'arcana'
-                | 'history'
-                | 'investigation'
-                | 'nature'
-                | 'religion'
-                | 'animal handling'
-                | 'insight'
-                | 'medicine'
-                | 'perception'
-                | 'survival'
-                | 'deception'
-                | 'intimidation'
-                | 'performance'
-                | 'persuasion'
-              )[]
-            ]
-        tool?:
-          | true
-          | [
-              (
-                | "artisan's tools"
-                | "alchemist's supplies"
-                | "brewer's supplies"
-                | "calligrapher's supplies"
-                | "carpenter's tools"
-                | "cartographer's tools"
-                | "cobbler's tools"
-                | "cook's utensils"
-                | "glassblower's tools"
-                | "jeweler's tools"
-                | "leatherworker's tools"
-                | "mason's tools"
-                | "painter's supplies"
-                | "potter's tools"
-                | "smith's tools"
-                | "tinker's tools"
-                | "weaver's tools"
-                | "woodcarver's tools"
-                | 'disguise kit'
-                | 'forgery kit'
-                | 'gaming set'
-                | 'dragonchess set'
-                | 'dice set'
-                | 'three-dragon ante set'
-                | 'playing card set'
-                | 'herbalism kit'
-                | 'musical instrument'
-                | 'bagpipes'
-                | 'drum'
-                | 'dulcimer'
-                | 'flute'
-                | 'horn'
-                | 'lute'
-                | 'lyre'
-                | 'pan flute'
-                | 'shawm'
-                | 'viol'
-                | "navigator's tools"
-                | "thieves' tools"
-                | "poisoner's kit"
-                | 'vehicles'
-                | 'vehicles (air)'
-                | 'vehicles (land)'
-                | 'vehicles (water)'
-                | 'vehicles (space)'
-              ),
-              ...(
-                | "artisan's tools"
-                | "alchemist's supplies"
-                | "brewer's supplies"
-                | "calligrapher's supplies"
-                | "carpenter's tools"
-                | "cartographer's tools"
-                | "cobbler's tools"
-                | "cook's utensils"
-                | "glassblower's tools"
-                | "jeweler's tools"
-                | "leatherworker's tools"
-                | "mason's tools"
-                | "painter's supplies"
-                | "potter's tools"
-                | "smith's tools"
-                | "tinker's tools"
-                | "weaver's tools"
-                | "woodcarver's tools"
-                | 'disguise kit'
-                | 'forgery kit'
-                | 'gaming set'
-                | 'dragonchess set'
-                | 'dice set'
-                | 'three-dragon ante set'
-                | 'playing card set'
-                | 'herbalism kit'
-                | 'musical instrument'
-                | 'bagpipes'
-                | 'drum'
-                | 'dulcimer'
-                | 'flute'
-                | 'horn'
-                | 'lute'
-                | 'lyre'
-                | 'pan flute'
-                | 'shawm'
-                | 'viol'
-                | "navigator's tools"
-                | "thieves' tools"
-                | "poisoner's kit"
-                | 'vehicles'
-                | 'vehicles (air)'
-                | 'vehicles (land)'
-                | 'vehicles (water)'
-                | 'vehicles (space)'
-              )[]
-            ]
-      },
-      ...{
-        armor?: 'light' | 'medium' | 'heavy' | 'shield'
-        /**
-         * Any <simple|martial> weapon.
-         */
-        weapon?: 'simple' | 'martial'
-        /**
-         * All <simple|martial> weapons.
-         */
-        weaponGroup?: 'simple' | 'martial'
-        skill?:
-          | true
-          | [
-              (
-                | 'athletics'
-                | 'acrobatics'
-                | 'sleight of hand'
-                | 'stealth'
-                | 'arcana'
-                | 'history'
-                | 'investigation'
-                | 'nature'
-                | 'religion'
-                | 'animal handling'
-                | 'insight'
-                | 'medicine'
-                | 'perception'
-                | 'survival'
-                | 'deception'
-                | 'intimidation'
-                | 'performance'
-                | 'persuasion'
-              ),
-              ...(
-                | 'athletics'
-                | 'acrobatics'
-                | 'sleight of hand'
-                | 'stealth'
-                | 'arcana'
-                | 'history'
-                | 'investigation'
-                | 'nature'
-                | 'religion'
-                | 'animal handling'
-                | 'insight'
-                | 'medicine'
-                | 'perception'
-                | 'survival'
-                | 'deception'
-                | 'intimidation'
-                | 'performance'
-                | 'persuasion'
-              )[]
-            ]
-        tool?:
-          | true
-          | [
-              (
-                | "artisan's tools"
-                | "alchemist's supplies"
-                | "brewer's supplies"
-                | "calligrapher's supplies"
-                | "carpenter's tools"
-                | "cartographer's tools"
-                | "cobbler's tools"
-                | "cook's utensils"
-                | "glassblower's tools"
-                | "jeweler's tools"
-                | "leatherworker's tools"
-                | "mason's tools"
-                | "painter's supplies"
-                | "potter's tools"
-                | "smith's tools"
-                | "tinker's tools"
-                | "weaver's tools"
-                | "woodcarver's tools"
-                | 'disguise kit'
-                | 'forgery kit'
-                | 'gaming set'
-                | 'dragonchess set'
-                | 'dice set'
-                | 'three-dragon ante set'
-                | 'playing card set'
-                | 'herbalism kit'
-                | 'musical instrument'
-                | 'bagpipes'
-                | 'drum'
-                | 'dulcimer'
-                | 'flute'
-                | 'horn'
-                | 'lute'
-                | 'lyre'
-                | 'pan flute'
-                | 'shawm'
-                | 'viol'
-                | "navigator's tools"
-                | "thieves' tools"
-                | "poisoner's kit"
-                | 'vehicles'
-                | 'vehicles (air)'
-                | 'vehicles (land)'
-                | 'vehicles (water)'
-                | 'vehicles (space)'
-              ),
-              ...(
-                | "artisan's tools"
-                | "alchemist's supplies"
-                | "brewer's supplies"
-                | "calligrapher's supplies"
-                | "carpenter's tools"
-                | "cartographer's tools"
-                | "cobbler's tools"
-                | "cook's utensils"
-                | "glassblower's tools"
-                | "jeweler's tools"
-                | "leatherworker's tools"
-                | "mason's tools"
-                | "painter's supplies"
-                | "potter's tools"
-                | "smith's tools"
-                | "tinker's tools"
-                | "weaver's tools"
-                | "woodcarver's tools"
-                | 'disguise kit'
-                | 'forgery kit'
-                | 'gaming set'
-                | 'dragonchess set'
-                | 'dice set'
-                | 'three-dragon ante set'
-                | 'playing card set'
-                | 'herbalism kit'
-                | 'musical instrument'
-                | 'bagpipes'
-                | 'drum'
-                | 'dulcimer'
-                | 'flute'
-                | 'horn'
-                | 'lute'
-                | 'lyre'
-                | 'pan flute'
-                | 'shawm'
-                | 'viol'
-                | "navigator's tools"
-                | "thieves' tools"
-                | "poisoner's kit"
-                | 'vehicles'
-                | 'vehicles (air)'
-                | 'vehicles (land)'
-                | 'vehicles (water)'
-                | 'vehicles (space)'
-              )[]
-            ]
-      }[]
-    ]
-    /**
-     * @minItems 1
-     */
-    expertise?: [{skill?: true}, ...{skill?: true}[]]
-    /**
-     * @minItems 1
-     *
-     * Items: - L: Lawful
-     * - N: Neutral
-     * - NX: Neutral (law/chaos axis)
-     * - NY: Neutral (good/evil axis)
-     * - C: Chaotic
-     * - G: Good
-     * - E: Evil
-     * - U: Unaligned
-     * - A: Any
-     */
-    alignment?: [
-      'L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A',
-      ...('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-    ]
-    /**
-     * @minItems 1
-     */
-    campaign?: [
-      'Dragonlance' | 'Planescape' | 'Eberron' | 'Ravenloft' | 'World of Warcraft',
-      ...('Dragonlance' | 'Planescape' | 'Eberron' | 'Ravenloft' | 'World of Warcraft')[]
-    ]
-    /**
-     * @minItems 1
-     */
-    culture?: [string, ...string[]]
-    /**
-     * @minItems 1
-     */
-    membership?: [
-      (
-        | 'Bejeweled Conclave'
-        | 'Bringers of Cosmic Dawn'
-        | 'Covenant of the Grave'
-        | 'Crucible Keepers'
-        | 'Cult of the Dragon'
-        | 'Emerald Enclave'
-        | 'Harpers'
-        | 'Horizon Weavers'
-        | "Lords' Alliance"
-        | 'Ninth Quill'
-        | 'Order of the Gauntlet'
-        | 'Phantasmic Circus'
-        | 'Purple Dragon Knights'
-        | 'Red Wizards'
-        | 'Seers of Sea and Sky'
-        | 'Sheltering Hands'
-        | 'Zhentarim'
-      ),
-      ...(
-        | 'Bejeweled Conclave'
-        | 'Bringers of Cosmic Dawn'
-        | 'Covenant of the Grave'
-        | 'Crucible Keepers'
-        | 'Cult of the Dragon'
-        | 'Emerald Enclave'
-        | 'Harpers'
-        | 'Horizon Weavers'
-        | "Lords' Alliance"
-        | 'Ninth Quill'
-        | 'Order of the Gauntlet'
-        | 'Phantasmic Circus'
-        | 'Purple Dragon Knights'
-        | 'Red Wizards'
-        | 'Seers of Sea and Sky'
-        | 'Sheltering Hands'
-        | 'Zhentarim'
-      )[]
-    ]
-    /**
-     * @minItems 1
-     */
-    group?: ['expert' | 'mage' | 'priest' | 'warrior', ...('expert' | 'mage' | 'priest' | 'warrior')[]]
-    /**
-     * An additional note that accompanies the proficiencies, but is not part of them.
-     */
-    note?: string
-  }[]
-]
+export type DataFeatCategory = 'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB'
 /**
  * @minItems 1
  *
@@ -12950,2664 +7524,415 @@ export type Prerequisite = [
  * - V|XPHB: Versatile
  * - Vst|EGW: Vestige of Divergence
  */
-export type ItemPropertyArray = [
-  (
-    | '2H'
-    | '2H|XPHB'
-    | 'A'
-    | 'A|XPHB'
-    | 'AF|DMG'
-    | 'AF|XDMG'
-    | 'BF|DMG'
-    | 'BF|XDMG'
-    | 'Evo|AU'
-    | 'F'
-    | 'F|XPHB'
-    | 'H'
-    | 'H|XPHB'
-    | 'L'
-    | 'L|XPHB'
-    | 'LD'
-    | 'LD|XPHB'
-    | 'OTH'
-    | 'R'
-    | 'R|XPHB'
-    | 'RLD'
-    | 'RLD|XDMG'
-    | 'S'
-    | 'T'
-    | 'T|XPHB'
-    | 'V'
-    | 'V|XPHB'
-    | 'Vst|EGW'
-  ),
-  ...(
-    | '2H'
-    | '2H|XPHB'
-    | 'A'
-    | 'A|XPHB'
-    | 'AF|DMG'
-    | 'AF|XDMG'
-    | 'BF|DMG'
-    | 'BF|XDMG'
-    | 'Evo|AU'
-    | 'F'
-    | 'F|XPHB'
-    | 'H'
-    | 'H|XPHB'
-    | 'L'
-    | 'L|XPHB'
-    | 'LD'
-    | 'LD|XPHB'
-    | 'OTH'
-    | 'R'
-    | 'R|XPHB'
-    | 'RLD'
-    | 'RLD|XDMG'
-    | 'S'
-    | 'T'
-    | 'T|XPHB'
-    | 'V'
-    | 'V|XPHB'
-    | 'Vst|EGW'
+export type ItemPropertyArray = (
+  | '2H'
+  | '2H|XPHB'
+  | 'A'
+  | 'A|XPHB'
+  | 'AF|DMG'
+  | 'AF|XDMG'
+  | 'BF|DMG'
+  | 'BF|XDMG'
+  | 'Evo|AU'
+  | 'F'
+  | 'F|XPHB'
+  | 'H'
+  | 'H|XPHB'
+  | 'L'
+  | 'L|XPHB'
+  | 'LD'
+  | 'LD|XPHB'
+  | 'OTH'
+  | 'R'
+  | 'R|XPHB'
+  | 'RLD'
+  | 'RLD|XDMG'
+  | 'S'
+  | 'T'
+  | 'T|XPHB'
+  | 'V'
+  | 'V|XPHB'
+  | 'Vst|EGW'
+)[]
+/**
+ * @minItems 1
+ */
+export type Prerequisite = {
+  level?:
+    | {
+        level: number
+        class?: {
+          name: string
+          source?: Source
+          /**
+           * Governs whether or not the class name is visible in the list display/prerequisite line. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations. This functions as a combination of "visibleStats" and "visibleList".
+           */
+          visible?: true
+          /**
+           * Governs whether or not the class name is visible in the prerequisite line.
+           */
+          visibleStats?: true
+          /**
+           * Governs whether or not the class name is visible in the list display. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations.
+           */
+          visibleList?: true
+        }
+        subclass?: {
+          name: string
+          source?: Source
+          /**
+           * Governs whether or not the class name is visible in the list display/prerequisite line. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations. This functions as a combination of "visibleStats" and "visibleList".
+           */
+          visible?: true
+          /**
+           * Governs whether or not the class name is visible in the prerequisite line.
+           */
+          visibleStats?: true
+          /**
+           * Governs whether or not the class name is visible in the list display. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations.
+           */
+          visibleList?: true
+        }
+      }
+    | number
+  pact?: 'Chain' | 'Tome' | 'Blade' | 'Talisman'
+  patron?: 'The Archfey' | 'The Fiend' | 'The Great Old One' | 'The Hexblade' | 'The Raven Queen' | 'The Seeker'
+  /**
+   * @minItems 1
+   */
+  spell?: (
+    | string
+    | {
+        /**
+         * A range prerequisite spells, formatted similarly to the options in a {@filter ...} tag.
+         *
+         * For example: "level=0|class=Wizard"
+         */
+        choose: string
+        entry: string
+        /**
+         * Used in short/list displays
+         */
+        entrySummary?: string
+      }
   )[]
-]
-/**
- * @minItems 1
- */
-export type SkillProficiencies1 = [
-  {
-    any?: number
-    athletics?: true
-    acrobatics?: true
-    'sleight of hand'?: true
-    stealth?: true
-    arcana?: true
-    history?: true
-    investigation?: true
-    nature?: true
-    religion?: true
-    'animal handling'?: true
-    insight?: true
-    medicine?: true
-    perception?: true
-    survival?: true
-    deception?: true
-    intimidation?: true
-    performance?: true
-    persuasion?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [
-        (
-          | 'athletics'
-          | 'acrobatics'
-          | 'sleight of hand'
-          | 'stealth'
-          | 'arcana'
-          | 'history'
-          | 'investigation'
-          | 'nature'
-          | 'religion'
-          | 'animal handling'
-          | 'insight'
-          | 'medicine'
-          | 'perception'
-          | 'survival'
-          | 'deception'
-          | 'intimidation'
-          | 'performance'
-          | 'persuasion'
-        ),
-        (
-          | 'athletics'
-          | 'acrobatics'
-          | 'sleight of hand'
-          | 'stealth'
-          | 'arcana'
-          | 'history'
-          | 'investigation'
-          | 'nature'
-          | 'religion'
-          | 'animal handling'
-          | 'insight'
-          | 'medicine'
-          | 'perception'
-          | 'survival'
-          | 'deception'
-          | 'intimidation'
-          | 'performance'
-          | 'persuasion'
-        ),
-        ...(
-          | 'athletics'
-          | 'acrobatics'
-          | 'sleight of hand'
-          | 'stealth'
-          | 'arcana'
-          | 'history'
-          | 'investigation'
-          | 'nature'
-          | 'religion'
-          | 'animal handling'
-          | 'insight'
-          | 'medicine'
-          | 'perception'
-          | 'survival'
-          | 'deception'
-          | 'intimidation'
-          | 'performance'
-          | 'persuasion'
-        )[]
-      ]
-      count?: number
-    }
-  },
-  ...{
-    any?: number
-    athletics?: true
-    acrobatics?: true
-    'sleight of hand'?: true
-    stealth?: true
-    arcana?: true
-    history?: true
-    investigation?: true
-    nature?: true
-    religion?: true
-    'animal handling'?: true
-    insight?: true
-    medicine?: true
-    perception?: true
-    survival?: true
-    deception?: true
-    intimidation?: true
-    performance?: true
-    persuasion?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [
-        (
-          | 'athletics'
-          | 'acrobatics'
-          | 'sleight of hand'
-          | 'stealth'
-          | 'arcana'
-          | 'history'
-          | 'investigation'
-          | 'nature'
-          | 'religion'
-          | 'animal handling'
-          | 'insight'
-          | 'medicine'
-          | 'perception'
-          | 'survival'
-          | 'deception'
-          | 'intimidation'
-          | 'performance'
-          | 'persuasion'
-        ),
-        (
-          | 'athletics'
-          | 'acrobatics'
-          | 'sleight of hand'
-          | 'stealth'
-          | 'arcana'
-          | 'history'
-          | 'investigation'
-          | 'nature'
-          | 'religion'
-          | 'animal handling'
-          | 'insight'
-          | 'medicine'
-          | 'perception'
-          | 'survival'
-          | 'deception'
-          | 'intimidation'
-          | 'performance'
-          | 'persuasion'
-        ),
-        ...(
-          | 'athletics'
-          | 'acrobatics'
-          | 'sleight of hand'
-          | 'stealth'
-          | 'arcana'
-          | 'history'
-          | 'investigation'
-          | 'nature'
-          | 'religion'
-          | 'animal handling'
-          | 'insight'
-          | 'medicine'
-          | 'perception'
-          | 'survival'
-          | 'deception'
-          | 'intimidation'
-          | 'performance'
-          | 'persuasion'
-        )[]
-      ]
-      count?: number
-    }
+  /**
+   * @minItems 1
+   */
+  feat?: string[]
+  /**
+   * @minItems 1
+   */
+  featCategory?: (DataFeatCategory | {category: DataFeatCategory; count: number})[]
+  /**
+   * @minItems 1
+   */
+  exclusiveFeatCategory?: DataFeatCategory[]
+  /**
+   * @minItems 1
+   */
+  optionalfeature?: string[]
+  /**
+   * @minItems 1
+   */
+  feature?: string[]
+  item?: string[]
+  /**
+   * @minItems 1
+   *
+   * Items: - $|DMG: Treasure
+   * - $A|DMG: Treasure (Art Object)
+   * - $A|XDMG: Treasure (Art Object)
+   * - $C: Treasure (Coinage)
+   * - $C|XPHB: Treasure (Coinage)
+   * - $G|DMG: Treasure (Gemstone)
+   * - $G|XDMG: Treasure (Gemstone)
+   * - A: Ammunition
+   * - A|XPHB: Ammunition
+   * - AF|DMG: Ammunition (futuristic)
+   * - AF|XDMG: Ammunition (futuristic)
+   * - AIR|DMG: Vehicle (air)
+   * - AIR|XPHB: Vehicle (air)
+   * - AT: Artisan Tool
+   * - AT|XPHB: Artisan Tool
+   * - EXP|DMG: Explosive
+   * - EXP|XDMG: Explosive
+   * - FD: Food and Drink
+   * - FD|XPHB: Food and Drink
+   * - G: Adventuring Gear
+   * - G|XPHB: Adventuring Gear
+   * - GS: Gaming Set
+   * - GS|XPHB: Gaming Set
+   * - GV|DMG: Generic Variant
+   * - GV|XDMG: Generic Variant
+   * - HA: Heavy Armor
+   * - HA|XPHB: Heavy Armor
+   * - INS: Instrument
+   * - INS|XPHB: Instrument
+   * - LA: Light Armor
+   * - LA|XPHB: Light Armor
+   * - M: Melee Weapon
+   * - M|XPHB: Melee Weapon
+   * - MA: Medium Armor
+   * - MA|XPHB: Medium Armor
+   * - MNT: Mount
+   * - MNT|XPHB: Mount
+   * - OTH: Other
+   * - OTH|XPHB: Other
+   * - P: Potion
+   * - P|XPHB: Potion
+   * - R: Ranged Weapon
+   * - R|XPHB: Ranged Weapon
+   * - RD|DMG: Rod
+   * - RD|XDMG: Rod
+   * - RG|DMG: Ring
+   * - RG|XDMG: Ring
+   * - S: Shield
+   * - S|XPHB: Shield
+   * - SC|DMG: Scroll
+   * - SC|XPHB: Scroll
+   * - SCF: Spellcasting Focus
+   * - SCF|XPHB: Spellcasting Focus
+   * - SHP: Vehicle (water)
+   * - SHP|XPHB: Vehicle (water)
+   * - SPC|AAG: Vehicle (space)
+   * - T: Tool
+   * - T|XPHB: Tool
+   * - TAH: Tack and Harness
+   * - TAH|XPHB: Tack and Harness
+   * - TB|XDMG: Trade Bar
+   * - TG: Trade Good
+   * - TG|XPHB: Trade Good
+   * - VEH: Vehicle (land)
+   * - VEH|XPHB: Vehicle (land)
+   * - WD|DMG: Wand
+   * - WD|XDMG: Wand
+   */
+  itemType?: (
+    | '$|DMG'
+    | '$A|DMG'
+    | '$A|XDMG'
+    | '$C'
+    | '$C|XPHB'
+    | '$G|DMG'
+    | '$G|XDMG'
+    | 'A'
+    | 'A|XPHB'
+    | 'AF|DMG'
+    | 'AF|XDMG'
+    | 'AIR|DMG'
+    | 'AIR|XPHB'
+    | 'AT'
+    | 'AT|XPHB'
+    | 'EXP|DMG'
+    | 'EXP|XDMG'
+    | 'FD'
+    | 'FD|XPHB'
+    | 'G'
+    | 'G|XPHB'
+    | 'GS'
+    | 'GS|XPHB'
+    | 'GV|DMG'
+    | 'GV|XDMG'
+    | 'HA'
+    | 'HA|XPHB'
+    | 'INS'
+    | 'INS|XPHB'
+    | 'LA'
+    | 'LA|XPHB'
+    | 'M'
+    | 'M|XPHB'
+    | 'MA'
+    | 'MA|XPHB'
+    | 'MNT'
+    | 'MNT|XPHB'
+    | 'OTH'
+    | 'OTH|XPHB'
+    | 'P'
+    | 'P|XPHB'
+    | 'R'
+    | 'R|XPHB'
+    | 'RD|DMG'
+    | 'RD|XDMG'
+    | 'RG|DMG'
+    | 'RG|XDMG'
+    | 'S'
+    | 'S|XPHB'
+    | 'SC|DMG'
+    | 'SC|XPHB'
+    | 'SCF'
+    | 'SCF|XPHB'
+    | 'SHP'
+    | 'SHP|XPHB'
+    | 'SPC|AAG'
+    | 'T'
+    | 'T|XPHB'
+    | 'TAH'
+    | 'TAH|XPHB'
+    | 'TB|XDMG'
+    | 'TG'
+    | 'TG|XDMG'
+    | 'VEH'
+    | 'VEH|XPHB'
+    | 'WD|DMG'
+    | 'WD|XDMG'
+  )[]
+  itemProperty?: ItemPropertyArray | null
+  /**
+   * A free text prerequisite
+   */
+  other?: string
+  /**
+   * A free text prerequisite, with a shortened form for list display.
+   */
+  otherSummary?: {
+    entry: string
+    /**
+     * Used in short/list displays
+     */
+    entrySummary: string
+  }
+  /**
+   * @minItems 1
+   */
+  race?: {
+    name: string
+    /**
+     * Optional long-form name to be used in the rendered entity.
+     */
+    displayEntry?: string
+    subrace?: string
   }[]
-]
-/**
- * @minItems 1
- */
-export type ToolProficiencies1 = [
-  {
-    any?: number
-    anyArtisansTool?: number
-    "artisan's tools"?: true
-    "alchemist's supplies"?: true
-    "brewer's supplies"?: true
-    "calligrapher's supplies"?: true
-    "carpenter's tools"?: true
-    "cartographer's tools"?: true
-    "cobbler's tools"?: true
-    "cook's utensils"?: true
-    "glassblower's tools"?: true
-    "jeweler's tools"?: true
-    "leatherworker's tools"?: true
-    "mason's tools"?: true
-    "painter's supplies"?: true
-    "potter's tools"?: true
-    "smith's tools"?: true
-    "tinker's tools"?: true
-    "weaver's tools"?: true
-    "woodcarver's tools"?: true
-    'disguise kit'?: true
-    'forgery kit'?: true
-    anyGamingSet?: number
-    'gaming set'?: true
-    'dragonchess set'?: true
-    'dice set'?: true
-    'three-dragon ante set'?: true
-    'playing card set'?: true
-    'herbalism kit'?: true
-    anyMusicalInstrument?: number
-    'musical instrument'?: true
-    bagpipes?: true
-    drum?: true
-    dulcimer?: true
-    flute?: true
-    horn?: true
-    lute?: true
-    lyre?: true
-    'pan flute'?: true
-    shawm?: true
-    viol?: true
-    "navigator's tools"?: true
-    "thieves' tools"?: true
-    "poisoner's kit"?: true
-    vehicles?: true
-    'vehicles (air)'?: true
-    'vehicles (land)'?: true
-    'vehicles (water)'?: true
-    'vehicles (space)'?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [
-        (
-          | (
-              | "artisan's tools"
-              | "alchemist's supplies"
-              | "brewer's supplies"
-              | "calligrapher's supplies"
-              | "carpenter's tools"
-              | "cartographer's tools"
-              | "cobbler's tools"
-              | "cook's utensils"
-              | "glassblower's tools"
-              | "jeweler's tools"
-              | "leatherworker's tools"
-              | "mason's tools"
-              | "painter's supplies"
-              | "potter's tools"
-              | "smith's tools"
-              | "tinker's tools"
-              | "weaver's tools"
-              | "woodcarver's tools"
-              | 'disguise kit'
-              | 'forgery kit'
-              | 'gaming set'
-              | 'dragonchess set'
-              | 'dice set'
-              | 'three-dragon ante set'
-              | 'playing card set'
-              | 'herbalism kit'
-              | 'musical instrument'
-              | 'bagpipes'
-              | 'drum'
-              | 'dulcimer'
-              | 'flute'
-              | 'horn'
-              | 'lute'
-              | 'lyre'
-              | 'pan flute'
-              | 'shawm'
-              | 'viol'
-              | "navigator's tools"
-              | "thieves' tools"
-              | "poisoner's kit"
-              | 'vehicles'
-              | 'vehicles (air)'
-              | 'vehicles (land)'
-              | 'vehicles (water)'
-              | 'vehicles (space)'
-            )
-          | ('anyArtisansTool' | 'anyMusicalInstrument')
-        ),
-        (
-          | (
-              | "artisan's tools"
-              | "alchemist's supplies"
-              | "brewer's supplies"
-              | "calligrapher's supplies"
-              | "carpenter's tools"
-              | "cartographer's tools"
-              | "cobbler's tools"
-              | "cook's utensils"
-              | "glassblower's tools"
-              | "jeweler's tools"
-              | "leatherworker's tools"
-              | "mason's tools"
-              | "painter's supplies"
-              | "potter's tools"
-              | "smith's tools"
-              | "tinker's tools"
-              | "weaver's tools"
-              | "woodcarver's tools"
-              | 'disguise kit'
-              | 'forgery kit'
-              | 'gaming set'
-              | 'dragonchess set'
-              | 'dice set'
-              | 'three-dragon ante set'
-              | 'playing card set'
-              | 'herbalism kit'
-              | 'musical instrument'
-              | 'bagpipes'
-              | 'drum'
-              | 'dulcimer'
-              | 'flute'
-              | 'horn'
-              | 'lute'
-              | 'lyre'
-              | 'pan flute'
-              | 'shawm'
-              | 'viol'
-              | "navigator's tools"
-              | "thieves' tools"
-              | "poisoner's kit"
-              | 'vehicles'
-              | 'vehicles (air)'
-              | 'vehicles (land)'
-              | 'vehicles (water)'
-              | 'vehicles (space)'
-            )
-          | ('anyArtisansTool' | 'anyMusicalInstrument')
-        ),
-        ...(
-          | (
-              | "artisan's tools"
-              | "alchemist's supplies"
-              | "brewer's supplies"
-              | "calligrapher's supplies"
-              | "carpenter's tools"
-              | "cartographer's tools"
-              | "cobbler's tools"
-              | "cook's utensils"
-              | "glassblower's tools"
-              | "jeweler's tools"
-              | "leatherworker's tools"
-              | "mason's tools"
-              | "painter's supplies"
-              | "potter's tools"
-              | "smith's tools"
-              | "tinker's tools"
-              | "weaver's tools"
-              | "woodcarver's tools"
-              | 'disguise kit'
-              | 'forgery kit'
-              | 'gaming set'
-              | 'dragonchess set'
-              | 'dice set'
-              | 'three-dragon ante set'
-              | 'playing card set'
-              | 'herbalism kit'
-              | 'musical instrument'
-              | 'bagpipes'
-              | 'drum'
-              | 'dulcimer'
-              | 'flute'
-              | 'horn'
-              | 'lute'
-              | 'lyre'
-              | 'pan flute'
-              | 'shawm'
-              | 'viol'
-              | "navigator's tools"
-              | "thieves' tools"
-              | "poisoner's kit"
-              | 'vehicles'
-              | 'vehicles (air)'
-              | 'vehicles (land)'
-              | 'vehicles (water)'
-              | 'vehicles (space)'
-            )
-          | ('anyArtisansTool' | 'anyMusicalInstrument')
-        )[]
-      ]
-      count?: number
-    }
-  },
-  ...{
-    any?: number
-    anyArtisansTool?: number
-    "artisan's tools"?: true
-    "alchemist's supplies"?: true
-    "brewer's supplies"?: true
-    "calligrapher's supplies"?: true
-    "carpenter's tools"?: true
-    "cartographer's tools"?: true
-    "cobbler's tools"?: true
-    "cook's utensils"?: true
-    "glassblower's tools"?: true
-    "jeweler's tools"?: true
-    "leatherworker's tools"?: true
-    "mason's tools"?: true
-    "painter's supplies"?: true
-    "potter's tools"?: true
-    "smith's tools"?: true
-    "tinker's tools"?: true
-    "weaver's tools"?: true
-    "woodcarver's tools"?: true
-    'disguise kit'?: true
-    'forgery kit'?: true
-    anyGamingSet?: number
-    'gaming set'?: true
-    'dragonchess set'?: true
-    'dice set'?: true
-    'three-dragon ante set'?: true
-    'playing card set'?: true
-    'herbalism kit'?: true
-    anyMusicalInstrument?: number
-    'musical instrument'?: true
-    bagpipes?: true
-    drum?: true
-    dulcimer?: true
-    flute?: true
-    horn?: true
-    lute?: true
-    lyre?: true
-    'pan flute'?: true
-    shawm?: true
-    viol?: true
-    "navigator's tools"?: true
-    "thieves' tools"?: true
-    "poisoner's kit"?: true
-    vehicles?: true
-    'vehicles (air)'?: true
-    'vehicles (land)'?: true
-    'vehicles (water)'?: true
-    'vehicles (space)'?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [
-        (
-          | (
-              | "artisan's tools"
-              | "alchemist's supplies"
-              | "brewer's supplies"
-              | "calligrapher's supplies"
-              | "carpenter's tools"
-              | "cartographer's tools"
-              | "cobbler's tools"
-              | "cook's utensils"
-              | "glassblower's tools"
-              | "jeweler's tools"
-              | "leatherworker's tools"
-              | "mason's tools"
-              | "painter's supplies"
-              | "potter's tools"
-              | "smith's tools"
-              | "tinker's tools"
-              | "weaver's tools"
-              | "woodcarver's tools"
-              | 'disguise kit'
-              | 'forgery kit'
-              | 'gaming set'
-              | 'dragonchess set'
-              | 'dice set'
-              | 'three-dragon ante set'
-              | 'playing card set'
-              | 'herbalism kit'
-              | 'musical instrument'
-              | 'bagpipes'
-              | 'drum'
-              | 'dulcimer'
-              | 'flute'
-              | 'horn'
-              | 'lute'
-              | 'lyre'
-              | 'pan flute'
-              | 'shawm'
-              | 'viol'
-              | "navigator's tools"
-              | "thieves' tools"
-              | "poisoner's kit"
-              | 'vehicles'
-              | 'vehicles (air)'
-              | 'vehicles (land)'
-              | 'vehicles (water)'
-              | 'vehicles (space)'
-            )
-          | ('anyArtisansTool' | 'anyMusicalInstrument')
-        ),
-        (
-          | (
-              | "artisan's tools"
-              | "alchemist's supplies"
-              | "brewer's supplies"
-              | "calligrapher's supplies"
-              | "carpenter's tools"
-              | "cartographer's tools"
-              | "cobbler's tools"
-              | "cook's utensils"
-              | "glassblower's tools"
-              | "jeweler's tools"
-              | "leatherworker's tools"
-              | "mason's tools"
-              | "painter's supplies"
-              | "potter's tools"
-              | "smith's tools"
-              | "tinker's tools"
-              | "weaver's tools"
-              | "woodcarver's tools"
-              | 'disguise kit'
-              | 'forgery kit'
-              | 'gaming set'
-              | 'dragonchess set'
-              | 'dice set'
-              | 'three-dragon ante set'
-              | 'playing card set'
-              | 'herbalism kit'
-              | 'musical instrument'
-              | 'bagpipes'
-              | 'drum'
-              | 'dulcimer'
-              | 'flute'
-              | 'horn'
-              | 'lute'
-              | 'lyre'
-              | 'pan flute'
-              | 'shawm'
-              | 'viol'
-              | "navigator's tools"
-              | "thieves' tools"
-              | "poisoner's kit"
-              | 'vehicles'
-              | 'vehicles (air)'
-              | 'vehicles (land)'
-              | 'vehicles (water)'
-              | 'vehicles (space)'
-            )
-          | ('anyArtisansTool' | 'anyMusicalInstrument')
-        ),
-        ...(
-          | (
-              | "artisan's tools"
-              | "alchemist's supplies"
-              | "brewer's supplies"
-              | "calligrapher's supplies"
-              | "carpenter's tools"
-              | "cartographer's tools"
-              | "cobbler's tools"
-              | "cook's utensils"
-              | "glassblower's tools"
-              | "jeweler's tools"
-              | "leatherworker's tools"
-              | "mason's tools"
-              | "painter's supplies"
-              | "potter's tools"
-              | "smith's tools"
-              | "tinker's tools"
-              | "weaver's tools"
-              | "woodcarver's tools"
-              | 'disguise kit'
-              | 'forgery kit'
-              | 'gaming set'
-              | 'dragonchess set'
-              | 'dice set'
-              | 'three-dragon ante set'
-              | 'playing card set'
-              | 'herbalism kit'
-              | 'musical instrument'
-              | 'bagpipes'
-              | 'drum'
-              | 'dulcimer'
-              | 'flute'
-              | 'horn'
-              | 'lute'
-              | 'lyre'
-              | 'pan flute'
-              | 'shawm'
-              | 'viol'
-              | "navigator's tools"
-              | "thieves' tools"
-              | "poisoner's kit"
-              | 'vehicles'
-              | 'vehicles (air)'
-              | 'vehicles (land)'
-              | 'vehicles (water)'
-              | 'vehicles (space)'
-            )
-          | ('anyArtisansTool' | 'anyMusicalInstrument')
-        )[]
-      ]
-      count?: number
-    }
+  background?: {
+    name: string
+    /**
+     * Optional long-form name to be used in the rendered entity.
+     */
+    displayEntry?: string
   }[]
-]
-/**
- * @minItems 1
- */
-export type LanguageProficiencies1 = [
-  {
-    any?: number
-    anyStandard?: number
-    anyExotic?: number
-    anyRare?: number
-    abyssal?: true
-    celestial?: true
-    common?: true
-    'common sign language'?: true
-    'deep speech'?: true
-    draconic?: true
-    infernal?: true
-    gith?: true
-    gnomish?: true
-    goblin?: true
-    halfling?: true
-    orc?: true
-    primordial?: true
-    aquan?: true
-    auran?: true
-    ignan?: true
-    terran?: true
-    sylvan?: true
-    undercommon?: true
-    dwarvish?: true
-    elvish?: true
-    giant?: true
-    other?: true
-    druidic?: true
-    "thieves' cant"?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [
-        (
-          | 'abyssal'
-          | 'aquan'
-          | 'auran'
-          | 'celestial'
-          | 'common'
-          | 'common sign language'
-          | 'deep speech'
-          | 'draconic'
-          | 'druidic'
-          | 'dwarvish'
-          | 'elvish'
-          | 'giant'
-          | 'gith'
-          | 'gnomish'
-          | 'goblin'
-          | 'halfling'
-          | 'ignan'
-          | 'infernal'
-          | 'orc'
-          | 'other'
-          | 'primordial'
-          | 'sylvan'
-          | 'terran'
-          | "thieves' cant"
-          | 'undercommon'
-        ),
-        (
-          | 'abyssal'
-          | 'aquan'
-          | 'auran'
-          | 'celestial'
-          | 'common'
-          | 'common sign language'
-          | 'deep speech'
-          | 'draconic'
-          | 'druidic'
-          | 'dwarvish'
-          | 'elvish'
-          | 'giant'
-          | 'gith'
-          | 'gnomish'
-          | 'goblin'
-          | 'halfling'
-          | 'ignan'
-          | 'infernal'
-          | 'orc'
-          | 'other'
-          | 'primordial'
-          | 'sylvan'
-          | 'terran'
-          | "thieves' cant"
-          | 'undercommon'
-        ),
-        ...(
-          | 'abyssal'
-          | 'aquan'
-          | 'auran'
-          | 'celestial'
-          | 'common'
-          | 'common sign language'
-          | 'deep speech'
-          | 'draconic'
-          | 'druidic'
-          | 'dwarvish'
-          | 'elvish'
-          | 'giant'
-          | 'gith'
-          | 'gnomish'
-          | 'goblin'
-          | 'halfling'
-          | 'ignan'
-          | 'infernal'
-          | 'orc'
-          | 'other'
-          | 'primordial'
-          | 'sylvan'
-          | 'terran'
-          | "thieves' cant"
-          | 'undercommon'
-        )[]
-      ]
-      count?: number
-    }
-  },
-  ...{
-    any?: number
-    anyStandard?: number
-    anyExotic?: number
-    anyRare?: number
-    abyssal?: true
-    celestial?: true
-    common?: true
-    'common sign language'?: true
-    'deep speech'?: true
-    draconic?: true
-    infernal?: true
-    gith?: true
-    gnomish?: true
-    goblin?: true
-    halfling?: true
-    orc?: true
-    primordial?: true
-    aquan?: true
-    auran?: true
-    ignan?: true
-    terran?: true
-    sylvan?: true
-    undercommon?: true
-    dwarvish?: true
-    elvish?: true
-    giant?: true
-    other?: true
-    druidic?: true
-    "thieves' cant"?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [
-        (
-          | 'abyssal'
-          | 'aquan'
-          | 'auran'
-          | 'celestial'
-          | 'common'
-          | 'common sign language'
-          | 'deep speech'
-          | 'draconic'
-          | 'druidic'
-          | 'dwarvish'
-          | 'elvish'
-          | 'giant'
-          | 'gith'
-          | 'gnomish'
-          | 'goblin'
-          | 'halfling'
-          | 'ignan'
-          | 'infernal'
-          | 'orc'
-          | 'other'
-          | 'primordial'
-          | 'sylvan'
-          | 'terran'
-          | "thieves' cant"
-          | 'undercommon'
-        ),
-        (
-          | 'abyssal'
-          | 'aquan'
-          | 'auran'
-          | 'celestial'
-          | 'common'
-          | 'common sign language'
-          | 'deep speech'
-          | 'draconic'
-          | 'druidic'
-          | 'dwarvish'
-          | 'elvish'
-          | 'giant'
-          | 'gith'
-          | 'gnomish'
-          | 'goblin'
-          | 'halfling'
-          | 'ignan'
-          | 'infernal'
-          | 'orc'
-          | 'other'
-          | 'primordial'
-          | 'sylvan'
-          | 'terran'
-          | "thieves' cant"
-          | 'undercommon'
-        ),
-        ...(
-          | 'abyssal'
-          | 'aquan'
-          | 'auran'
-          | 'celestial'
-          | 'common'
-          | 'common sign language'
-          | 'deep speech'
-          | 'draconic'
-          | 'druidic'
-          | 'dwarvish'
-          | 'elvish'
-          | 'giant'
-          | 'gith'
-          | 'gnomish'
-          | 'goblin'
-          | 'halfling'
-          | 'ignan'
-          | 'infernal'
-          | 'orc'
-          | 'other'
-          | 'primordial'
-          | 'sylvan'
-          | 'terran'
-          | "thieves' cant"
-          | 'undercommon'
-        )[]
-      ]
-      count?: number
-    }
+  /**
+   * @minItems 1
+   */
+  ability?: {str?: number; dex?: number; con?: number; int?: number; wis?: number; cha?: number}[]
+  spellcasting?: true
+  /**
+   * Renders with the updated text found in UA2020: Feats
+   */
+  spellcasting2020?: true
+  /**
+   * A more restrictive spellcasting variant; specifically "Spellcasting Feature"
+   */
+  spellcastingFeature?: true
+  /**
+   * A more restrictive spellcasting variant; specifically "Spellcasting feature from a class that prepares spells"
+   */
+  spellcastingPrepared?: true
+  psionics?: true
+  spellcastingFocus?: true | ('arcane' | 'druid' | 'holy' | 'tool' | 'artisansTool')[]
+  /**
+   * @minItems 1
+   */
+  proficiency?: {
+    armor?: 'light' | 'medium' | 'heavy' | 'shield'
+    /**
+     * Any <simple|martial> weapon.
+     */
+    weapon?: 'simple' | 'martial'
+    /**
+     * All <simple|martial> weapons.
+     */
+    weaponGroup?: 'simple' | 'martial'
+    skill?: true | SkillNameLower[]
+    tool?: true | ToolNameLower[]
   }[]
-]
+  /**
+   * @minItems 1
+   */
+  expertise?: {skill?: true}[]
+  /**
+   * @minItems 1
+   */
+  alignment?: Alignment[]
+  /**
+   * @minItems 1
+   */
+  campaign?: ('Dragonlance' | 'Planescape' | 'Eberron' | 'Ravenloft' | 'World of Warcraft')[]
+  /**
+   * @minItems 1
+   */
+  culture?: string[]
+  /**
+   * @minItems 1
+   */
+  membership?: (
+    | 'Bejeweled Conclave'
+    | 'Bringers of Cosmic Dawn'
+    | 'Covenant of the Grave'
+    | 'Crucible Keepers'
+    | 'Cult of the Dragon'
+    | 'Emerald Enclave'
+    | 'Harpers'
+    | 'Horizon Weavers'
+    | "Lords' Alliance"
+    | 'Ninth Quill'
+    | 'Order of the Gauntlet'
+    | 'Phantasmic Circus'
+    | 'Purple Dragon Knights'
+    | 'Red Wizards'
+    | 'Seers of Sea and Sky'
+    | 'Sheltering Hands'
+    | 'Zhentarim'
+  )[]
+  /**
+   * @minItems 1
+   */
+  group?: ('expert' | 'mage' | 'priest' | 'warrior')[]
+  /**
+   * An additional note that accompanies the proficiencies, but is not part of them.
+   */
+  note?: string
+}[]
 /**
  * @minItems 1
  */
-export type SkillToolLanguageProficiencies1 = [
-  {
-    anyLanguage?: number
-    anyStandardLanguage?: number
-    anyExoticLanguage?: number
-    anyRareLanguage?: number
-    abyssal?: true
-    celestial?: true
-    common?: true
-    'common sign language'?: true
-    'deep speech'?: true
-    draconic?: true
-    infernal?: true
-    gith?: true
-    gnomish?: true
-    goblin?: true
-    halfling?: true
-    orc?: true
-    primordial?: true
-    aquan?: true
-    auran?: true
-    ignan?: true
-    terran?: true
-    sylvan?: true
-    undercommon?: true
-    dwarvish?: true
-    elvish?: true
-    giant?: true
-    other?: true
-    druidic?: true
-    "thieves' cant"?: true
-    otherLanguage?: true
-    anyTool?: number
-    anyArtisansTool?: number
-    "artisan's tools"?: true
-    "alchemist's supplies"?: true
-    "brewer's supplies"?: true
-    "calligrapher's supplies"?: true
-    "carpenter's tools"?: true
-    "cartographer's tools"?: true
-    "cobbler's tools"?: true
-    "cook's utensils"?: true
-    "glassblower's tools"?: true
-    "jeweler's tools"?: true
-    "leatherworker's tools"?: true
-    "mason's tools"?: true
-    "painter's supplies"?: true
-    "potter's tools"?: true
-    "smith's tools"?: true
-    "tinker's tools"?: true
-    "weaver's tools"?: true
-    "woodcarver's tools"?: true
-    'disguise kit'?: true
-    'forgery kit'?: true
-    anyGamingSet?: number
-    'gaming set'?: true
-    'dragonchess set'?: true
-    'dice set'?: true
-    'three-dragon ante set'?: true
-    'playing card set'?: true
-    'herbalism kit'?: true
-    anyMusicalInstrument?: number
-    'musical instrument'?: true
-    bagpipes?: true
-    drum?: true
-    dulcimer?: true
-    flute?: true
-    horn?: true
-    lute?: true
-    lyre?: true
-    'pan flute'?: true
-    shawm?: true
-    viol?: true
-    "navigator's tools"?: true
-    "thieves' tools"?: true
-    "poisoner's kit"?: true
-    vehicles?: true
-    'vehicles (air)'?: true
-    'vehicles (land)'?: true
-    'vehicles (water)'?: true
-    'vehicles (space)'?: true
-    anySkill?: number
-    athletics?: true
-    acrobatics?: true
-    'sleight of hand'?: true
-    stealth?: true
-    arcana?: true
-    history?: true
-    investigation?: true
-    nature?: true
-    religion?: true
-    'animal handling'?: true
-    insight?: true
-    medicine?: true
-    perception?: true
-    survival?: true
-    deception?: true
-    intimidation?: true
-    performance?: true
-    persuasion?: true
+export type AdditionalFeatsArray = {
+  any?: number
+  anyFromCategory?: {
     /**
      * @minItems 1
      */
-    choose?: [
-      (
-        | {
-            /**
-             * @minItems 2
-             */
-            from: [
-              (
-                | (
-                    | 'abyssal'
-                    | 'aquan'
-                    | 'auran'
-                    | 'celestial'
-                    | 'common'
-                    | 'common sign language'
-                    | 'deep speech'
-                    | 'draconic'
-                    | 'druidic'
-                    | 'dwarvish'
-                    | 'elvish'
-                    | 'giant'
-                    | 'gith'
-                    | 'gnomish'
-                    | 'goblin'
-                    | 'halfling'
-                    | 'ignan'
-                    | 'infernal'
-                    | 'orc'
-                    | 'other'
-                    | 'primordial'
-                    | 'sylvan'
-                    | 'terran'
-                    | "thieves' cant"
-                    | 'undercommon'
-                  )
-                | (
-                    | "artisan's tools"
-                    | "alchemist's supplies"
-                    | "brewer's supplies"
-                    | "calligrapher's supplies"
-                    | "carpenter's tools"
-                    | "cartographer's tools"
-                    | "cobbler's tools"
-                    | "cook's utensils"
-                    | "glassblower's tools"
-                    | "jeweler's tools"
-                    | "leatherworker's tools"
-                    | "mason's tools"
-                    | "painter's supplies"
-                    | "potter's tools"
-                    | "smith's tools"
-                    | "tinker's tools"
-                    | "weaver's tools"
-                    | "woodcarver's tools"
-                    | 'disguise kit'
-                    | 'forgery kit'
-                    | 'gaming set'
-                    | 'dragonchess set'
-                    | 'dice set'
-                    | 'three-dragon ante set'
-                    | 'playing card set'
-                    | 'herbalism kit'
-                    | 'musical instrument'
-                    | 'bagpipes'
-                    | 'drum'
-                    | 'dulcimer'
-                    | 'flute'
-                    | 'horn'
-                    | 'lute'
-                    | 'lyre'
-                    | 'pan flute'
-                    | 'shawm'
-                    | 'viol'
-                    | "navigator's tools"
-                    | "thieves' tools"
-                    | "poisoner's kit"
-                    | 'vehicles'
-                    | 'vehicles (air)'
-                    | 'vehicles (land)'
-                    | 'vehicles (water)'
-                    | 'vehicles (space)'
-                  )
-                | (
-                    | 'athletics'
-                    | 'acrobatics'
-                    | 'sleight of hand'
-                    | 'stealth'
-                    | 'arcana'
-                    | 'history'
-                    | 'investigation'
-                    | 'nature'
-                    | 'religion'
-                    | 'animal handling'
-                    | 'insight'
-                    | 'medicine'
-                    | 'perception'
-                    | 'survival'
-                    | 'deception'
-                    | 'intimidation'
-                    | 'performance'
-                    | 'persuasion'
-                  )
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              (
-                | (
-                    | 'abyssal'
-                    | 'aquan'
-                    | 'auran'
-                    | 'celestial'
-                    | 'common'
-                    | 'common sign language'
-                    | 'deep speech'
-                    | 'draconic'
-                    | 'druidic'
-                    | 'dwarvish'
-                    | 'elvish'
-                    | 'giant'
-                    | 'gith'
-                    | 'gnomish'
-                    | 'goblin'
-                    | 'halfling'
-                    | 'ignan'
-                    | 'infernal'
-                    | 'orc'
-                    | 'other'
-                    | 'primordial'
-                    | 'sylvan'
-                    | 'terran'
-                    | "thieves' cant"
-                    | 'undercommon'
-                  )
-                | (
-                    | "artisan's tools"
-                    | "alchemist's supplies"
-                    | "brewer's supplies"
-                    | "calligrapher's supplies"
-                    | "carpenter's tools"
-                    | "cartographer's tools"
-                    | "cobbler's tools"
-                    | "cook's utensils"
-                    | "glassblower's tools"
-                    | "jeweler's tools"
-                    | "leatherworker's tools"
-                    | "mason's tools"
-                    | "painter's supplies"
-                    | "potter's tools"
-                    | "smith's tools"
-                    | "tinker's tools"
-                    | "weaver's tools"
-                    | "woodcarver's tools"
-                    | 'disguise kit'
-                    | 'forgery kit'
-                    | 'gaming set'
-                    | 'dragonchess set'
-                    | 'dice set'
-                    | 'three-dragon ante set'
-                    | 'playing card set'
-                    | 'herbalism kit'
-                    | 'musical instrument'
-                    | 'bagpipes'
-                    | 'drum'
-                    | 'dulcimer'
-                    | 'flute'
-                    | 'horn'
-                    | 'lute'
-                    | 'lyre'
-                    | 'pan flute'
-                    | 'shawm'
-                    | 'viol'
-                    | "navigator's tools"
-                    | "thieves' tools"
-                    | "poisoner's kit"
-                    | 'vehicles'
-                    | 'vehicles (air)'
-                    | 'vehicles (land)'
-                    | 'vehicles (water)'
-                    | 'vehicles (space)'
-                  )
-                | (
-                    | 'athletics'
-                    | 'acrobatics'
-                    | 'sleight of hand'
-                    | 'stealth'
-                    | 'arcana'
-                    | 'history'
-                    | 'investigation'
-                    | 'nature'
-                    | 'religion'
-                    | 'animal handling'
-                    | 'insight'
-                    | 'medicine'
-                    | 'perception'
-                    | 'survival'
-                    | 'deception'
-                    | 'intimidation'
-                    | 'performance'
-                    | 'persuasion'
-                  )
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              ...(
-                | (
-                    | 'abyssal'
-                    | 'aquan'
-                    | 'auran'
-                    | 'celestial'
-                    | 'common'
-                    | 'common sign language'
-                    | 'deep speech'
-                    | 'draconic'
-                    | 'druidic'
-                    | 'dwarvish'
-                    | 'elvish'
-                    | 'giant'
-                    | 'gith'
-                    | 'gnomish'
-                    | 'goblin'
-                    | 'halfling'
-                    | 'ignan'
-                    | 'infernal'
-                    | 'orc'
-                    | 'other'
-                    | 'primordial'
-                    | 'sylvan'
-                    | 'terran'
-                    | "thieves' cant"
-                    | 'undercommon'
-                  )
-                | (
-                    | "artisan's tools"
-                    | "alchemist's supplies"
-                    | "brewer's supplies"
-                    | "calligrapher's supplies"
-                    | "carpenter's tools"
-                    | "cartographer's tools"
-                    | "cobbler's tools"
-                    | "cook's utensils"
-                    | "glassblower's tools"
-                    | "jeweler's tools"
-                    | "leatherworker's tools"
-                    | "mason's tools"
-                    | "painter's supplies"
-                    | "potter's tools"
-                    | "smith's tools"
-                    | "tinker's tools"
-                    | "weaver's tools"
-                    | "woodcarver's tools"
-                    | 'disguise kit'
-                    | 'forgery kit'
-                    | 'gaming set'
-                    | 'dragonchess set'
-                    | 'dice set'
-                    | 'three-dragon ante set'
-                    | 'playing card set'
-                    | 'herbalism kit'
-                    | 'musical instrument'
-                    | 'bagpipes'
-                    | 'drum'
-                    | 'dulcimer'
-                    | 'flute'
-                    | 'horn'
-                    | 'lute'
-                    | 'lyre'
-                    | 'pan flute'
-                    | 'shawm'
-                    | 'viol'
-                    | "navigator's tools"
-                    | "thieves' tools"
-                    | "poisoner's kit"
-                    | 'vehicles'
-                    | 'vehicles (air)'
-                    | 'vehicles (land)'
-                    | 'vehicles (water)'
-                    | 'vehicles (space)'
-                  )
-                | (
-                    | 'athletics'
-                    | 'acrobatics'
-                    | 'sleight of hand'
-                    | 'stealth'
-                    | 'arcana'
-                    | 'history'
-                    | 'investigation'
-                    | 'nature'
-                    | 'religion'
-                    | 'animal handling'
-                    | 'insight'
-                    | 'medicine'
-                    | 'perception'
-                    | 'survival'
-                    | 'deception'
-                    | 'intimidation'
-                    | 'performance'
-                    | 'persuasion'
-                  )
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              )[]
-            ]
-            count?: number
-          }
-        | {fromFilter: string; count?: number; type: 'weapon' | 'armor' | 'skill' | 'tool' | 'language' | 'savingThrow'}
-      ),
-      ...(
-        | {
-            /**
-             * @minItems 2
-             */
-            from: [
-              (
-                | (
-                    | 'abyssal'
-                    | 'aquan'
-                    | 'auran'
-                    | 'celestial'
-                    | 'common'
-                    | 'common sign language'
-                    | 'deep speech'
-                    | 'draconic'
-                    | 'druidic'
-                    | 'dwarvish'
-                    | 'elvish'
-                    | 'giant'
-                    | 'gith'
-                    | 'gnomish'
-                    | 'goblin'
-                    | 'halfling'
-                    | 'ignan'
-                    | 'infernal'
-                    | 'orc'
-                    | 'other'
-                    | 'primordial'
-                    | 'sylvan'
-                    | 'terran'
-                    | "thieves' cant"
-                    | 'undercommon'
-                  )
-                | (
-                    | "artisan's tools"
-                    | "alchemist's supplies"
-                    | "brewer's supplies"
-                    | "calligrapher's supplies"
-                    | "carpenter's tools"
-                    | "cartographer's tools"
-                    | "cobbler's tools"
-                    | "cook's utensils"
-                    | "glassblower's tools"
-                    | "jeweler's tools"
-                    | "leatherworker's tools"
-                    | "mason's tools"
-                    | "painter's supplies"
-                    | "potter's tools"
-                    | "smith's tools"
-                    | "tinker's tools"
-                    | "weaver's tools"
-                    | "woodcarver's tools"
-                    | 'disguise kit'
-                    | 'forgery kit'
-                    | 'gaming set'
-                    | 'dragonchess set'
-                    | 'dice set'
-                    | 'three-dragon ante set'
-                    | 'playing card set'
-                    | 'herbalism kit'
-                    | 'musical instrument'
-                    | 'bagpipes'
-                    | 'drum'
-                    | 'dulcimer'
-                    | 'flute'
-                    | 'horn'
-                    | 'lute'
-                    | 'lyre'
-                    | 'pan flute'
-                    | 'shawm'
-                    | 'viol'
-                    | "navigator's tools"
-                    | "thieves' tools"
-                    | "poisoner's kit"
-                    | 'vehicles'
-                    | 'vehicles (air)'
-                    | 'vehicles (land)'
-                    | 'vehicles (water)'
-                    | 'vehicles (space)'
-                  )
-                | (
-                    | 'athletics'
-                    | 'acrobatics'
-                    | 'sleight of hand'
-                    | 'stealth'
-                    | 'arcana'
-                    | 'history'
-                    | 'investigation'
-                    | 'nature'
-                    | 'religion'
-                    | 'animal handling'
-                    | 'insight'
-                    | 'medicine'
-                    | 'perception'
-                    | 'survival'
-                    | 'deception'
-                    | 'intimidation'
-                    | 'performance'
-                    | 'persuasion'
-                  )
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              (
-                | (
-                    | 'abyssal'
-                    | 'aquan'
-                    | 'auran'
-                    | 'celestial'
-                    | 'common'
-                    | 'common sign language'
-                    | 'deep speech'
-                    | 'draconic'
-                    | 'druidic'
-                    | 'dwarvish'
-                    | 'elvish'
-                    | 'giant'
-                    | 'gith'
-                    | 'gnomish'
-                    | 'goblin'
-                    | 'halfling'
-                    | 'ignan'
-                    | 'infernal'
-                    | 'orc'
-                    | 'other'
-                    | 'primordial'
-                    | 'sylvan'
-                    | 'terran'
-                    | "thieves' cant"
-                    | 'undercommon'
-                  )
-                | (
-                    | "artisan's tools"
-                    | "alchemist's supplies"
-                    | "brewer's supplies"
-                    | "calligrapher's supplies"
-                    | "carpenter's tools"
-                    | "cartographer's tools"
-                    | "cobbler's tools"
-                    | "cook's utensils"
-                    | "glassblower's tools"
-                    | "jeweler's tools"
-                    | "leatherworker's tools"
-                    | "mason's tools"
-                    | "painter's supplies"
-                    | "potter's tools"
-                    | "smith's tools"
-                    | "tinker's tools"
-                    | "weaver's tools"
-                    | "woodcarver's tools"
-                    | 'disguise kit'
-                    | 'forgery kit'
-                    | 'gaming set'
-                    | 'dragonchess set'
-                    | 'dice set'
-                    | 'three-dragon ante set'
-                    | 'playing card set'
-                    | 'herbalism kit'
-                    | 'musical instrument'
-                    | 'bagpipes'
-                    | 'drum'
-                    | 'dulcimer'
-                    | 'flute'
-                    | 'horn'
-                    | 'lute'
-                    | 'lyre'
-                    | 'pan flute'
-                    | 'shawm'
-                    | 'viol'
-                    | "navigator's tools"
-                    | "thieves' tools"
-                    | "poisoner's kit"
-                    | 'vehicles'
-                    | 'vehicles (air)'
-                    | 'vehicles (land)'
-                    | 'vehicles (water)'
-                    | 'vehicles (space)'
-                  )
-                | (
-                    | 'athletics'
-                    | 'acrobatics'
-                    | 'sleight of hand'
-                    | 'stealth'
-                    | 'arcana'
-                    | 'history'
-                    | 'investigation'
-                    | 'nature'
-                    | 'religion'
-                    | 'animal handling'
-                    | 'insight'
-                    | 'medicine'
-                    | 'perception'
-                    | 'survival'
-                    | 'deception'
-                    | 'intimidation'
-                    | 'performance'
-                    | 'persuasion'
-                  )
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              ...(
-                | (
-                    | 'abyssal'
-                    | 'aquan'
-                    | 'auran'
-                    | 'celestial'
-                    | 'common'
-                    | 'common sign language'
-                    | 'deep speech'
-                    | 'draconic'
-                    | 'druidic'
-                    | 'dwarvish'
-                    | 'elvish'
-                    | 'giant'
-                    | 'gith'
-                    | 'gnomish'
-                    | 'goblin'
-                    | 'halfling'
-                    | 'ignan'
-                    | 'infernal'
-                    | 'orc'
-                    | 'other'
-                    | 'primordial'
-                    | 'sylvan'
-                    | 'terran'
-                    | "thieves' cant"
-                    | 'undercommon'
-                  )
-                | (
-                    | "artisan's tools"
-                    | "alchemist's supplies"
-                    | "brewer's supplies"
-                    | "calligrapher's supplies"
-                    | "carpenter's tools"
-                    | "cartographer's tools"
-                    | "cobbler's tools"
-                    | "cook's utensils"
-                    | "glassblower's tools"
-                    | "jeweler's tools"
-                    | "leatherworker's tools"
-                    | "mason's tools"
-                    | "painter's supplies"
-                    | "potter's tools"
-                    | "smith's tools"
-                    | "tinker's tools"
-                    | "weaver's tools"
-                    | "woodcarver's tools"
-                    | 'disguise kit'
-                    | 'forgery kit'
-                    | 'gaming set'
-                    | 'dragonchess set'
-                    | 'dice set'
-                    | 'three-dragon ante set'
-                    | 'playing card set'
-                    | 'herbalism kit'
-                    | 'musical instrument'
-                    | 'bagpipes'
-                    | 'drum'
-                    | 'dulcimer'
-                    | 'flute'
-                    | 'horn'
-                    | 'lute'
-                    | 'lyre'
-                    | 'pan flute'
-                    | 'shawm'
-                    | 'viol'
-                    | "navigator's tools"
-                    | "thieves' tools"
-                    | "poisoner's kit"
-                    | 'vehicles'
-                    | 'vehicles (air)'
-                    | 'vehicles (land)'
-                    | 'vehicles (water)'
-                    | 'vehicles (space)'
-                  )
-                | (
-                    | 'athletics'
-                    | 'acrobatics'
-                    | 'sleight of hand'
-                    | 'stealth'
-                    | 'arcana'
-                    | 'history'
-                    | 'investigation'
-                    | 'nature'
-                    | 'religion'
-                    | 'animal handling'
-                    | 'insight'
-                    | 'medicine'
-                    | 'perception'
-                    | 'survival'
-                    | 'deception'
-                    | 'intimidation'
-                    | 'performance'
-                    | 'persuasion'
-                  )
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              )[]
-            ]
-            count?: number
-          }
-        | {fromFilter: string; count?: number; type: 'weapon' | 'armor' | 'skill' | 'tool' | 'language' | 'savingThrow'}
-      )[]
-    ]
-  },
-  ...{
-    anyLanguage?: number
-    anyStandardLanguage?: number
-    anyExoticLanguage?: number
-    anyRareLanguage?: number
-    abyssal?: true
-    celestial?: true
-    common?: true
-    'common sign language'?: true
-    'deep speech'?: true
-    draconic?: true
-    infernal?: true
-    gith?: true
-    gnomish?: true
-    goblin?: true
-    halfling?: true
-    orc?: true
-    primordial?: true
-    aquan?: true
-    auran?: true
-    ignan?: true
-    terran?: true
-    sylvan?: true
-    undercommon?: true
-    dwarvish?: true
-    elvish?: true
-    giant?: true
-    other?: true
-    druidic?: true
-    "thieves' cant"?: true
-    otherLanguage?: true
-    anyTool?: number
-    anyArtisansTool?: number
-    "artisan's tools"?: true
-    "alchemist's supplies"?: true
-    "brewer's supplies"?: true
-    "calligrapher's supplies"?: true
-    "carpenter's tools"?: true
-    "cartographer's tools"?: true
-    "cobbler's tools"?: true
-    "cook's utensils"?: true
-    "glassblower's tools"?: true
-    "jeweler's tools"?: true
-    "leatherworker's tools"?: true
-    "mason's tools"?: true
-    "painter's supplies"?: true
-    "potter's tools"?: true
-    "smith's tools"?: true
-    "tinker's tools"?: true
-    "weaver's tools"?: true
-    "woodcarver's tools"?: true
-    'disguise kit'?: true
-    'forgery kit'?: true
-    anyGamingSet?: number
-    'gaming set'?: true
-    'dragonchess set'?: true
-    'dice set'?: true
-    'three-dragon ante set'?: true
-    'playing card set'?: true
-    'herbalism kit'?: true
-    anyMusicalInstrument?: number
-    'musical instrument'?: true
-    bagpipes?: true
-    drum?: true
-    dulcimer?: true
-    flute?: true
-    horn?: true
-    lute?: true
-    lyre?: true
-    'pan flute'?: true
-    shawm?: true
-    viol?: true
-    "navigator's tools"?: true
-    "thieves' tools"?: true
-    "poisoner's kit"?: true
-    vehicles?: true
-    'vehicles (air)'?: true
-    'vehicles (land)'?: true
-    'vehicles (water)'?: true
-    'vehicles (space)'?: true
-    anySkill?: number
-    athletics?: true
-    acrobatics?: true
-    'sleight of hand'?: true
-    stealth?: true
-    arcana?: true
-    history?: true
-    investigation?: true
-    nature?: true
-    religion?: true
-    'animal handling'?: true
-    insight?: true
-    medicine?: true
-    perception?: true
-    survival?: true
-    deception?: true
-    intimidation?: true
-    performance?: true
-    persuasion?: true
-    /**
-     * @minItems 1
-     */
-    choose?: [
-      (
-        | {
-            /**
-             * @minItems 2
-             */
-            from: [
-              (
-                | (
-                    | 'abyssal'
-                    | 'aquan'
-                    | 'auran'
-                    | 'celestial'
-                    | 'common'
-                    | 'common sign language'
-                    | 'deep speech'
-                    | 'draconic'
-                    | 'druidic'
-                    | 'dwarvish'
-                    | 'elvish'
-                    | 'giant'
-                    | 'gith'
-                    | 'gnomish'
-                    | 'goblin'
-                    | 'halfling'
-                    | 'ignan'
-                    | 'infernal'
-                    | 'orc'
-                    | 'other'
-                    | 'primordial'
-                    | 'sylvan'
-                    | 'terran'
-                    | "thieves' cant"
-                    | 'undercommon'
-                  )
-                | (
-                    | "artisan's tools"
-                    | "alchemist's supplies"
-                    | "brewer's supplies"
-                    | "calligrapher's supplies"
-                    | "carpenter's tools"
-                    | "cartographer's tools"
-                    | "cobbler's tools"
-                    | "cook's utensils"
-                    | "glassblower's tools"
-                    | "jeweler's tools"
-                    | "leatherworker's tools"
-                    | "mason's tools"
-                    | "painter's supplies"
-                    | "potter's tools"
-                    | "smith's tools"
-                    | "tinker's tools"
-                    | "weaver's tools"
-                    | "woodcarver's tools"
-                    | 'disguise kit'
-                    | 'forgery kit'
-                    | 'gaming set'
-                    | 'dragonchess set'
-                    | 'dice set'
-                    | 'three-dragon ante set'
-                    | 'playing card set'
-                    | 'herbalism kit'
-                    | 'musical instrument'
-                    | 'bagpipes'
-                    | 'drum'
-                    | 'dulcimer'
-                    | 'flute'
-                    | 'horn'
-                    | 'lute'
-                    | 'lyre'
-                    | 'pan flute'
-                    | 'shawm'
-                    | 'viol'
-                    | "navigator's tools"
-                    | "thieves' tools"
-                    | "poisoner's kit"
-                    | 'vehicles'
-                    | 'vehicles (air)'
-                    | 'vehicles (land)'
-                    | 'vehicles (water)'
-                    | 'vehicles (space)'
-                  )
-                | (
-                    | 'athletics'
-                    | 'acrobatics'
-                    | 'sleight of hand'
-                    | 'stealth'
-                    | 'arcana'
-                    | 'history'
-                    | 'investigation'
-                    | 'nature'
-                    | 'religion'
-                    | 'animal handling'
-                    | 'insight'
-                    | 'medicine'
-                    | 'perception'
-                    | 'survival'
-                    | 'deception'
-                    | 'intimidation'
-                    | 'performance'
-                    | 'persuasion'
-                  )
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              (
-                | (
-                    | 'abyssal'
-                    | 'aquan'
-                    | 'auran'
-                    | 'celestial'
-                    | 'common'
-                    | 'common sign language'
-                    | 'deep speech'
-                    | 'draconic'
-                    | 'druidic'
-                    | 'dwarvish'
-                    | 'elvish'
-                    | 'giant'
-                    | 'gith'
-                    | 'gnomish'
-                    | 'goblin'
-                    | 'halfling'
-                    | 'ignan'
-                    | 'infernal'
-                    | 'orc'
-                    | 'other'
-                    | 'primordial'
-                    | 'sylvan'
-                    | 'terran'
-                    | "thieves' cant"
-                    | 'undercommon'
-                  )
-                | (
-                    | "artisan's tools"
-                    | "alchemist's supplies"
-                    | "brewer's supplies"
-                    | "calligrapher's supplies"
-                    | "carpenter's tools"
-                    | "cartographer's tools"
-                    | "cobbler's tools"
-                    | "cook's utensils"
-                    | "glassblower's tools"
-                    | "jeweler's tools"
-                    | "leatherworker's tools"
-                    | "mason's tools"
-                    | "painter's supplies"
-                    | "potter's tools"
-                    | "smith's tools"
-                    | "tinker's tools"
-                    | "weaver's tools"
-                    | "woodcarver's tools"
-                    | 'disguise kit'
-                    | 'forgery kit'
-                    | 'gaming set'
-                    | 'dragonchess set'
-                    | 'dice set'
-                    | 'three-dragon ante set'
-                    | 'playing card set'
-                    | 'herbalism kit'
-                    | 'musical instrument'
-                    | 'bagpipes'
-                    | 'drum'
-                    | 'dulcimer'
-                    | 'flute'
-                    | 'horn'
-                    | 'lute'
-                    | 'lyre'
-                    | 'pan flute'
-                    | 'shawm'
-                    | 'viol'
-                    | "navigator's tools"
-                    | "thieves' tools"
-                    | "poisoner's kit"
-                    | 'vehicles'
-                    | 'vehicles (air)'
-                    | 'vehicles (land)'
-                    | 'vehicles (water)'
-                    | 'vehicles (space)'
-                  )
-                | (
-                    | 'athletics'
-                    | 'acrobatics'
-                    | 'sleight of hand'
-                    | 'stealth'
-                    | 'arcana'
-                    | 'history'
-                    | 'investigation'
-                    | 'nature'
-                    | 'religion'
-                    | 'animal handling'
-                    | 'insight'
-                    | 'medicine'
-                    | 'perception'
-                    | 'survival'
-                    | 'deception'
-                    | 'intimidation'
-                    | 'performance'
-                    | 'persuasion'
-                  )
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              ...(
-                | (
-                    | 'abyssal'
-                    | 'aquan'
-                    | 'auran'
-                    | 'celestial'
-                    | 'common'
-                    | 'common sign language'
-                    | 'deep speech'
-                    | 'draconic'
-                    | 'druidic'
-                    | 'dwarvish'
-                    | 'elvish'
-                    | 'giant'
-                    | 'gith'
-                    | 'gnomish'
-                    | 'goblin'
-                    | 'halfling'
-                    | 'ignan'
-                    | 'infernal'
-                    | 'orc'
-                    | 'other'
-                    | 'primordial'
-                    | 'sylvan'
-                    | 'terran'
-                    | "thieves' cant"
-                    | 'undercommon'
-                  )
-                | (
-                    | "artisan's tools"
-                    | "alchemist's supplies"
-                    | "brewer's supplies"
-                    | "calligrapher's supplies"
-                    | "carpenter's tools"
-                    | "cartographer's tools"
-                    | "cobbler's tools"
-                    | "cook's utensils"
-                    | "glassblower's tools"
-                    | "jeweler's tools"
-                    | "leatherworker's tools"
-                    | "mason's tools"
-                    | "painter's supplies"
-                    | "potter's tools"
-                    | "smith's tools"
-                    | "tinker's tools"
-                    | "weaver's tools"
-                    | "woodcarver's tools"
-                    | 'disguise kit'
-                    | 'forgery kit'
-                    | 'gaming set'
-                    | 'dragonchess set'
-                    | 'dice set'
-                    | 'three-dragon ante set'
-                    | 'playing card set'
-                    | 'herbalism kit'
-                    | 'musical instrument'
-                    | 'bagpipes'
-                    | 'drum'
-                    | 'dulcimer'
-                    | 'flute'
-                    | 'horn'
-                    | 'lute'
-                    | 'lyre'
-                    | 'pan flute'
-                    | 'shawm'
-                    | 'viol'
-                    | "navigator's tools"
-                    | "thieves' tools"
-                    | "poisoner's kit"
-                    | 'vehicles'
-                    | 'vehicles (air)'
-                    | 'vehicles (land)'
-                    | 'vehicles (water)'
-                    | 'vehicles (space)'
-                  )
-                | (
-                    | 'athletics'
-                    | 'acrobatics'
-                    | 'sleight of hand'
-                    | 'stealth'
-                    | 'arcana'
-                    | 'history'
-                    | 'investigation'
-                    | 'nature'
-                    | 'religion'
-                    | 'animal handling'
-                    | 'insight'
-                    | 'medicine'
-                    | 'perception'
-                    | 'survival'
-                    | 'deception'
-                    | 'intimidation'
-                    | 'performance'
-                    | 'persuasion'
-                  )
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              )[]
-            ]
-            count?: number
-          }
-        | {fromFilter: string; count?: number; type: 'weapon' | 'armor' | 'skill' | 'tool' | 'language' | 'savingThrow'}
-      ),
-      ...(
-        | {
-            /**
-             * @minItems 2
-             */
-            from: [
-              (
-                | (
-                    | 'abyssal'
-                    | 'aquan'
-                    | 'auran'
-                    | 'celestial'
-                    | 'common'
-                    | 'common sign language'
-                    | 'deep speech'
-                    | 'draconic'
-                    | 'druidic'
-                    | 'dwarvish'
-                    | 'elvish'
-                    | 'giant'
-                    | 'gith'
-                    | 'gnomish'
-                    | 'goblin'
-                    | 'halfling'
-                    | 'ignan'
-                    | 'infernal'
-                    | 'orc'
-                    | 'other'
-                    | 'primordial'
-                    | 'sylvan'
-                    | 'terran'
-                    | "thieves' cant"
-                    | 'undercommon'
-                  )
-                | (
-                    | "artisan's tools"
-                    | "alchemist's supplies"
-                    | "brewer's supplies"
-                    | "calligrapher's supplies"
-                    | "carpenter's tools"
-                    | "cartographer's tools"
-                    | "cobbler's tools"
-                    | "cook's utensils"
-                    | "glassblower's tools"
-                    | "jeweler's tools"
-                    | "leatherworker's tools"
-                    | "mason's tools"
-                    | "painter's supplies"
-                    | "potter's tools"
-                    | "smith's tools"
-                    | "tinker's tools"
-                    | "weaver's tools"
-                    | "woodcarver's tools"
-                    | 'disguise kit'
-                    | 'forgery kit'
-                    | 'gaming set'
-                    | 'dragonchess set'
-                    | 'dice set'
-                    | 'three-dragon ante set'
-                    | 'playing card set'
-                    | 'herbalism kit'
-                    | 'musical instrument'
-                    | 'bagpipes'
-                    | 'drum'
-                    | 'dulcimer'
-                    | 'flute'
-                    | 'horn'
-                    | 'lute'
-                    | 'lyre'
-                    | 'pan flute'
-                    | 'shawm'
-                    | 'viol'
-                    | "navigator's tools"
-                    | "thieves' tools"
-                    | "poisoner's kit"
-                    | 'vehicles'
-                    | 'vehicles (air)'
-                    | 'vehicles (land)'
-                    | 'vehicles (water)'
-                    | 'vehicles (space)'
-                  )
-                | (
-                    | 'athletics'
-                    | 'acrobatics'
-                    | 'sleight of hand'
-                    | 'stealth'
-                    | 'arcana'
-                    | 'history'
-                    | 'investigation'
-                    | 'nature'
-                    | 'religion'
-                    | 'animal handling'
-                    | 'insight'
-                    | 'medicine'
-                    | 'perception'
-                    | 'survival'
-                    | 'deception'
-                    | 'intimidation'
-                    | 'performance'
-                    | 'persuasion'
-                  )
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              (
-                | (
-                    | 'abyssal'
-                    | 'aquan'
-                    | 'auran'
-                    | 'celestial'
-                    | 'common'
-                    | 'common sign language'
-                    | 'deep speech'
-                    | 'draconic'
-                    | 'druidic'
-                    | 'dwarvish'
-                    | 'elvish'
-                    | 'giant'
-                    | 'gith'
-                    | 'gnomish'
-                    | 'goblin'
-                    | 'halfling'
-                    | 'ignan'
-                    | 'infernal'
-                    | 'orc'
-                    | 'other'
-                    | 'primordial'
-                    | 'sylvan'
-                    | 'terran'
-                    | "thieves' cant"
-                    | 'undercommon'
-                  )
-                | (
-                    | "artisan's tools"
-                    | "alchemist's supplies"
-                    | "brewer's supplies"
-                    | "calligrapher's supplies"
-                    | "carpenter's tools"
-                    | "cartographer's tools"
-                    | "cobbler's tools"
-                    | "cook's utensils"
-                    | "glassblower's tools"
-                    | "jeweler's tools"
-                    | "leatherworker's tools"
-                    | "mason's tools"
-                    | "painter's supplies"
-                    | "potter's tools"
-                    | "smith's tools"
-                    | "tinker's tools"
-                    | "weaver's tools"
-                    | "woodcarver's tools"
-                    | 'disguise kit'
-                    | 'forgery kit'
-                    | 'gaming set'
-                    | 'dragonchess set'
-                    | 'dice set'
-                    | 'three-dragon ante set'
-                    | 'playing card set'
-                    | 'herbalism kit'
-                    | 'musical instrument'
-                    | 'bagpipes'
-                    | 'drum'
-                    | 'dulcimer'
-                    | 'flute'
-                    | 'horn'
-                    | 'lute'
-                    | 'lyre'
-                    | 'pan flute'
-                    | 'shawm'
-                    | 'viol'
-                    | "navigator's tools"
-                    | "thieves' tools"
-                    | "poisoner's kit"
-                    | 'vehicles'
-                    | 'vehicles (air)'
-                    | 'vehicles (land)'
-                    | 'vehicles (water)'
-                    | 'vehicles (space)'
-                  )
-                | (
-                    | 'athletics'
-                    | 'acrobatics'
-                    | 'sleight of hand'
-                    | 'stealth'
-                    | 'arcana'
-                    | 'history'
-                    | 'investigation'
-                    | 'nature'
-                    | 'religion'
-                    | 'animal handling'
-                    | 'insight'
-                    | 'medicine'
-                    | 'perception'
-                    | 'survival'
-                    | 'deception'
-                    | 'intimidation'
-                    | 'performance'
-                    | 'persuasion'
-                  )
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              ),
-              ...(
-                | (
-                    | 'abyssal'
-                    | 'aquan'
-                    | 'auran'
-                    | 'celestial'
-                    | 'common'
-                    | 'common sign language'
-                    | 'deep speech'
-                    | 'draconic'
-                    | 'druidic'
-                    | 'dwarvish'
-                    | 'elvish'
-                    | 'giant'
-                    | 'gith'
-                    | 'gnomish'
-                    | 'goblin'
-                    | 'halfling'
-                    | 'ignan'
-                    | 'infernal'
-                    | 'orc'
-                    | 'other'
-                    | 'primordial'
-                    | 'sylvan'
-                    | 'terran'
-                    | "thieves' cant"
-                    | 'undercommon'
-                  )
-                | (
-                    | "artisan's tools"
-                    | "alchemist's supplies"
-                    | "brewer's supplies"
-                    | "calligrapher's supplies"
-                    | "carpenter's tools"
-                    | "cartographer's tools"
-                    | "cobbler's tools"
-                    | "cook's utensils"
-                    | "glassblower's tools"
-                    | "jeweler's tools"
-                    | "leatherworker's tools"
-                    | "mason's tools"
-                    | "painter's supplies"
-                    | "potter's tools"
-                    | "smith's tools"
-                    | "tinker's tools"
-                    | "weaver's tools"
-                    | "woodcarver's tools"
-                    | 'disguise kit'
-                    | 'forgery kit'
-                    | 'gaming set'
-                    | 'dragonchess set'
-                    | 'dice set'
-                    | 'three-dragon ante set'
-                    | 'playing card set'
-                    | 'herbalism kit'
-                    | 'musical instrument'
-                    | 'bagpipes'
-                    | 'drum'
-                    | 'dulcimer'
-                    | 'flute'
-                    | 'horn'
-                    | 'lute'
-                    | 'lyre'
-                    | 'pan flute'
-                    | 'shawm'
-                    | 'viol'
-                    | "navigator's tools"
-                    | "thieves' tools"
-                    | "poisoner's kit"
-                    | 'vehicles'
-                    | 'vehicles (air)'
-                    | 'vehicles (land)'
-                    | 'vehicles (water)'
-                    | 'vehicles (space)'
-                  )
-                | (
-                    | 'athletics'
-                    | 'acrobatics'
-                    | 'sleight of hand'
-                    | 'stealth'
-                    | 'arcana'
-                    | 'history'
-                    | 'investigation'
-                    | 'nature'
-                    | 'religion'
-                    | 'animal handling'
-                    | 'insight'
-                    | 'medicine'
-                    | 'perception'
-                    | 'survival'
-                    | 'deception'
-                    | 'intimidation'
-                    | 'performance'
-                    | 'persuasion'
-                  )
-                | (
-                    | 'anySkill'
-                    | 'anyTool'
-                    | 'anyArtisansTool'
-                    | 'anyMusicalInstrument'
-                    | 'anyLanguage'
-                    | 'anyStandardLanguage'
-                    | 'anyExoticLanguage'
-                    | 'anyRareLanguage'
-                  )
-              )[]
-            ]
-            count?: number
-          }
-        | {fromFilter: string; count?: number; type: 'weapon' | 'armor' | 'skill' | 'tool' | 'language' | 'savingThrow'}
-      )[]
-    ]
-  }[]
-]
-/**
- * @minItems 1
- */
-export type WeaponProficiencies = [
-  {
-    simple?: true
-    martial?: true
-    firearms?: true
-    improvised?: true
-    choose?: {
-      /**
-       * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-       */
-      fromFilter: string
-      count?: number
-    }
-    all?: {
-      /**
-       * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-       */
-      fromFilter: string
-    }
-    /**
-     * This interface was referenced via the `patternProperty` "^[^|]+\|.+$".
-     */
-    [k: string]:
-      | true
-      | {
-          /**
-           * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-           */
-          fromFilter: string
-          count?: number
-        }
-      | {
-          /**
-           * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-           */
-          fromFilter: string
-        }
-      | undefined
-  },
-  ...{
-    simple?: true
-    martial?: true
-    firearms?: true
-    improvised?: true
-    choose?: {
-      /**
-       * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-       */
-      fromFilter: string
-      count?: number
-    }
-    all?: {
-      /**
-       * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-       */
-      fromFilter: string
-    }
-    /**
-     * This interface was referenced via the `patternProperty` "^[^|]+\|.+$".
-     */
-    [k: string]:
-      | true
-      | {
-          /**
-           * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-           */
-          fromFilter: string
-          count?: number
-        }
-      | {
-          /**
-           * A filter string, e.g. "type=martial weapon|miscellaneous=mundane"
-           */
-          fromFilter: string
-        }
-      | undefined
-  }[]
-]
-/**
- * @minItems 1
- */
-export type ArmorProficiencies1 = [
-  {
-    light?: true
-    medium?: true
-    heavy?: true
-    shield?: true
-    /**
-     * This interface was referenced via the `patternProperty` "^[^|]+\|.+$".
-     */
-    [k: string]: true | undefined
-  },
-  ...{
-    light?: true
-    medium?: true
-    heavy?: true
-    shield?: true
-    /**
-     * This interface was referenced via the `patternProperty` "^[^|]+\|.+$".
-     */
-    [k: string]: true | undefined
-  }[]
-]
-/**
- * @minItems 1
- */
-export type AdditionalFeatsArray = [
-  {
-    any?: number
-    anyFromCategory?: {
-      /**
-       * @minItems 1
-       *
-       * Items: - D: Dragonmark
-       * - DG: Dark Gift
-       * - G: General
-       * - O: Origin
-       * - FS: Fighting Style
-       * - FS:P: Fighting Style (Paladin)
-       * - FS:R: Fighting Style (Ranger)
-       * - EB: Epic Boon
-       */
-      category: [
-        'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB',
-        ...('D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB')[]
-      ]
-      count?: number
-    }
-    /**
-     * This interface was referenced via the `patternProperty` "^[^|]+\|.+$".
-     */
-    [k: string]:
-      | true
-      | number
-      | {
-          /**
-           * @minItems 1
-           *
-           * Items: - D: Dragonmark
-           * - DG: Dark Gift
-           * - G: General
-           * - O: Origin
-           * - FS: Fighting Style
-           * - FS:P: Fighting Style (Paladin)
-           * - FS:R: Fighting Style (Ranger)
-           * - EB: Epic Boon
-           */
-          category: [
-            'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB',
-            ...('D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB')[]
-          ]
-          count?: number
-        }
-      | undefined
-  },
-  ...{
-    any?: number
-    anyFromCategory?: {
-      /**
-       * @minItems 1
-       *
-       * Items: - D: Dragonmark
-       * - DG: Dark Gift
-       * - G: General
-       * - O: Origin
-       * - FS: Fighting Style
-       * - FS:P: Fighting Style (Paladin)
-       * - FS:R: Fighting Style (Ranger)
-       * - EB: Epic Boon
-       */
-      category: [
-        'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB',
-        ...('D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB')[]
-      ]
-      count?: number
-    }
-    /**
-     * This interface was referenced via the `patternProperty` "^[^|]+\|.+$".
-     */
-    [k: string]:
-      | true
-      | number
-      | {
-          /**
-           * @minItems 1
-           *
-           * Items: - D: Dragonmark
-           * - DG: Dark Gift
-           * - G: General
-           * - O: Origin
-           * - FS: Fighting Style
-           * - FS:P: Fighting Style (Paladin)
-           * - FS:R: Fighting Style (Ranger)
-           * - EB: Epic Boon
-           */
-          category: [
-            'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB',
-            ...('D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB')[]
-          ]
-          count?: number
-        }
-      | undefined
-  }[]
-]
+    category: DataFeatCategory[]
+    count?: number
+  }
+  /**
+   * This interface was referenced by `AdditionalFeatsArray`'s JSON-Schema definition
+   * via the `patternProperty` "^[^|]+\|.+$".
+   */
+  [k: `${string}|${string}`]: true
+}[]
+export type _StartingEquipmentEquipmentType =
+  | 'weapon'
+  | 'weaponSimple'
+  | 'weaponSimpleMelee'
+  | 'weaponSimpleRanged'
+  | 'weaponMartial'
+  | 'weaponMartialMelee'
+  | 'weaponMartialRanged'
+  | 'instrumentMusical'
+  | 'armorLight'
+  | 'armorMedium'
+  | 'armorHeavy'
+  | 'weaponMelee'
+  | 'weaponRanged'
+  | 'focusSpellcastingArcane'
+  | 'focusSpellcastingDruidic'
+  | 'focusSpellcastingHoly'
+  | 'setGaming'
+  | 'toolArtisan'
 /**
  * Optional well-structured data version of the "default" property, for use in applications that require it.
  */
 export type StartingEquipment = {
-  /**
-   * This interface was referenced via the `patternProperty` ".*".
-   */
   [k: string]: (
     | string
     | {
@@ -15624,59 +7949,47 @@ export type StartingEquipment = {
          * The value (in copper pieces) that this piece of equipment contains in coins.
          */
         containsValue?: number
+        equipmentType?: never
+        equipmentTypes?: never
+        special?: never
+        value?: never
+        worthValue?: never
       }
     | {
-        equipmentType:
-          | 'weapon'
-          | 'weaponSimple'
-          | 'weaponSimpleMelee'
-          | 'weaponSimpleRanged'
-          | 'weaponMartial'
-          | 'weaponMartialMelee'
-          | 'weaponMartialRanged'
-          | 'instrumentMusical'
-          | 'armorLight'
-          | 'armorMedium'
-          | 'armorHeavy'
-          | 'weaponMelee'
-          | 'weaponRanged'
-          | 'focusSpellcastingArcane'
-          | 'focusSpellcastingDruidic'
-          | 'focusSpellcastingHoly'
-          | 'setGaming'
-          | 'toolArtisan'
+        equipmentType: _StartingEquipmentEquipmentType
         quantity?: number
         displayName?: string
+        containsValue?: never
+        equipmentTypes?: never
+        item?: never
+        special?: never
+        value?: never
+        worthValue?: never
       }
     | {
-        equipmentTypes: (
-          | 'weapon'
-          | 'weaponSimple'
-          | 'weaponSimpleMelee'
-          | 'weaponSimpleRanged'
-          | 'weaponMartial'
-          | 'weaponMartialMelee'
-          | 'weaponMartialRanged'
-          | 'instrumentMusical'
-          | 'armorLight'
-          | 'armorMedium'
-          | 'armorHeavy'
-          | 'weaponMelee'
-          | 'weaponRanged'
-          | 'focusSpellcastingArcane'
-          | 'focusSpellcastingDruidic'
-          | 'focusSpellcastingHoly'
-          | 'setGaming'
-          | 'toolArtisan'
-        )[]
+        equipmentTypes: _StartingEquipmentEquipmentType[]
         quantity?: number
         displayName?: string
+        containsValue?: never
+        equipmentType?: never
+        item?: never
+        special?: never
+        value?: never
+        worthValue?: never
       }
     | {
         /**
          * A value in copper pieces
          */
         value: number
+        containsValue?: never
+        displayName?: never
+        equipmentType?: never
+        equipmentTypes?: never
+        item?: never
+        quantity?: never
+        special?: never
+        worthValue?: never
       }
     | {
         /**
@@ -15692,9 +8005,56 @@ export type StartingEquipment = {
          * The value (in copper pieces) that this piece of equipment contains in coins.
          */
         containsValue?: number
+        displayName?: never
+        equipmentType?: never
+        equipmentTypes?: never
+        item?: never
+        value?: never
       }
   )[]
 }[]
+/**
+ * @minItems 1
+ *
+ * This interface was referenced by `_AdditionalSpellRechargeObject`'s JSON-Schema definition
+ * via the `patternProperty` "^[1-9][0-9]?e?$".
+ */
+export type _AdditionalSpellArrayOfStringOrFilterObject = (
+  | string
+  | {
+      /**
+       * A range of spells to be added, formatted similarly to the options in a {@filter ...} tag.
+       *
+       * For example: "level=0|class=Wizard"
+       */
+      all: string
+      choose?: never
+      count?: never
+    }
+  | {
+      /**
+       * A range of spells to be chosen from, formatted similarly to the options in a {@filter ...} tag.
+       *
+       * For example: "level=0|class=Wizard"
+       */
+      choose: string
+      count?: number
+      all?: never
+    }
+  | {
+      choose: {
+        /**
+         * An array of spell UIDs to be chosen from.
+         *
+         * @minItems 2
+         */
+        from: string[]
+        count?: number
+      }
+      all?: never
+      count?: never
+    }
+)[]
 /**
  * A collection of additional spells which a feature grants.
  *
@@ -15702,2401 +8062,41 @@ export type StartingEquipment = {
  *
  * @minItems 1
  */
-export type AdditionalSpellsArray = [
-  {
-    /**
-     * Optional display name for the group
-     */
-    name?: string
-    /**
-     * Optionally specify the ability score used for e.g. racial spellcasting
-     */
-    ability?:
-      | {choose: ('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]}
-      /**
-       * "inherit" is used for special cases, where the ability score matches a choice the player made when taking the feature
-       */
-      | ('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha' | 'inherit')
-    /**
-     * Optional resource name for resource-cast spells in this group
-     */
-    resourceName?: string
-    /**
-     * Spells which can be innately cast, without expending normal spell resources
-     */
-    innate?: _AdditionalSpellObject
-    /**
-     * Spells which are always known
-     */
-    known?: _AdditionalSpellObject
-    /**
-     * Spells which are always prepared
-     */
-    prepared?: _AdditionalSpellObject
-    /**
-     * Expansions to a class' default spell list, from which spells can be chosen (e.g. Warlock Patron spells)
-     */
-    expanded?: _AdditionalSpellObject
-  },
-  ...{
-    /**
-     * Optional display name for the group
-     */
-    name?: string
-    /**
-     * Optionally specify the ability score used for e.g. racial spellcasting
-     */
-    ability?:
-      | {choose: ('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]}
-      /**
-       * "inherit" is used for special cases, where the ability score matches a choice the player made when taking the feature
-       */
-      | ('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha' | 'inherit')
-    /**
-     * Optional resource name for resource-cast spells in this group
-     */
-    resourceName?: string
-    /**
-     * Spells which can be innately cast, without expending normal spell resources
-     */
-    innate?: _AdditionalSpellObject
-    /**
-     * Spells which are always known
-     */
-    known?: _AdditionalSpellObject
-    /**
-     * Spells which are always prepared
-     */
-    prepared?: _AdditionalSpellObject
-    /**
-     * Expansions to a class' default spell list, from which spells can be chosen (e.g. Warlock Patron spells)
-     */
-    expanded?: _AdditionalSpellObject
-  }[]
-]
-/**
- * @minItems 1
- *
- * This interface was referenced by `_AdditionalSpellRechargeObject`'s JSON-Schema definition
- * via the `patternProperty` "^[1-9][0-9]?e?$".
- */
-export type _AdditionalSpellArrayOfStringOrFilterObject = [
-  (
-    | string
-    | {
-        /**
-         * A range of spells to be added, formatted similarly to the options in a {@filter ...} tag.
-         *
-         * For example: "level=0|class=Wizard"
-         */
-        all: string
-      }
-    | {
-        /**
-         * A range of spells to be chosen from, formatted similarly to the options in a {@filter ...} tag.
-         *
-         * For example: "level=0|class=Wizard"
-         */
-        choose: string
-        count?: number
-      }
-    | {
-        choose: {
-          /**
-           * An array of spell UIDs to be chosen from.
-           *
-           * @minItems 2
-           */
-          from: [string, string, ...string[]]
-          count?: number
-        }
-      }
-  ),
-  ...(
-    | string
-    | {
-        /**
-         * A range of spells to be added, formatted similarly to the options in a {@filter ...} tag.
-         *
-         * For example: "level=0|class=Wizard"
-         */
-        all: string
-      }
-    | {
-        /**
-         * A range of spells to be chosen from, formatted similarly to the options in a {@filter ...} tag.
-         *
-         * For example: "level=0|class=Wizard"
-         */
-        choose: string
-        count?: number
-      }
-    | {
-        choose: {
-          /**
-           * An array of spell UIDs to be chosen from.
-           *
-           * @minItems 2
-           */
-          from: [string, string, ...string[]]
-          count?: number
-        }
-      }
-  )[]
-]
-/**
- * @minItems 1
- */
-export type AbilityScores1 = [
-  {
-    str?: number
-    dex?: number
-    con?: number
-    int?: number
-    wis?: number
-    cha?: number
-    choose?:
-      | {
-          /**
-           * @minItems 1
-           */
-          from: ['str' | 'dex' | 'con' | 'int' | 'wis' | 'cha', ...('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]]
-          count?: number
-          amount?: number
-          entry?: Entry
-        }
-      | {
-          weighted: {
-            /**
-             * @minItems 1
-             */
-            from?: ['str' | 'dex' | 'con' | 'int' | 'wis' | 'cha', ...('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]]
-            /**
-             * @minItems 1
-             */
-            weights?: [number, ...number[]]
-            [k: string]: unknown
-          }
-          entry?: Entry
-        }
-    hidden?: boolean
-    /**
-     * The max ability score this ASI allows (otherwise assumed to be 20).
-     */
-    max?: number
-  },
-  ...{
-    str?: number
-    dex?: number
-    con?: number
-    int?: number
-    wis?: number
-    cha?: number
-    choose?:
-      | {
-          /**
-           * @minItems 1
-           */
-          from: ['str' | 'dex' | 'con' | 'int' | 'wis' | 'cha', ...('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]]
-          count?: number
-          amount?: number
-          entry?: Entry
-        }
-      | {
-          weighted: {
-            /**
-             * @minItems 1
-             */
-            from?: ['str' | 'dex' | 'con' | 'int' | 'wis' | 'cha', ...('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]]
-            /**
-             * @minItems 1
-             */
-            weights?: [number, ...number[]]
-            [k: string]: unknown
-          }
-          entry?: Entry
-        }
-    hidden?: boolean
-    /**
-     * The max ability score this ASI allows (otherwise assumed to be 20).
-     */
-    max?: number
-  }[]
-]
-/**
- * @minItems 1
- */
-export type SavingThrowProficiencies1 = [
-  {
-    str?: true
-    dex?: true
-    con?: true
-    int?: true
-    wis?: true
-    cha?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [
-        'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha',
-        'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha',
-        ...('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]
-      ]
-      count?: number
-    }
-  },
-  ...{
-    str?: true
-    dex?: true
-    con?: true
-    int?: true
-    wis?: true
-    cha?: true
-    choose?: {
-      /**
-       * @minItems 2
-       */
-      from: [
-        'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha',
-        'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha',
-        ...('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]
-      ]
-      count?: number
-    }
-  }[]
-]
-/**
- * @minItems 1
- */
-export type OptionalfeatureProgression = [
-  {
-    name: string
-    /**
-     * Items: - AF: Alchemical Formula
-     * - AI: Artificer Infusion
-     * - AS: Arcane Shot
-     * - AS:V1-UA: Arcane Shot, V1 (UA)
-     * - AS:V2-UA: Arcane Shot, V2 (UA)
-     * - ED: Elemental Discipline
-     * - EI: Eldritch Invocation
-     * - FS:B: Fighting Style; Bard
-     * - FS:F: Fighting Style; Fighter
-     * - FS:P: Fighting Style; Paladin
-     * - FS:R: Fighting Style; Ranger
-     * - MM: Metamagic
-     * - MV: Maneuver
-     * - MV:B: Maneuver, Battle Master
-     * - MV:C2-UA: Maneuver, Cavalier V2 (UA)
-     * - OR: Onomancy Resonant
-     * - OTH: Other
-     * - PB: Pact Boon
-     * - RN: Rune Knight Rune
-     * - RP: Renown Perk
-     * - TT: Traveler's Trick
-     */
-    featureType: (
-      | 'ED'
-      | 'EI'
-      | 'MM'
-      | 'MV'
-      | 'MV:B'
-      | 'OTH'
-      | 'FS:F'
-      | 'FS:B'
-      | 'FS:R'
-      | 'FS:P'
-      | 'MV:C2-UA'
-      | 'AS:V1-UA'
-      | 'AS:V2-UA'
-      | 'AS'
-      | 'PB'
-      | 'AI'
-      | 'OR'
-      | 'RN'
-      | 'AF'
-      | 'TT'
-      | 'RP'
-    )[]
-    progression:
-      | [
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number
-        ]
-      /**
-       * Features gained at the exact levels specified.
-       */
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: number
-        }
-      /**
-       * Features gained at the level this feature is gained.
-       */
-      | {'*'?: number}
-    required?:
-      | [
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[]
-        ]
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: string[]
-        }
-    [k: string]: unknown
-  },
-  ...{
-    name: string
-    /**
-     * Items: - AF: Alchemical Formula
-     * - AI: Artificer Infusion
-     * - AS: Arcane Shot
-     * - AS:V1-UA: Arcane Shot, V1 (UA)
-     * - AS:V2-UA: Arcane Shot, V2 (UA)
-     * - ED: Elemental Discipline
-     * - EI: Eldritch Invocation
-     * - FS:B: Fighting Style; Bard
-     * - FS:F: Fighting Style; Fighter
-     * - FS:P: Fighting Style; Paladin
-     * - FS:R: Fighting Style; Ranger
-     * - MM: Metamagic
-     * - MV: Maneuver
-     * - MV:B: Maneuver, Battle Master
-     * - MV:C2-UA: Maneuver, Cavalier V2 (UA)
-     * - OR: Onomancy Resonant
-     * - OTH: Other
-     * - PB: Pact Boon
-     * - RN: Rune Knight Rune
-     * - RP: Renown Perk
-     * - TT: Traveler's Trick
-     */
-    featureType: (
-      | 'ED'
-      | 'EI'
-      | 'MM'
-      | 'MV'
-      | 'MV:B'
-      | 'OTH'
-      | 'FS:F'
-      | 'FS:B'
-      | 'FS:R'
-      | 'FS:P'
-      | 'MV:C2-UA'
-      | 'AS:V1-UA'
-      | 'AS:V2-UA'
-      | 'AS'
-      | 'PB'
-      | 'AI'
-      | 'OR'
-      | 'RN'
-      | 'AF'
-      | 'TT'
-      | 'RP'
-    )[]
-    progression:
-      | [
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number
-        ]
-      /**
-       * Features gained at the exact levels specified.
-       */
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: number
-        }
-      /**
-       * Features gained at the level this feature is gained.
-       */
-      | {'*'?: number}
-    required?:
-      | [
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[]
-        ]
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: string[]
-        }
-    [k: string]: unknown
-  }[]
-]
-/**
- * @minItems 1
- */
-export type FeatProgression = [
-  {
-    name: string
-    /**
-     * Items: - D: Dragonmark
-     * - DG: Dark Gift
-     * - G: General
-     * - O: Origin
-     * - FS: Fighting Style
-     * - FS:P: Fighting Style (Paladin)
-     * - FS:R: Fighting Style (Ranger)
-     * - EB: Epic Boon
-     */
-    category: ('D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB')[]
-    progression:
-      | [
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number
-        ]
-      /**
-       * Feats gained at the exact levels specified.
-       */
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: number
-        }
-      /**
-       * Feats gained at the level this feat is gained.
-       */
-      | {'*'?: number}
-    required?:
-      | [
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[]
-        ]
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: string[]
-        }
-    [k: string]: unknown
-  },
-  ...{
-    name: string
-    /**
-     * Items: - D: Dragonmark
-     * - DG: Dark Gift
-     * - G: General
-     * - O: Origin
-     * - FS: Fighting Style
-     * - FS:P: Fighting Style (Paladin)
-     * - FS:R: Fighting Style (Ranger)
-     * - EB: Epic Boon
-     */
-    category: ('D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB')[]
-    progression:
-      | [
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number
-        ]
-      /**
-       * Feats gained at the exact levels specified.
-       */
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: number
-        }
-      /**
-       * Feats gained at the level this feat is gained.
-       */
-      | {'*'?: number}
-    required?:
-      | [
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[]
-        ]
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: string[]
-        }
-    [k: string]: unknown
-  }[]
-]
-/**
- * @minItems 1
- */
-export type Expertise1 = [
-  {
-    anyProficientSkill?: number
-    athletics?: true
-    acrobatics?: true
-    'sleight of hand'?: true
-    stealth?: true
-    arcana?: true
-    history?: true
-    investigation?: true
-    nature?: true
-    religion?: true
-    'animal handling'?: true
-    insight?: true
-    medicine?: true
-    perception?: true
-    survival?: true
-    deception?: true
-    intimidation?: true
-    performance?: true
-    persuasion?: true
-    anyProficientTool?: number
-    "artisan's tools"?: true
-    "alchemist's supplies"?: true
-    "brewer's supplies"?: true
-    "calligrapher's supplies"?: true
-    "carpenter's tools"?: true
-    "cartographer's tools"?: true
-    "cobbler's tools"?: true
-    "cook's utensils"?: true
-    "glassblower's tools"?: true
-    "jeweler's tools"?: true
-    "leatherworker's tools"?: true
-    "mason's tools"?: true
-    "painter's supplies"?: true
-    "potter's tools"?: true
-    "smith's tools"?: true
-    "tinker's tools"?: true
-    "weaver's tools"?: true
-    "woodcarver's tools"?: true
-    'disguise kit'?: true
-    'forgery kit'?: true
-    'gaming set'?: true
-    'dragonchess set'?: true
-    'dice set'?: true
-    'three-dragon ante set'?: true
-    'playing card set'?: true
-    'herbalism kit'?: true
-    'musical instrument'?: true
-    bagpipes?: true
-    drum?: true
-    dulcimer?: true
-    flute?: true
-    horn?: true
-    lute?: true
-    lyre?: true
-    'pan flute'?: true
-    shawm?: true
-    viol?: true
-    "navigator's tools"?: true
-    "thieves' tools"?: true
-    vehicles?: true
-    'vehicles (air)'?: true
-    'vehicles (land)'?: true
-    'vehicles (water)'?: true
-    'vehicles (space)'?: true
-    "poisoner's kit"?: true
-  },
-  ...{
-    anyProficientSkill?: number
-    athletics?: true
-    acrobatics?: true
-    'sleight of hand'?: true
-    stealth?: true
-    arcana?: true
-    history?: true
-    investigation?: true
-    nature?: true
-    religion?: true
-    'animal handling'?: true
-    insight?: true
-    medicine?: true
-    perception?: true
-    survival?: true
-    deception?: true
-    intimidation?: true
-    performance?: true
-    persuasion?: true
-    anyProficientTool?: number
-    "artisan's tools"?: true
-    "alchemist's supplies"?: true
-    "brewer's supplies"?: true
-    "calligrapher's supplies"?: true
-    "carpenter's tools"?: true
-    "cartographer's tools"?: true
-    "cobbler's tools"?: true
-    "cook's utensils"?: true
-    "glassblower's tools"?: true
-    "jeweler's tools"?: true
-    "leatherworker's tools"?: true
-    "mason's tools"?: true
-    "painter's supplies"?: true
-    "potter's tools"?: true
-    "smith's tools"?: true
-    "tinker's tools"?: true
-    "weaver's tools"?: true
-    "woodcarver's tools"?: true
-    'disguise kit'?: true
-    'forgery kit'?: true
-    'gaming set'?: true
-    'dragonchess set'?: true
-    'dice set'?: true
-    'three-dragon ante set'?: true
-    'playing card set'?: true
-    'herbalism kit'?: true
-    'musical instrument'?: true
-    bagpipes?: true
-    drum?: true
-    dulcimer?: true
-    flute?: true
-    horn?: true
-    lute?: true
-    lyre?: true
-    'pan flute'?: true
-    shawm?: true
-    viol?: true
-    "navigator's tools"?: true
-    "thieves' tools"?: true
-    vehicles?: true
-    'vehicles (air)'?: true
-    'vehicles (land)'?: true
-    'vehicles (water)'?: true
-    'vehicles (space)'?: true
-    "poisoner's kit"?: true
-  }[]
-]
-/**
- * @minItems 1
- */
-export type DamageResistArrayPlayer = [
-  (
-    | (
-        | 'acid'
-        | 'bludgeoning'
-        | 'cold'
-        | 'fire'
-        | 'force'
-        | 'lightning'
-        | 'necrotic'
-        | 'piercing'
-        | 'poison'
-        | 'psychic'
-        | 'radiant'
-        | 'slashing'
-        | 'thunder'
-      )
-    | {choose?: {from: DamageResistArrayPlayer; count?: number}}
-  ),
-  ...(
-    | (
-        | 'acid'
-        | 'bludgeoning'
-        | 'cold'
-        | 'fire'
-        | 'force'
-        | 'lightning'
-        | 'necrotic'
-        | 'piercing'
-        | 'poison'
-        | 'psychic'
-        | 'radiant'
-        | 'slashing'
-        | 'thunder'
-      )
-    | {choose?: {from: DamageResistArrayPlayer; count?: number}}
-  )[]
-]
-export type DamageImmunityArrayPlayer = (
-  | 'acid'
-  | 'bludgeoning'
-  | 'cold'
-  | 'fire'
-  | 'force'
-  | 'lightning'
-  | 'necrotic'
-  | 'piercing'
-  | 'poison'
-  | 'psychic'
-  | 'radiant'
-  | 'slashing'
-  | 'thunder'
-  | {choose?: {from: DamageImmunityArrayPlayer; count?: number}}
-)[]
-/**
- * @minItems 1
- */
-export type DamageVulnerabilityArrayPlayer = [
-  (
-    | (
-        | 'acid'
-        | 'bludgeoning'
-        | 'cold'
-        | 'fire'
-        | 'force'
-        | 'lightning'
-        | 'necrotic'
-        | 'piercing'
-        | 'poison'
-        | 'psychic'
-        | 'radiant'
-        | 'slashing'
-        | 'thunder'
-      )
-    | {choose?: {from: DamageVulnerabilityArrayPlayer; count?: number}}
-  ),
-  ...(
-    | (
-        | 'acid'
-        | 'bludgeoning'
-        | 'cold'
-        | 'fire'
-        | 'force'
-        | 'lightning'
-        | 'necrotic'
-        | 'piercing'
-        | 'poison'
-        | 'psychic'
-        | 'radiant'
-        | 'slashing'
-        | 'thunder'
-      )
-    | {choose?: {from: DamageVulnerabilityArrayPlayer; count?: number}}
-  )[]
-]
-/**
- * @minItems 1
- */
-export type ConditionImmunityArrayPlayer = [
-  (
-    | (
-        | 'blinded'
-        | 'charmed'
-        | 'deafened'
-        | 'exhaustion'
-        | 'frightened'
-        | 'grappled'
-        | 'incapacitated'
-        | 'invisible'
-        | 'paralyzed'
-        | 'petrified'
-        | 'poisoned'
-        | 'prone'
-        | 'restrained'
-        | 'stunned'
-        | 'unconscious'
-        | 'disease'
-      )
-    | {choose?: {from: ConditionImmunityArrayPlayer; count?: number}}
-  ),
-  ...(
-    | (
-        | 'blinded'
-        | 'charmed'
-        | 'deafened'
-        | 'exhaustion'
-        | 'frightened'
-        | 'grappled'
-        | 'incapacitated'
-        | 'invisible'
-        | 'paralyzed'
-        | 'petrified'
-        | 'poisoned'
-        | 'prone'
-        | 'restrained'
-        | 'stunned'
-        | 'unconscious'
-        | 'disease'
-      )
-    | {choose?: {from: ConditionImmunityArrayPlayer; count?: number}}
-  )[]
-]
-export type SensesArray = {[k: string]: number}[]
-/**
- * @minItems 1
- */
-export type _TrapTrigger = [Entry, ...Entry[]]
-/**
- * @minItems 1
- */
-export type _TrapHazardRating = [
-  (
-    | {level?: _TrapLevel; threat: 'nuisance' | 'setback' | 'moderate' | 'dangerous' | 'deadly'}
-    | {tier?: number; threat: 'nuisance' | 'setback' | 'moderate' | 'dangerous' | 'deadly'}
-  ),
-  ...(
-    | {level?: _TrapLevel; threat: 'nuisance' | 'setback' | 'moderate' | 'dangerous' | 'deadly'}
-    | {tier?: number; threat: 'nuisance' | 'setback' | 'moderate' | 'dangerous' | 'deadly'}
-  )[]
-]
-/**
- * Note that a vehicle's "primary" terrain should be listed first.
- */
-export type VehicleTerrain = ('land' | 'sea' | 'air' | 'space')[]
-export type EntryStatblock =
-  | {
-      name: string
-      type: 'statblock'
-      source?: string
-      page?: string | number
-      data?: _EntryDataData
-      id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
-      displayName?: string
-      hash?: string
-      style?: _EntryDataStyle
-      slotSize?: _EntryStatblockSlotSize
-      collapsed?: true
-      tag:
-        | 'action'
-        | 'background'
-        | 'boon'
-        | 'charoption'
-        | 'class'
-        | 'classFeature'
-        | 'condition'
-        | 'creature'
-        | 'crochet'
-        | 'cult'
-        | 'deck'
-        | 'disease'
-        | 'facility'
-        | 'feat'
-        | 'hazard'
-        | 'item'
-        | 'itemMastery'
-        | 'language'
-        | 'legroup'
-        | 'object'
-        | 'optfeature'
-        | 'psionic'
-        | 'race'
-        | 'recipe'
-        | 'reward'
-        | 'sense'
-        | 'skill'
-        | 'spell'
-        | 'status'
-        | 'subclassFeature'
-        | 'table'
-        | 'trap'
-        | 'variantrule'
-        | 'vehicle'
-        | 'vehupgrade'
-    }
-  | {
-      name: string
-      type: 'statblock'
-      source?: string
-      page?: string | number
-      data?: _EntryDataData
-      id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
-      displayName?: string
-      hash?: string
-      style?: _EntryDataStyle
-      slotSize?: _EntryStatblockSlotSize
-      collapsed?: true
-      tag: 'deity'
-      pantheon?: string
-    }
-  | {
-      name: string
-      type: 'statblock'
-      source?: string
-      page?: string | number
-      data?: _EntryDataData
-      id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
-      displayName?: string
-      hash?: string
-      style?: _EntryDataStyle
-      slotSize?: _EntryStatblockSlotSize
-      collapsed?: true
-      tag: 'card'
-      set?: string
-    }
-  | {
-      name?: string
-      type: 'statblock'
-      source?: string
-      page?: string | number
-      data?: _EntryDataData
-      id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
-      displayName?: string
-      hash?: string
-      style?: _EntryDataStyle
-      slotSize?: _EntryStatblockSlotSize
-      collapsed?: true
-      tag: 'itemProperty'
-      abbreviation: string
-    }
-  | {
-      name: string
-      type: 'statblock'
-      source: string
-      page?: string | number
-      data?: _EntryDataData
-      id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
-      displayName?: string
-      hash?: string
-      style?: _EntryDataStyle
-      slotSize?: _EntryStatblockSlotSize
-      collapsed?: true
-      tag: 'subclass' | 'subclassFluff'
-      shortName: string
-      className: string
-      classSource: string
-    }
-  | {
-      name: string
-      type: 'statblock'
-      source: string
-      page?: string | number
-      data?: _EntryDataData
-      id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
-      displayName?: string
-      hash?: string
-      style?: _EntryDataStyle
-      slotSize?: _EntryStatblockSlotSize
-      collapsed?: true
-      prop:
-        | 'backgroundFluff'
-        | 'classFluff'
-        | 'crochetPatternFluff'
-        | 'itemFluff'
-        | 'monsterFluff'
-        | 'raceFluff'
-        | 'recipeFluff'
-        | 'spellFluff'
-      [k: string]: unknown
-    }
-  | {
-      name: string
-      type: 'statblock'
-      source: string
-      page?: string | number
-      data?: _EntryDataData
-      id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
-      displayName?: string
-      hash?: string
-      style?: _EntryDataStyle
-      slotSize?: _EntryStatblockSlotSize
-      collapsed?: true
-      prop: 'subclass'
-      shortName: string
-      className: string
-      classSource: string
-    }
-  | {
-      name: string
-      type: 'statblock'
-      source: string
-      page?: string | number
-      data?: _EntryDataData
-      id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
-      displayName?: string
-      hash?: string
-      style?: _EntryDataStyle
-      slotSize?: _EntryStatblockSlotSize
-      collapsed?: true
-      prop: 'subclassFluff'
-      shortName: string
-      className: string
-      classSource: string
-    }
-export type _EntryStatblockSlotSize = '120' | '200' | '360' | '600' | '800' | '1000'
-export type EntryWrapped =
-  | {
-      name?: string
-      type: 'wrapper'
-      source?: string
-      page?: string | number
-      data?: _EntryDataData
-      id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
-      wrapped: Entry
-    }
-  | {
-      name?: string
-      type: 'wrapper'
-      source?: string
-      page?: string | number
-      data?: _EntryDataData
-      id?: string
-      srd?: boolean | string
-      srd52?: boolean | string
-      basicRules?: true
-      basicRules2024?: true
-      /**
-       * @minItems 1
-       */
-      wrappeds: [Entry, ...Entry[]]
-    }
-/**
- * @minItems 1
- */
-export type AdditionalFeatsArray1 = [
-  {
-    any?: number
-    anyFromCategory?: {
-      /**
-       * @minItems 1
-       */
-      category: [DataFeatCategory, ...DataFeatCategory[]]
-      count?: number
-    }
-    /**
-     * This interface was referenced via the `patternProperty` "^[^|]+\|.+$".
-     */
-    [k: string]:
-      | true
-      | number
-      | {
-          /**
-           * @minItems 1
-           */
-          category: [DataFeatCategory, ...DataFeatCategory[]]
-          count?: number
-        }
-      | undefined
-  },
-  ...{
-    any?: number
-    anyFromCategory?: {
-      /**
-       * @minItems 1
-       */
-      category: [DataFeatCategory, ...DataFeatCategory[]]
-      count?: number
-    }
-    /**
-     * This interface was referenced via the `patternProperty` "^[^|]+\|.+$".
-     */
-    [k: string]:
-      | true
-      | number
-      | {
-          /**
-           * @minItems 1
-           */
-          category: [DataFeatCategory, ...DataFeatCategory[]]
-          count?: number
-        }
-      | undefined
-  }[]
-]
-/**
- * - D: Dragonmark
- * - DG: Dark Gift
- * - G: General
- * - O: Origin
- * - FS: Fighting Style
- * - FS:P: Fighting Style (Paladin)
- * - FS:R: Fighting Style (Ranger)
- * - EB: Epic Boon
- */
-export type DataFeatCategory = 'D' | 'DG' | 'G' | 'O' | 'FS' | 'FS:P' | 'FS:R' | 'EB'
-export type ProficiencyTag =
-  'Skill Proficiency' | 'Armor Proficiency' | 'Weapon Proficiency' | 'Tool Proficiency' | 'Language Proficiency'
-export type TraitTagCharacter =
-  | 'Skill Proficiency'
-  | 'Armor Proficiency'
-  | 'Weapon Proficiency'
-  | 'Tool Proficiency'
-  | 'Language Proficiency'
-  | 'Amphibious'
-  | 'Improved Resting'
-  | 'Magic Resistance'
-  | 'Natural Armor'
-  | 'Natural Weapon'
-  | 'Powerful Build'
-  | 'Skill Bonus Dice'
-  | 'Sunlight Sensitivity'
-  | 'Speed'
-  | 'Tool Bonus Dice'
-  | 'Damage Resistance'
-  | 'Damage Immunity'
-  | 'Condition Immunity'
-export type _SpeedVal = {number: number; condition: string} | number | true
-export type _SpeedMode = 'walk' | 'burrow' | 'climb' | 'fly' | 'swim'
-export type Speed =
-  | {
-      walk?: _SpeedVal
-      burrow?: _SpeedVal
-      climb?: _SpeedVal
-      fly?: _SpeedVal
-      canHover?: true
-      swim?: _SpeedVal
-      choose?: {
-        /**
-         * @minItems 2
-         */
-        from: [_SpeedMode, _SpeedMode, ..._SpeedMode[]]
-        amount: number
-        note?: string
-      }
-      alternate?: {
-        walk?: _SpeedVal[]
-        burrow?: _SpeedVal[]
-        climb?: _SpeedVal[]
-        fly?: _SpeedVal[]
-        swim?: _SpeedVal[]
-        [k: string]: unknown
-      }
-      /**
-       * @minItems 1
-       */
-      hidden?: [_SpeedMode, ..._SpeedMode[]]
-    }
-  | number
-  | 'Varies'
-export type Rarity = 'rare' | 'uncommon' | 'very rare' | 'legendary' | 'artifact' | 'common'
-/**
- * @minItems 1
- */
-export type Prerequisite1 = [
-  {
-    level?:
-      | {
-          level: number
-          class?: {
-            name: string
-            source?: string
-            /**
-             * Governs whether or not the class name is visible in the list display/prerequisite line. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations. This functions as a combination of "visibleStats" and "visibleList".
-             */
-            visible?: true
-            /**
-             * Governs whether or not the class name is visible in the prerequisite line.
-             */
-            visibleStats?: true
-            /**
-             * Governs whether or not the class name is visible in the list display. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations.
-             */
-            visibleList?: true
-          }
-          subclass?: {
-            name: string
-            source?: string
-            /**
-             * Governs whether or not the class name is visible in the list display/prerequisite line. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations. This functions as a combination of "visibleStats" and "visibleList".
-             */
-            visible?: true
-            /**
-             * Governs whether or not the class name is visible in the prerequisite line.
-             */
-            visibleStats?: true
-            /**
-             * Governs whether or not the class name is visible in the list display. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations.
-             */
-            visibleList?: true
-          }
-        }
-      | number
-    pact?: 'Chain' | 'Tome' | 'Blade' | 'Talisman'
-    patron?: 'The Archfey' | 'The Fiend' | 'The Great Old One' | 'The Hexblade' | 'The Raven Queen' | 'The Seeker'
-    /**
-     * @minItems 1
-     */
-    spell?: [
-      (
-        | string
-        | {
-            /**
-             * A range prerequisite spells, formatted similarly to the options in a {@filter ...} tag.
-             *
-             * For example: "level=0|class=Wizard"
-             */
-            choose: string
-            entry: string
-            /**
-             * Used in short/list displays
-             */
-            entrySummary?: string
-          }
-      ),
-      ...(
-        | string
-        | {
-            /**
-             * A range prerequisite spells, formatted similarly to the options in a {@filter ...} tag.
-             *
-             * For example: "level=0|class=Wizard"
-             */
-            choose: string
-            entry: string
-            /**
-             * Used in short/list displays
-             */
-            entrySummary?: string
-          }
-      )[]
-    ]
-    /**
-     * @minItems 1
-     */
-    feat?: [string, ...string[]]
-    /**
-     * @minItems 1
-     */
-    featCategory?: [
-      DataFeatCategory | {category: DataFeatCategory; count: number},
-      ...(DataFeatCategory | {category: DataFeatCategory; count: number})[]
-    ]
-    /**
-     * @minItems 1
-     */
-    exclusiveFeatCategory?: [DataFeatCategory, ...DataFeatCategory[]]
-    /**
-     * @minItems 1
-     */
-    optionalfeature?: [string, ...string[]]
-    /**
-     * @minItems 1
-     */
-    feature?: [string, ...string[]]
-    item?: string[]
-    /**
-     * @minItems 1
-     *
-     * Items: - $|DMG: Treasure
-     * - $A|DMG: Treasure (Art Object)
-     * - $A|XDMG: Treasure (Art Object)
-     * - $C: Treasure (Coinage)
-     * - $C|XPHB: Treasure (Coinage)
-     * - $G|DMG: Treasure (Gemstone)
-     * - $G|XDMG: Treasure (Gemstone)
-     * - A: Ammunition
-     * - A|XPHB: Ammunition
-     * - AF|DMG: Ammunition (futuristic)
-     * - AF|XDMG: Ammunition (futuristic)
-     * - AIR|DMG: Vehicle (air)
-     * - AIR|XPHB: Vehicle (air)
-     * - AT: Artisan Tool
-     * - AT|XPHB: Artisan Tool
-     * - EXP|DMG: Explosive
-     * - EXP|XDMG: Explosive
-     * - FD: Food and Drink
-     * - FD|XPHB: Food and Drink
-     * - G: Adventuring Gear
-     * - G|XPHB: Adventuring Gear
-     * - GS: Gaming Set
-     * - GS|XPHB: Gaming Set
-     * - GV|DMG: Generic Variant
-     * - GV|XDMG: Generic Variant
-     * - HA: Heavy Armor
-     * - HA|XPHB: Heavy Armor
-     * - INS: Instrument
-     * - INS|XPHB: Instrument
-     * - LA: Light Armor
-     * - LA|XPHB: Light Armor
-     * - M: Melee Weapon
-     * - M|XPHB: Melee Weapon
-     * - MA: Medium Armor
-     * - MA|XPHB: Medium Armor
-     * - MNT: Mount
-     * - MNT|XPHB: Mount
-     * - OTH: Other
-     * - OTH|XPHB: Other
-     * - P: Potion
-     * - P|XPHB: Potion
-     * - R: Ranged Weapon
-     * - R|XPHB: Ranged Weapon
-     * - RD|DMG: Rod
-     * - RD|XDMG: Rod
-     * - RG|DMG: Ring
-     * - RG|XDMG: Ring
-     * - S: Shield
-     * - S|XPHB: Shield
-     * - SC|DMG: Scroll
-     * - SC|XPHB: Scroll
-     * - SCF: Spellcasting Focus
-     * - SCF|XPHB: Spellcasting Focus
-     * - SHP: Vehicle (water)
-     * - SHP|XPHB: Vehicle (water)
-     * - SPC|AAG: Vehicle (space)
-     * - T: Tool
-     * - T|XPHB: Tool
-     * - TAH: Tack and Harness
-     * - TAH|XPHB: Tack and Harness
-     * - TB|XDMG: Trade Bar
-     * - TG: Trade Good
-     * - TG|XPHB: Trade Good
-     * - VEH: Vehicle (land)
-     * - VEH|XPHB: Vehicle (land)
-     * - WD|DMG: Wand
-     * - WD|XDMG: Wand
-     */
-    itemType?: [
-      (
-        | '$|DMG'
-        | '$A|DMG'
-        | '$A|XDMG'
-        | '$C'
-        | '$C|XPHB'
-        | '$G|DMG'
-        | '$G|XDMG'
-        | 'A'
-        | 'A|XPHB'
-        | 'AF|DMG'
-        | 'AF|XDMG'
-        | 'AIR|DMG'
-        | 'AIR|XPHB'
-        | 'AT'
-        | 'AT|XPHB'
-        | 'EXP|DMG'
-        | 'EXP|XDMG'
-        | 'FD'
-        | 'FD|XPHB'
-        | 'G'
-        | 'G|XPHB'
-        | 'GS'
-        | 'GS|XPHB'
-        | 'GV|DMG'
-        | 'GV|XDMG'
-        | 'HA'
-        | 'HA|XPHB'
-        | 'INS'
-        | 'INS|XPHB'
-        | 'LA'
-        | 'LA|XPHB'
-        | 'M'
-        | 'M|XPHB'
-        | 'MA'
-        | 'MA|XPHB'
-        | 'MNT'
-        | 'MNT|XPHB'
-        | 'OTH'
-        | 'OTH|XPHB'
-        | 'P'
-        | 'P|XPHB'
-        | 'R'
-        | 'R|XPHB'
-        | 'RD|DMG'
-        | 'RD|XDMG'
-        | 'RG|DMG'
-        | 'RG|XDMG'
-        | 'S'
-        | 'S|XPHB'
-        | 'SC|DMG'
-        | 'SC|XPHB'
-        | 'SCF'
-        | 'SCF|XPHB'
-        | 'SHP'
-        | 'SHP|XPHB'
-        | 'SPC|AAG'
-        | 'T'
-        | 'T|XPHB'
-        | 'TAH'
-        | 'TAH|XPHB'
-        | 'TB|XDMG'
-        | 'TG'
-        | 'TG|XDMG'
-        | 'VEH'
-        | 'VEH|XPHB'
-        | 'WD|DMG'
-        | 'WD|XDMG'
-      ),
-      ...(
-        | '$|DMG'
-        | '$A|DMG'
-        | '$A|XDMG'
-        | '$C'
-        | '$C|XPHB'
-        | '$G|DMG'
-        | '$G|XDMG'
-        | 'A'
-        | 'A|XPHB'
-        | 'AF|DMG'
-        | 'AF|XDMG'
-        | 'AIR|DMG'
-        | 'AIR|XPHB'
-        | 'AT'
-        | 'AT|XPHB'
-        | 'EXP|DMG'
-        | 'EXP|XDMG'
-        | 'FD'
-        | 'FD|XPHB'
-        | 'G'
-        | 'G|XPHB'
-        | 'GS'
-        | 'GS|XPHB'
-        | 'GV|DMG'
-        | 'GV|XDMG'
-        | 'HA'
-        | 'HA|XPHB'
-        | 'INS'
-        | 'INS|XPHB'
-        | 'LA'
-        | 'LA|XPHB'
-        | 'M'
-        | 'M|XPHB'
-        | 'MA'
-        | 'MA|XPHB'
-        | 'MNT'
-        | 'MNT|XPHB'
-        | 'OTH'
-        | 'OTH|XPHB'
-        | 'P'
-        | 'P|XPHB'
-        | 'R'
-        | 'R|XPHB'
-        | 'RD|DMG'
-        | 'RD|XDMG'
-        | 'RG|DMG'
-        | 'RG|XDMG'
-        | 'S'
-        | 'S|XPHB'
-        | 'SC|DMG'
-        | 'SC|XPHB'
-        | 'SCF'
-        | 'SCF|XPHB'
-        | 'SHP'
-        | 'SHP|XPHB'
-        | 'SPC|AAG'
-        | 'T'
-        | 'T|XPHB'
-        | 'TAH'
-        | 'TAH|XPHB'
-        | 'TB|XDMG'
-        | 'TG'
-        | 'TG|XDMG'
-        | 'VEH'
-        | 'VEH|XPHB'
-        | 'WD|DMG'
-        | 'WD|XDMG'
-      )[]
-    ]
-    itemProperty?: ItemPropertyArray | null
-    /**
-     * A free text prerequisite
-     */
-    other?: string
-    /**
-     * A free text prerequisite, with a shortened form for list display.
-     */
-    otherSummary?: {
-      entry: string
-      /**
-       * Used in short/list displays
-       */
-      entrySummary: string
-      [k: string]: unknown
-    }
-    /**
-     * @minItems 1
-     */
-    race?: [
-      {
-        name: string
-        /**
-         * Optional long-form name to be used in the rendered entity.
-         */
-        displayEntry?: string
-        subrace?: string
-      },
-      ...{
-        name: string
-        /**
-         * Optional long-form name to be used in the rendered entity.
-         */
-        displayEntry?: string
-        subrace?: string
-      }[]
-    ]
-    background?: {
-      name: string
-      /**
-       * Optional long-form name to be used in the rendered entity.
-       */
-      displayEntry?: string
-    }[]
-    /**
-     * @minItems 1
-     */
-    ability?: [
-      {str?: number; dex?: number; con?: number; int?: number; wis?: number; cha?: number},
-      ...{str?: number; dex?: number; con?: number; int?: number; wis?: number; cha?: number}[]
-    ]
-    spellcasting?: true
-    /**
-     * Renders with the updated text found in UA2020: Feats
-     */
-    spellcasting2020?: true
-    /**
-     * A more restrictive spellcasting variant; specifically "Spellcasting Feature"
-     */
-    spellcastingFeature?: true
-    /**
-     * A more restrictive spellcasting variant; specifically "Spellcasting feature from a class that prepares spells"
-     */
-    spellcastingPrepared?: true
-    psionics?: true
-    spellcastingFocus?:
-      | true
-      | [
-          'arcane' | 'druid' | 'holy' | 'tool' | 'artisansTool',
-          ...('arcane' | 'druid' | 'holy' | 'tool' | 'artisansTool')[]
-        ]
-    /**
-     * @minItems 1
-     */
-    proficiency?: [
-      {
-        armor?: 'light' | 'medium' | 'heavy' | 'shield'
-        /**
-         * Any <simple|martial> weapon.
-         */
-        weapon?: 'simple' | 'martial'
-        /**
-         * All <simple|martial> weapons.
-         */
-        weaponGroup?: 'simple' | 'martial'
-        skill?: true | [SkillNameLower, ...SkillNameLower[]]
-        tool?: true | [ToolNameLower, ...ToolNameLower[]]
-      },
-      ...{
-        armor?: 'light' | 'medium' | 'heavy' | 'shield'
-        /**
-         * Any <simple|martial> weapon.
-         */
-        weapon?: 'simple' | 'martial'
-        /**
-         * All <simple|martial> weapons.
-         */
-        weaponGroup?: 'simple' | 'martial'
-        skill?: true | [SkillNameLower, ...SkillNameLower[]]
-        tool?: true | [ToolNameLower, ...ToolNameLower[]]
-      }[]
-    ]
-    /**
-     * @minItems 1
-     */
-    expertise?: [{skill?: true}, ...{skill?: true}[]]
-    /**
-     * @minItems 1
-     *
-     * Items: - L: Lawful
-     * - N: Neutral
-     * - NX: Neutral (law/chaos axis)
-     * - NY: Neutral (good/evil axis)
-     * - C: Chaotic
-     * - G: Good
-     * - E: Evil
-     * - U: Unaligned
-     * - A: Any
-     */
-    alignment?: [
-      'L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A',
-      ...('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-    ]
-    /**
-     * @minItems 1
-     */
-    campaign?: [
-      'Dragonlance' | 'Planescape' | 'Eberron' | 'Ravenloft' | 'World of Warcraft',
-      ...('Dragonlance' | 'Planescape' | 'Eberron' | 'Ravenloft' | 'World of Warcraft')[]
-    ]
-    /**
-     * @minItems 1
-     */
-    culture?: [string, ...string[]]
-    /**
-     * @minItems 1
-     */
-    membership?: [
-      (
-        | 'Bejeweled Conclave'
-        | 'Bringers of Cosmic Dawn'
-        | 'Covenant of the Grave'
-        | 'Crucible Keepers'
-        | 'Cult of the Dragon'
-        | 'Emerald Enclave'
-        | 'Harpers'
-        | 'Horizon Weavers'
-        | "Lords' Alliance"
-        | 'Ninth Quill'
-        | 'Order of the Gauntlet'
-        | 'Phantasmic Circus'
-        | 'Purple Dragon Knights'
-        | 'Red Wizards'
-        | 'Seers of Sea and Sky'
-        | 'Sheltering Hands'
-        | 'Zhentarim'
-      ),
-      ...(
-        | 'Bejeweled Conclave'
-        | 'Bringers of Cosmic Dawn'
-        | 'Covenant of the Grave'
-        | 'Crucible Keepers'
-        | 'Cult of the Dragon'
-        | 'Emerald Enclave'
-        | 'Harpers'
-        | 'Horizon Weavers'
-        | "Lords' Alliance"
-        | 'Ninth Quill'
-        | 'Order of the Gauntlet'
-        | 'Phantasmic Circus'
-        | 'Purple Dragon Knights'
-        | 'Red Wizards'
-        | 'Seers of Sea and Sky'
-        | 'Sheltering Hands'
-        | 'Zhentarim'
-      )[]
-    ]
-    /**
-     * @minItems 1
-     */
-    group?: ['expert' | 'mage' | 'priest' | 'warrior', ...('expert' | 'mage' | 'priest' | 'warrior')[]]
-    /**
-     * An additional note that accompanies the proficiencies, but is not part of them.
-     */
-    note?: string
-  },
-  ...{
-    level?:
-      | {
-          level: number
-          class?: {
-            name: string
-            source?: string
-            /**
-             * Governs whether or not the class name is visible in the list display/prerequisite line. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations. This functions as a combination of "visibleStats" and "visibleList".
-             */
-            visible?: true
-            /**
-             * Governs whether or not the class name is visible in the prerequisite line.
-             */
-            visibleStats?: true
-            /**
-             * Governs whether or not the class name is visible in the list display. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations.
-             */
-            visibleList?: true
-          }
-          subclass?: {
-            name: string
-            source?: string
-            /**
-             * Governs whether or not the class name is visible in the list display/prerequisite line. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations. This functions as a combination of "visibleStats" and "visibleList".
-             */
-            visible?: true
-            /**
-             * Governs whether or not the class name is visible in the prerequisite line.
-             */
-            visibleStats?: true
-            /**
-             * Governs whether or not the class name is visible in the list display. *Not* recommended for features which implicitly carry a class restriction, such as Eldritch Invocations.
-             */
-            visibleList?: true
-          }
-        }
-      | number
-    pact?: 'Chain' | 'Tome' | 'Blade' | 'Talisman'
-    patron?: 'The Archfey' | 'The Fiend' | 'The Great Old One' | 'The Hexblade' | 'The Raven Queen' | 'The Seeker'
-    /**
-     * @minItems 1
-     */
-    spell?: [
-      (
-        | string
-        | {
-            /**
-             * A range prerequisite spells, formatted similarly to the options in a {@filter ...} tag.
-             *
-             * For example: "level=0|class=Wizard"
-             */
-            choose: string
-            entry: string
-            /**
-             * Used in short/list displays
-             */
-            entrySummary?: string
-          }
-      ),
-      ...(
-        | string
-        | {
-            /**
-             * A range prerequisite spells, formatted similarly to the options in a {@filter ...} tag.
-             *
-             * For example: "level=0|class=Wizard"
-             */
-            choose: string
-            entry: string
-            /**
-             * Used in short/list displays
-             */
-            entrySummary?: string
-          }
-      )[]
-    ]
-    /**
-     * @minItems 1
-     */
-    feat?: [string, ...string[]]
-    /**
-     * @minItems 1
-     */
-    featCategory?: [
-      DataFeatCategory | {category: DataFeatCategory; count: number},
-      ...(DataFeatCategory | {category: DataFeatCategory; count: number})[]
-    ]
-    /**
-     * @minItems 1
-     */
-    exclusiveFeatCategory?: [DataFeatCategory, ...DataFeatCategory[]]
-    /**
-     * @minItems 1
-     */
-    optionalfeature?: [string, ...string[]]
-    /**
-     * @minItems 1
-     */
-    feature?: [string, ...string[]]
-    item?: string[]
-    /**
-     * @minItems 1
-     *
-     * Items: - $|DMG: Treasure
-     * - $A|DMG: Treasure (Art Object)
-     * - $A|XDMG: Treasure (Art Object)
-     * - $C: Treasure (Coinage)
-     * - $C|XPHB: Treasure (Coinage)
-     * - $G|DMG: Treasure (Gemstone)
-     * - $G|XDMG: Treasure (Gemstone)
-     * - A: Ammunition
-     * - A|XPHB: Ammunition
-     * - AF|DMG: Ammunition (futuristic)
-     * - AF|XDMG: Ammunition (futuristic)
-     * - AIR|DMG: Vehicle (air)
-     * - AIR|XPHB: Vehicle (air)
-     * - AT: Artisan Tool
-     * - AT|XPHB: Artisan Tool
-     * - EXP|DMG: Explosive
-     * - EXP|XDMG: Explosive
-     * - FD: Food and Drink
-     * - FD|XPHB: Food and Drink
-     * - G: Adventuring Gear
-     * - G|XPHB: Adventuring Gear
-     * - GS: Gaming Set
-     * - GS|XPHB: Gaming Set
-     * - GV|DMG: Generic Variant
-     * - GV|XDMG: Generic Variant
-     * - HA: Heavy Armor
-     * - HA|XPHB: Heavy Armor
-     * - INS: Instrument
-     * - INS|XPHB: Instrument
-     * - LA: Light Armor
-     * - LA|XPHB: Light Armor
-     * - M: Melee Weapon
-     * - M|XPHB: Melee Weapon
-     * - MA: Medium Armor
-     * - MA|XPHB: Medium Armor
-     * - MNT: Mount
-     * - MNT|XPHB: Mount
-     * - OTH: Other
-     * - OTH|XPHB: Other
-     * - P: Potion
-     * - P|XPHB: Potion
-     * - R: Ranged Weapon
-     * - R|XPHB: Ranged Weapon
-     * - RD|DMG: Rod
-     * - RD|XDMG: Rod
-     * - RG|DMG: Ring
-     * - RG|XDMG: Ring
-     * - S: Shield
-     * - S|XPHB: Shield
-     * - SC|DMG: Scroll
-     * - SC|XPHB: Scroll
-     * - SCF: Spellcasting Focus
-     * - SCF|XPHB: Spellcasting Focus
-     * - SHP: Vehicle (water)
-     * - SHP|XPHB: Vehicle (water)
-     * - SPC|AAG: Vehicle (space)
-     * - T: Tool
-     * - T|XPHB: Tool
-     * - TAH: Tack and Harness
-     * - TAH|XPHB: Tack and Harness
-     * - TB|XDMG: Trade Bar
-     * - TG: Trade Good
-     * - TG|XPHB: Trade Good
-     * - VEH: Vehicle (land)
-     * - VEH|XPHB: Vehicle (land)
-     * - WD|DMG: Wand
-     * - WD|XDMG: Wand
-     */
-    itemType?: [
-      (
-        | '$|DMG'
-        | '$A|DMG'
-        | '$A|XDMG'
-        | '$C'
-        | '$C|XPHB'
-        | '$G|DMG'
-        | '$G|XDMG'
-        | 'A'
-        | 'A|XPHB'
-        | 'AF|DMG'
-        | 'AF|XDMG'
-        | 'AIR|DMG'
-        | 'AIR|XPHB'
-        | 'AT'
-        | 'AT|XPHB'
-        | 'EXP|DMG'
-        | 'EXP|XDMG'
-        | 'FD'
-        | 'FD|XPHB'
-        | 'G'
-        | 'G|XPHB'
-        | 'GS'
-        | 'GS|XPHB'
-        | 'GV|DMG'
-        | 'GV|XDMG'
-        | 'HA'
-        | 'HA|XPHB'
-        | 'INS'
-        | 'INS|XPHB'
-        | 'LA'
-        | 'LA|XPHB'
-        | 'M'
-        | 'M|XPHB'
-        | 'MA'
-        | 'MA|XPHB'
-        | 'MNT'
-        | 'MNT|XPHB'
-        | 'OTH'
-        | 'OTH|XPHB'
-        | 'P'
-        | 'P|XPHB'
-        | 'R'
-        | 'R|XPHB'
-        | 'RD|DMG'
-        | 'RD|XDMG'
-        | 'RG|DMG'
-        | 'RG|XDMG'
-        | 'S'
-        | 'S|XPHB'
-        | 'SC|DMG'
-        | 'SC|XPHB'
-        | 'SCF'
-        | 'SCF|XPHB'
-        | 'SHP'
-        | 'SHP|XPHB'
-        | 'SPC|AAG'
-        | 'T'
-        | 'T|XPHB'
-        | 'TAH'
-        | 'TAH|XPHB'
-        | 'TB|XDMG'
-        | 'TG'
-        | 'TG|XDMG'
-        | 'VEH'
-        | 'VEH|XPHB'
-        | 'WD|DMG'
-        | 'WD|XDMG'
-      ),
-      ...(
-        | '$|DMG'
-        | '$A|DMG'
-        | '$A|XDMG'
-        | '$C'
-        | '$C|XPHB'
-        | '$G|DMG'
-        | '$G|XDMG'
-        | 'A'
-        | 'A|XPHB'
-        | 'AF|DMG'
-        | 'AF|XDMG'
-        | 'AIR|DMG'
-        | 'AIR|XPHB'
-        | 'AT'
-        | 'AT|XPHB'
-        | 'EXP|DMG'
-        | 'EXP|XDMG'
-        | 'FD'
-        | 'FD|XPHB'
-        | 'G'
-        | 'G|XPHB'
-        | 'GS'
-        | 'GS|XPHB'
-        | 'GV|DMG'
-        | 'GV|XDMG'
-        | 'HA'
-        | 'HA|XPHB'
-        | 'INS'
-        | 'INS|XPHB'
-        | 'LA'
-        | 'LA|XPHB'
-        | 'M'
-        | 'M|XPHB'
-        | 'MA'
-        | 'MA|XPHB'
-        | 'MNT'
-        | 'MNT|XPHB'
-        | 'OTH'
-        | 'OTH|XPHB'
-        | 'P'
-        | 'P|XPHB'
-        | 'R'
-        | 'R|XPHB'
-        | 'RD|DMG'
-        | 'RD|XDMG'
-        | 'RG|DMG'
-        | 'RG|XDMG'
-        | 'S'
-        | 'S|XPHB'
-        | 'SC|DMG'
-        | 'SC|XPHB'
-        | 'SCF'
-        | 'SCF|XPHB'
-        | 'SHP'
-        | 'SHP|XPHB'
-        | 'SPC|AAG'
-        | 'T'
-        | 'T|XPHB'
-        | 'TAH'
-        | 'TAH|XPHB'
-        | 'TB|XDMG'
-        | 'TG'
-        | 'TG|XDMG'
-        | 'VEH'
-        | 'VEH|XPHB'
-        | 'WD|DMG'
-        | 'WD|XDMG'
-      )[]
-    ]
-    itemProperty?: ItemPropertyArray | null
-    /**
-     * A free text prerequisite
-     */
-    other?: string
-    /**
-     * A free text prerequisite, with a shortened form for list display.
-     */
-    otherSummary?: {
-      entry: string
-      /**
-       * Used in short/list displays
-       */
-      entrySummary: string
-      [k: string]: unknown
-    }
-    /**
-     * @minItems 1
-     */
-    race?: [
-      {
-        name: string
-        /**
-         * Optional long-form name to be used in the rendered entity.
-         */
-        displayEntry?: string
-        subrace?: string
-      },
-      ...{
-        name: string
-        /**
-         * Optional long-form name to be used in the rendered entity.
-         */
-        displayEntry?: string
-        subrace?: string
-      }[]
-    ]
-    background?: {
-      name: string
-      /**
-       * Optional long-form name to be used in the rendered entity.
-       */
-      displayEntry?: string
-    }[]
-    /**
-     * @minItems 1
-     */
-    ability?: [
-      {str?: number; dex?: number; con?: number; int?: number; wis?: number; cha?: number},
-      ...{str?: number; dex?: number; con?: number; int?: number; wis?: number; cha?: number}[]
-    ]
-    spellcasting?: true
-    /**
-     * Renders with the updated text found in UA2020: Feats
-     */
-    spellcasting2020?: true
-    /**
-     * A more restrictive spellcasting variant; specifically "Spellcasting Feature"
-     */
-    spellcastingFeature?: true
-    /**
-     * A more restrictive spellcasting variant; specifically "Spellcasting feature from a class that prepares spells"
-     */
-    spellcastingPrepared?: true
-    psionics?: true
-    spellcastingFocus?:
-      | true
-      | [
-          'arcane' | 'druid' | 'holy' | 'tool' | 'artisansTool',
-          ...('arcane' | 'druid' | 'holy' | 'tool' | 'artisansTool')[]
-        ]
-    /**
-     * @minItems 1
-     */
-    proficiency?: [
-      {
-        armor?: 'light' | 'medium' | 'heavy' | 'shield'
-        /**
-         * Any <simple|martial> weapon.
-         */
-        weapon?: 'simple' | 'martial'
-        /**
-         * All <simple|martial> weapons.
-         */
-        weaponGroup?: 'simple' | 'martial'
-        skill?: true | [SkillNameLower, ...SkillNameLower[]]
-        tool?: true | [ToolNameLower, ...ToolNameLower[]]
-      },
-      ...{
-        armor?: 'light' | 'medium' | 'heavy' | 'shield'
-        /**
-         * Any <simple|martial> weapon.
-         */
-        weapon?: 'simple' | 'martial'
-        /**
-         * All <simple|martial> weapons.
-         */
-        weaponGroup?: 'simple' | 'martial'
-        skill?: true | [SkillNameLower, ...SkillNameLower[]]
-        tool?: true | [ToolNameLower, ...ToolNameLower[]]
-      }[]
-    ]
-    /**
-     * @minItems 1
-     */
-    expertise?: [{skill?: true}, ...{skill?: true}[]]
-    /**
-     * @minItems 1
-     *
-     * Items: - L: Lawful
-     * - N: Neutral
-     * - NX: Neutral (law/chaos axis)
-     * - NY: Neutral (good/evil axis)
-     * - C: Chaotic
-     * - G: Good
-     * - E: Evil
-     * - U: Unaligned
-     * - A: Any
-     */
-    alignment?: [
-      'L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A',
-      ...('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-    ]
-    /**
-     * @minItems 1
-     */
-    campaign?: [
-      'Dragonlance' | 'Planescape' | 'Eberron' | 'Ravenloft' | 'World of Warcraft',
-      ...('Dragonlance' | 'Planescape' | 'Eberron' | 'Ravenloft' | 'World of Warcraft')[]
-    ]
-    /**
-     * @minItems 1
-     */
-    culture?: [string, ...string[]]
-    /**
-     * @minItems 1
-     */
-    membership?: [
-      (
-        | 'Bejeweled Conclave'
-        | 'Bringers of Cosmic Dawn'
-        | 'Covenant of the Grave'
-        | 'Crucible Keepers'
-        | 'Cult of the Dragon'
-        | 'Emerald Enclave'
-        | 'Harpers'
-        | 'Horizon Weavers'
-        | "Lords' Alliance"
-        | 'Ninth Quill'
-        | 'Order of the Gauntlet'
-        | 'Phantasmic Circus'
-        | 'Purple Dragon Knights'
-        | 'Red Wizards'
-        | 'Seers of Sea and Sky'
-        | 'Sheltering Hands'
-        | 'Zhentarim'
-      ),
-      ...(
-        | 'Bejeweled Conclave'
-        | 'Bringers of Cosmic Dawn'
-        | 'Covenant of the Grave'
-        | 'Crucible Keepers'
-        | 'Cult of the Dragon'
-        | 'Emerald Enclave'
-        | 'Harpers'
-        | 'Horizon Weavers'
-        | "Lords' Alliance"
-        | 'Ninth Quill'
-        | 'Order of the Gauntlet'
-        | 'Phantasmic Circus'
-        | 'Purple Dragon Knights'
-        | 'Red Wizards'
-        | 'Seers of Sea and Sky'
-        | 'Sheltering Hands'
-        | 'Zhentarim'
-      )[]
-    ]
-    /**
-     * @minItems 1
-     */
-    group?: ['expert' | 'mage' | 'priest' | 'warrior', ...('expert' | 'mage' | 'priest' | 'warrior')[]]
-    /**
-     * An additional note that accompanies the proficiencies, but is not part of them.
-     */
-    note?: string
-  }[]
-]
-export type CreatureType =
-  | 'aberration'
-  | 'beast'
-  | 'celestial'
-  | 'construct'
-  | 'dragon'
-  | 'elemental'
-  | 'fey'
-  | 'fiend'
-  | 'giant'
-  | 'humanoid'
-  | 'monstrosity'
-  | 'ooze'
-  | 'plant'
-  | 'undead'
-  | 'vehicle'
-  | 'special'
-/**
- * - L: Lawful
- * - N: Neutral
- * - NX: Neutral (law/chaos axis)
- * - NY: Neutral (good/evil axis)
- * - C: Chaotic
- * - G: Good
- * - E: Evil
- * - U: Unaligned
- * - A: Any
- */
-export type Alignment = 'L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A'
-/**
- * - F: Fine
- * - D: Diminutive
- * - T: Tiny
- * - S: Small
- * - M: Medium
- * - L: Large
- * - H: Huge
- * - G: Gargantuan
- * - C: Colossal
- * - V: Varies.
- */
-export type Size = 'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
-export type DataCondition =
-  | 'blinded'
-  | 'charmed'
-  | 'deafened'
-  | 'exhaustion'
-  | 'frightened'
-  | 'grappled'
-  | 'incapacitated'
-  | 'invisible'
-  | 'paralyzed'
-  | 'petrified'
-  | 'poisoned'
-  | 'prone'
-  | 'restrained'
-  | 'stunned'
-  | 'unconscious'
-  | 'disease'
-export type DataDamageType =
-  | 'acid'
-  | 'bludgeoning'
-  | 'cold'
-  | 'fire'
-  | 'force'
-  | 'lightning'
-  | 'necrotic'
-  | 'piercing'
-  | 'poison'
-  | 'psychic'
-  | 'radiant'
-  | 'slashing'
-  | 'thunder'
+export type AdditionalSpellsArray = {
+  /**
+   * Optional display name for the group
+   */
+  name?: string
+  /**
+   * Optionally specify the ability score used for e.g. racial spellcasting
+   */
+  ability?:
+    | {choose: AbilityScoreAbbreviation[]}
+    /**
+     * "inherit" is used for special cases, where the ability score matches a choice the player made when taking the feature
+     */
+    | ('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha' | 'inherit')
+  /**
+   * Optional resource name for resource-cast spells in this group
+   */
+  resourceName?: string
+  /**
+   * Spells which can be innately cast, without expending normal spell resources
+   */
+  innate?: _AdditionalSpellObject
+  /**
+   * Spells which are always known
+   */
+  known?: _AdditionalSpellObject
+  /**
+   * Spells which are always prepared
+   */
+  prepared?: _AdditionalSpellObject
+  /**
+   * Expansions to a class' default spell list, from which spells can be chosen (e.g. Warlock Patron spells)
+   */
+  expanded?: _AdditionalSpellObject
+}[]
 /**
  * - AF: Alchemical Formula
  * - AI: Artificer Infusion
@@ -18143,6 +8143,137 @@ export type DataOptionalfeatureType =
   | 'TT'
   | 'RP'
 /**
+ * @minItems 1
+ */
+export type OptionalfeatureProgression = {
+  name: string
+  featureType: DataOptionalfeatureType[]
+  progression:
+    | number[]
+    /**
+     * Features gained at the exact levels specified.
+     */
+    | {
+        /**
+         * This interface was referenced by `OptionalfeatureProgression`'s JSON-Schema definition
+         * via the `patternProperty` "^\d+$".
+         */
+        [k: string]: number
+      }
+    /**
+     * Features gained at the level this feature is gained.
+     */
+    | {'*'?: number}
+  required?:
+    | string[][]
+    | {
+        /**
+         * This interface was referenced by `OptionalfeatureProgression`'s JSON-Schema definition
+         * via the `patternProperty` "^\d+$".
+         */
+        [k: string]: string[]
+      }
+}[]
+/**
+ * @minItems 1
+ */
+export type FeatProgression = {
+  name: string
+  category: DataFeatCategory[]
+  progression:
+    | number[]
+    /**
+     * Feats gained at the exact levels specified.
+     */
+    | {
+        /**
+         * This interface was referenced by `FeatProgression`'s JSON-Schema definition
+         * via the `patternProperty` "^\d+$".
+         */
+        [k: string]: number
+      }
+    /**
+     * Feats gained at the level this feat is gained.
+     */
+    | {'*'?: number}
+  required?:
+    | string[][]
+    | {
+        /**
+         * This interface was referenced by `FeatProgression`'s JSON-Schema definition
+         * via the `patternProperty` "^\d+$".
+         */
+        [k: string]: string[]
+      }
+}[]
+/**
+ * @minItems 1
+ */
+export type DamageResistArrayPlayer = (DataDamageType | {choose?: {from: DamageResistArrayPlayer; count?: number}})[]
+export type DamageImmunityArrayPlayer = (
+  DataDamageType | {choose?: {from: DamageImmunityArrayPlayer; count?: number}}
+)[]
+/**
+ * @minItems 1
+ */
+export type DamageVulnerabilityArrayPlayer = (
+  DataDamageType | {choose?: {from: DamageVulnerabilityArrayPlayer; count?: number}}
+)[]
+/**
+ * @minItems 1
+ */
+export type ConditionImmunityArrayPlayer = (
+  DataCondition | {choose?: {from: ConditionImmunityArrayPlayer; count?: number}}
+)[]
+export type SensesArray = {blindsight?: number; darkvision?: number; tremorsense?: number; truesight?: number}[]
+export type TraitTagCharacter =
+  | ProficiencyTag
+  | 'Amphibious'
+  | 'Improved Resting'
+  | 'Magic Resistance'
+  | 'Natural Armor'
+  | 'Natural Weapon'
+  | 'Powerful Build'
+  | 'Skill Bonus Dice'
+  | 'Sunlight Sensitivity'
+  | 'Speed'
+  | 'Tool Bonus Dice'
+  | 'Damage Resistance'
+  | 'Damage Immunity'
+  | 'Condition Immunity'
+export type ProficiencyTag =
+  'Skill Proficiency' | 'Armor Proficiency' | 'Weapon Proficiency' | 'Tool Proficiency' | 'Language Proficiency'
+export type ConsumesObject =
+  | {name: ConsumesName; amount?: number; amountMax?: never; amountMin?: never}
+  | {name: ConsumesName; amountMin: number; amountMax: number; amount?: never}
+export type ConsumesName =
+  | 'Bardic Inspiration'
+  | 'Superiority Die'
+  | 'Ki'
+  | 'Channel Divinity'
+  | 'Psionic Energy Die'
+  | 'Wild Shape'
+  | 'Sorcery Point'
+  | 'Arcane Shot'
+  | 'Focus Point'
+  | 'Rage'
+  | 'Soul Fragment'
+/**
+ * @minItems 1
+ */
+export type _TrapTrigger = Entry[]
+/**
+ * @minItems 1
+ */
+export type _TrapHazardRating = (
+  | {level?: _TrapLevel; threat: 'nuisance' | 'setback' | 'moderate' | 'dangerous' | 'deadly'; tier?: never}
+  | {tier?: number; threat: 'nuisance' | 'setback' | 'moderate' | 'dangerous' | 'deadly'; level?: never}
+)[]
+/**
+ * Note that a vehicle's "primary" terrain should be listed first.
+ */
+export type VehicleTerrain = ('land' | 'sea' | 'air' | 'space')[]
+/**
  * - IWM:A: Infernal War Machine Upgrade, Armor
  * - IWM:G: Infernal War Machine Upgrade, Gadget
  * - IWM:W: Infernal War Machine Variant, Weapon
@@ -18153,67 +8284,264 @@ export type DataOptionalfeatureType =
  * - SHP:W: Ship Upgrade, Weapon
  */
 export type DataVehicleUpgradeType = 'SHP:H' | 'SHP:M' | 'SHP:W' | 'SHP:F' | 'SHP:O' | 'IWM:W' | 'IWM:A' | 'IWM:G'
-export type DamageImmunityArray =
-  | [
-      DataDamageType | {special: string} | {preNote?: string; immune: DamageImmunityArray; note?: string; cond?: true},
-      ...(
-        DataDamageType | {special: string} | {preNote?: string; immune: DamageImmunityArray; note?: string; cond?: true}
-      )[]
-    ]
-  | null
-export type DamageImmunityArrayPlayer1 = (
-  DataDamageType | {choose?: {from: DamageImmunityArrayPlayer1; count?: number}}
-)[]
-export type DamageResistArray =
-  | [
-      DataDamageType | {special: string} | {preNote?: string; resist: DamageResistArray; note?: string; cond?: true},
-      ...(
-        DataDamageType | {special: string} | {preNote?: string; resist: DamageResistArray; note?: string; cond?: true}
-      )[]
-    ]
-  | null
+export type EntryStatblock =
+  | {
+      name: string
+      type: 'statblock'
+      source?: Source
+      page?: Page
+      data?: _EntryDataData
+      id?: string
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
+      displayName?: string
+      hash?: string
+      style?: _EntryDataStyle
+      slotSize?: _EntryStatblockSlotSize
+      collapsed?: true
+      tag: TagNameStats
+      className?: never
+      classSource?: never
+      prop?: never
+      shortName?: never
+    }
+  | {
+      name: string
+      type: 'statblock'
+      source?: Source
+      page?: Page
+      data?: _EntryDataData
+      id?: string
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
+      displayName?: string
+      hash?: string
+      style?: _EntryDataStyle
+      slotSize?: _EntryStatblockSlotSize
+      collapsed?: true
+      tag: 'deity'
+      pantheon?: string
+      className?: never
+      classSource?: never
+      prop?: never
+      shortName?: never
+    }
+  | {
+      name: string
+      type: 'statblock'
+      source?: Source
+      page?: Page
+      data?: _EntryDataData
+      id?: string
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
+      displayName?: string
+      hash?: string
+      style?: _EntryDataStyle
+      slotSize?: _EntryStatblockSlotSize
+      collapsed?: true
+      tag: 'card'
+      set?: string
+      className?: never
+      classSource?: never
+      prop?: never
+      shortName?: never
+    }
+  | {
+      name?: string
+      type: 'statblock'
+      source?: Source
+      page?: Page
+      data?: _EntryDataData
+      id?: string
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
+      displayName?: string
+      hash?: string
+      style?: _EntryDataStyle
+      slotSize?: _EntryStatblockSlotSize
+      collapsed?: true
+      tag: TagNameStatsAbbreviation
+      abbreviation: string
+      className?: never
+      classSource?: never
+      prop?: never
+      shortName?: never
+    }
+  | {
+      name: string
+      type: 'statblock'
+      source: Source
+      page?: Page
+      data?: _EntryDataData
+      id?: string
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
+      displayName?: string
+      hash?: string
+      style?: _EntryDataStyle
+      slotSize?: _EntryStatblockSlotSize
+      collapsed?: true
+      tag: 'subclass' | 'subclassFluff'
+      shortName: string
+      className: string
+      classSource: Source
+      prop?: never
+    }
+  | {
+      name: string
+      type: 'statblock'
+      source: Source
+      page?: Page
+      data?: _EntryDataData
+      id?: string
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
+      displayName?: string
+      hash?: string
+      style?: _EntryDataStyle
+      slotSize?: _EntryStatblockSlotSize
+      collapsed?: true
+      prop: PropNameStats
+    }
+  | {
+      name: string
+      type: 'statblock'
+      source: Source
+      page?: Page
+      data?: _EntryDataData
+      id?: string
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
+      displayName?: string
+      hash?: string
+      style?: _EntryDataStyle
+      slotSize?: _EntryStatblockSlotSize
+      collapsed?: true
+      prop: 'subclass'
+      shortName: string
+      className: string
+      classSource: Source
+      abbreviation?: never
+      pantheon?: never
+      set?: never
+      tag?: never
+    }
+  | {
+      name: string
+      type: 'statblock'
+      source: Source
+      page?: Page
+      data?: _EntryDataData
+      id?: string
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
+      displayName?: string
+      hash?: string
+      style?: _EntryDataStyle
+      slotSize?: _EntryStatblockSlotSize
+      collapsed?: true
+      prop: 'subclassFluff'
+      shortName: string
+      className: string
+      classSource: Source
+      abbreviation?: never
+      pantheon?: never
+      set?: never
+      tag?: never
+    }
+export type _EntryStatblockSlotSize = '120' | '200' | '360' | '600' | '800' | '1000'
+export type EntryWrapped =
+  | {
+      name?: string
+      type: 'wrapper'
+      source?: Source
+      page?: Page
+      data?: _EntryDataData
+      id?: string
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
+      wrapped: Entry
+      wrappeds?: never
+    }
+  | {
+      name?: string
+      type: 'wrapper'
+      source?: Source
+      page?: Page
+      data?: _EntryDataData
+      id?: string
+      srd?: Srd
+      srd52?: Srd
+      basicRules?: BasicRules
+      basicRules2024?: BasicRules
+      /**
+       * @minItems 1
+       */
+      wrappeds: Entry[]
+      wrapped?: never
+    }
 /**
  * @minItems 1
  */
-export type DamageResistArrayPlayer1 = [
-  DataDamageType | {choose?: {from: DamageResistArrayPlayer1; count?: number}},
-  ...(DataDamageType | {choose?: {from: DamageResistArrayPlayer1; count?: number}})[]
-]
-export type DamageVulnerabilityArray =
-  | (
-      | DataDamageType
-      | {special: string}
-      | {preNote?: string; vulnerable: DamageVulnerabilityArray; note?: string; cond?: true}
-    )[]
-  | null
-/**
- * @minItems 1
- */
-export type DamageVulnerabilityArrayPlayer1 = [
-  DataDamageType | {choose?: {from: DamageVulnerabilityArrayPlayer1; count?: number}},
-  ...(DataDamageType | {choose?: {from: DamageVulnerabilityArrayPlayer1; count?: number}})[]
-]
-export type ConditionImmunityArray =
-  | [
-      (
-        | DataCondition
-        | {special: string}
-        | {preNote?: string; conditionImmune: ConditionImmunityArray; note?: string; cond?: true}
-      ),
-      ...(
-        | DataCondition
-        | {special: string}
-        | {preNote?: string; conditionImmune: ConditionImmunityArray; note?: string; cond?: true}
-      )[]
-    ]
-  | null
-/**
- * @minItems 1
- */
-export type ConditionImmunityArrayPlayer1 = [
-  DataCondition | {choose?: {from: ConditionImmunityArrayPlayer1; count?: number}},
-  ...(DataCondition | {choose?: {from: ConditionImmunityArrayPlayer1; count?: number}})[]
-]
+export type AbilityScores = {
+  str?: number
+  dex?: number
+  con?: number
+  int?: number
+  wis?: number
+  cha?: number
+  choose?:
+    | {
+        /**
+         * @minItems 1
+         */
+        from: AbilityScoreAbbreviation[]
+        count?: number
+        amount?: number
+        entry?: Entry
+        weighted?: never
+      }
+    | {
+        weighted: {
+          /**
+           * @minItems 1
+           */
+          from?: AbilityScoreAbbreviation[]
+          /**
+           * @minItems 1
+           */
+          weights?: number[]
+        }
+        entry?: Entry
+        amount?: never
+        count?: never
+        from?: never
+      }
+  hidden?: boolean
+  /**
+   * The max ability score this ASI allows (otherwise assumed to be 20).
+   */
+  max?: number
+}[]
 export type ResourcesArray = (
   | {
       name: string
@@ -18230,520 +8558,24 @@ export type ResourcesArray = (
       count: number | string
     }
 )[]
-export type SensesArray1 = {[k: string]: number}[]
-export type ConsumesName =
-  | 'Bardic Inspiration'
-  | 'Superiority Die'
-  | 'Ki'
-  | 'Channel Divinity'
-  | 'Psionic Energy Die'
-  | 'Wild Shape'
-  | 'Sorcery Point'
-  | 'Arcane Shot'
-  | 'Focus Point'
-  | 'Rage'
-  | 'Soul Fragment'
-export type ConsumesObject =
-  {name: ConsumesName; amount?: number} | {name: ConsumesName; amountMin: number; amountMax: number}
-/**
- * - A: Acid
- * - B: Bludgeoning
- * - C: Cold
- * - F: Fire
- * - O: Force
- * - L: Lightning
- * - N: Necrotic
- * - P: Piercing
- * - I: Poison
- * - Y: Psychic
- * - R: Radiant
- * - S: Slashing
- * - T: Thunder
- */
-export type DataDamageTags = 'A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T'
-/**
- * - A: Abjuration
- * - C: Conjuration
- * - D: Divination
- * - E: Enchantment
- * - V: Evocation
- * - I: Illusion
- * - N: Necromancy
- * - T: Transmutation
- * - P: Psychic
- */
-export type SpellSchool = 'A' | 'C' | 'D' | 'E' | 'V' | 'I' | 'N' | 'T' | 'P'
 /**
  * @minItems 1
  */
-export type GenericFluffArray = [
-  (
-    | {
-        name: string
-        preserveName?: true
-        source: string
-        images?: [EntryImage, ...EntryImage[]] | null
-        entries?: Entry[]
-      }
-    | {
-        name?: string
-        preserveName?: true
-        source?: string
-        images?: [EntryImage, ...EntryImage[]] | null
-        entries?: Entry[]
-        _copy: CopyBlockCopyGeneric
-      }
-  ),
-  ...(
-    | {
-        name: string
-        preserveName?: true
-        source: string
-        images?: [EntryImage, ...EntryImage[]] | null
-        entries?: Entry[]
-      }
-    | {
-        name?: string
-        preserveName?: true
-        source?: string
-        images?: [EntryImage, ...EntryImage[]] | null
-        entries?: Entry[]
-        _copy: CopyBlockCopyGeneric
-      }
-  )[]
-]
-export type TagsConditions1 = (
-  | 'blinded'
-  | 'charmed'
-  | 'deafened'
-  | 'exhaustion'
-  | 'frightened'
-  | 'grappled'
-  | 'incapacitated'
-  | 'invisible'
-  | 'paralyzed'
-  | 'petrified'
-  | 'poisoned'
-  | 'prone'
-  | 'restrained'
-  | 'stunned'
-  | 'unconscious'
+export type GenericFluffArray = (
+  | {name: string; preserveName?: true; source: Source; images?: EntryImage[] | null; entries?: Entry[]; _copy?: never}
+  | {
+      name?: string
+      preserveName?: true
+      source?: Source
+      images?: EntryImage[] | null
+      entries?: Entry[]
+      _copy: CopyBlockCopyGeneric
+    }
 )[]
 /**
  * @minItems 1
  */
-export type TagsSavingThrow1 = [
-  'strength' | 'constitution' | 'dexterity' | 'intelligence' | 'wisdom' | 'charisma',
-  ...('strength' | 'constitution' | 'dexterity' | 'intelligence' | 'wisdom' | 'charisma')[]
-]
-export type Srd = boolean | string
-export type BasicRules = true
-export type Legacy = true
-export type _StartingEquipmentEquipmentType =
-  | 'weapon'
-  | 'weaponSimple'
-  | 'weaponSimpleMelee'
-  | 'weaponSimpleRanged'
-  | 'weaponMartial'
-  | 'weaponMartialMelee'
-  | 'weaponMartialRanged'
-  | 'instrumentMusical'
-  | 'armorLight'
-  | 'armorMedium'
-  | 'armorHeavy'
-  | 'weaponMelee'
-  | 'weaponRanged'
-  | 'focusSpellcastingArcane'
-  | 'focusSpellcastingDruidic'
-  | 'focusSpellcastingHoly'
-  | 'setGaming'
-  | 'toolArtisan'
-/**
- * Optional well-structured data version of the "default" property, for use in applications that require it.
- */
-export type StartingEquipment1 = {
-  /**
-   * This interface was referenced via the `patternProperty` ".*".
-   */
-  [k: string]: (
-    | string
-    | {
-        /**
-         * An item UID, e.g. "longsword|phb"
-         */
-        item: string
-        quantity?: number
-        /**
-         * The display name this item should be given
-         */
-        displayName?: string
-        /**
-         * The value (in copper pieces) that this piece of equipment contains in coins.
-         */
-        containsValue?: number
-      }
-    | {equipmentType: _StartingEquipmentEquipmentType; quantity?: number; displayName?: string}
-    | {equipmentTypes: _StartingEquipmentEquipmentType[]; quantity?: number; displayName?: string}
-    | {
-        /**
-         * A value in copper pieces
-         */
-        value: number
-      }
-    | {
-        /**
-         * The name of a non-statted item, such as "wooden stake"
-         */
-        special: string
-        quantity?: number
-        /**
-         * The worth (in copper pieces) of this piece of equipment.
-         */
-        worthValue?: number
-        /**
-         * The value (in copper pieces) that this piece of equipment contains in coins.
-         */
-        containsValue?: number
-      }
-  )[]
-}[]
-/**
- * @minItems 1
- */
-export type ReqAttuneTags1 = [
-  {
-    background?: string
-    race?: string
-    creatureType?: CreatureType
-    size?: Size
-    class?: string
-    languageProficiency?: LanguageNameLower
-    skillProficiency?: SkillNameLower
-    alignment?: Alignment[]
-    str?: number
-    dex?: number
-    con?: number
-    int?: number
-    wis?: number
-    cha?: number
-    spellcasting?: true
-    psionics?: true
-    [k: string]: unknown
-  },
-  ...{
-    background?: string
-    race?: string
-    creatureType?: CreatureType
-    size?: Size
-    class?: string
-    languageProficiency?: LanguageNameLower
-    skillProficiency?: SkillNameLower
-    alignment?: Alignment[]
-    str?: number
-    dex?: number
-    con?: number
-    int?: number
-    wis?: number
-    cha?: number
-    spellcasting?: true
-    psionics?: true
-    [k: string]: unknown
-  }[]
-]
-/**
- * @minItems 1
- */
-export type AdventureBookData = [Entry, ...Entry[]]
-/**
- * @minItems 1
- */
-export type OptionalfeatureProgression1 = [
-  {
-    name: string
-    featureType: DataOptionalfeatureType[]
-    progression:
-      | [
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number
-        ]
-      /**
-       * Features gained at the exact levels specified.
-       */
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: number
-        }
-      /**
-       * Features gained at the level this feature is gained.
-       */
-      | {'*'?: number}
-    required?:
-      | [
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[]
-        ]
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: string[]
-        }
-    [k: string]: unknown
-  },
-  ...{
-    name: string
-    featureType: DataOptionalfeatureType[]
-    progression:
-      | [
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number
-        ]
-      /**
-       * Features gained at the exact levels specified.
-       */
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: number
-        }
-      /**
-       * Features gained at the level this feature is gained.
-       */
-      | {'*'?: number}
-    required?:
-      | [
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[]
-        ]
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: string[]
-        }
-    [k: string]: unknown
-  }[]
-]
-/**
- * @minItems 1
- */
-export type FeatProgression1 = [
-  {
-    name: string
-    category: DataFeatCategory[]
-    progression:
-      | [
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number
-        ]
-      /**
-       * Feats gained at the exact levels specified.
-       */
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: number
-        }
-      /**
-       * Feats gained at the level this feat is gained.
-       */
-      | {'*'?: number}
-    required?:
-      | [
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[]
-        ]
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: string[]
-        }
-    [k: string]: unknown
-  },
-  ...{
-    name: string
-    category: DataFeatCategory[]
-    progression:
-      | [
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number,
-          number
-        ]
-      /**
-       * Feats gained at the exact levels specified.
-       */
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: number
-        }
-      /**
-       * Feats gained at the level this feat is gained.
-       */
-      | {'*'?: number}
-    required?:
-      | [
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[],
-          string[]
-        ]
-      | {
-          /**
-           * This interface was referenced via the `patternProperty` "^\d+$".
-           */
-          [k: string]: string[]
-        }
-    [k: string]: unknown
-  }[]
-]
+export type AdventureBookData = Entry[]
 /**
  * A reference to a spell or an existing spell list, linked by name and source. Assumes PHB as the source, if none is provided.
  */
@@ -18753,40 +8585,67 @@ export type SpellListSpellRef =
    */
   | {
       groupName: string
-      groupSource: string
+      groupSource: Source
       /**
        * @minItems 1
        */
-      spellSchools?: [SpellSchool, ...SpellSchool[]]
+      spellSchools?: SpellSchool[]
+      className?: never
+      classSource?: never
+      subSubclassName?: never
+      subSubclassSource?: never
+      subclassName?: never
+      subclassShortName?: never
+      subclassSource?: never
     }
   /**
    * Another class's spell list
    */
-  | {className: string; classSource: string}
+  | {
+      className: string
+      classSource: Source
+      groupName?: never
+      groupSource?: never
+      spellSchools?: never
+      subSubclassName?: never
+      subSubclassSource?: never
+      subclassName?: never
+      subclassShortName?: never
+      subclassSource?: never
+    }
   /**
    * Another subclass's spell list
    */
-  | {className: string; classSource: string; subclassName: string; subclassShortName: string; subclassSource: string}
+  | {
+      className: string
+      classSource: Source
+      subclassName: string
+      subclassShortName: string
+      subclassSource: Source
+      groupName?: never
+      groupSource?: never
+      spellSchools?: never
+      subSubclassName?: never
+      subSubclassSource?: never
+    }
   /**
    * Another sub-subclass's spell list
    */
   | {
       className: string
-      classSource: string
+      classSource: Source
       subclassName: string
       subclassShortName: string
-      subclassSource: string
+      subclassSource: Source
       subSubclassName: string
       subSubclassSource: string
+      groupName?: never
+      groupSource?: never
+      spellSchools?: never
     }
   | string
-/**
- * - 1: Proficient
- * - 2: Expertise
- */
-export type ProficiencyLevel = 1 | 2
 
-export interface MetaBlock {
+export type MetaBlock = {
   dependencies?: Dependencies
   internalCopies?: InternalCopies
   otherSources?: {
@@ -18794,7 +8653,6 @@ export interface MetaBlock {
      * Keys are other sources to be loaded; values are `otherSources` sources from that source to search for.
      */
     monster?: {[k: string]: unknown}
-    [k: string]: unknown
   }
 }
 /**
@@ -18802,16 +8660,285 @@ export interface MetaBlock {
  *
  * Note: when copying classes/subclasses/class features/subclass features, the array should consist of "<classIdentifier1>", ..., "<classIdentifierN>" items, where "classIdentifierN" matches the keys in "5etools/data/class/index.json" (when copying class/etc. homebrew, normal "source"-based linking applies).
  */
-export interface Dependencies {
+export type Dependencies = {
   /**
    * @minItems 1
-   *
-   * This interface was referenced by `Dependencies`'s JSON-Schema definition
-   * via the `patternProperty` "^[a-zA-Z]+$".
    */
-  [k: string]: [string, ...string[]]
+  monster?: string[]
+  /**
+   * @minItems 1
+   */
+  monsterFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  monsterTemplate?: string[]
+  /**
+   * @minItems 1
+   */
+  legendaryGroup?: string[]
+  /**
+   * @minItems 1
+   */
+  class?: string[]
+  /**
+   * @minItems 1
+   */
+  classFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  subclass?: string[]
+  /**
+   * @minItems 1
+   */
+  subclassFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  classFeature?: string[]
+  /**
+   * @minItems 1
+   */
+  subclassFeature?: string[]
+  /**
+   * @minItems 1
+   */
+  spell?: string[]
+  /**
+   * @minItems 1
+   */
+  spellFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  action?: string[]
+  /**
+   * @minItems 1
+   */
+  item?: string[]
+  /**
+   * @minItems 1
+   */
+  itemGroup?: string[]
+  /**
+   * @minItems 1
+   */
+  baseitem?: string[]
+  /**
+   * @minItems 1
+   */
+  itemProperty?: string[]
+  /**
+   * @minItems 1
+   */
+  itemType?: string[]
+  /**
+   * @minItems 1
+   */
+  itemMastery?: string[]
+  /**
+   * @minItems 1
+   */
+  magicvariant?: string[]
+  /**
+   * @minItems 1
+   */
+  itemFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  background?: string[]
+  /**
+   * @minItems 1
+   */
+  backgroundFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  charoption?: string[]
+  /**
+   * @minItems 1
+   */
+  charoptionFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  condition?: string[]
+  /**
+   * @minItems 1
+   */
+  conditionFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  disease?: string[]
+  /**
+   * @minItems 1
+   */
+  diseaseFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  status?: string[]
+  /**
+   * @minItems 1
+   */
+  statusFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  cult?: string[]
+  /**
+   * @minItems 1
+   */
+  boon?: string[]
+  /**
+   * @minItems 1
+   */
+  deity?: string[]
+  /**
+   * @minItems 1
+   */
+  feat?: string[]
+  /**
+   * @minItems 1
+   */
+  featFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  language?: string[]
+  /**
+   * @minItems 1
+   */
+  languageFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  object?: string[]
+  /**
+   * @minItems 1
+   */
+  objectFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  optionalfeature?: string[]
+  /**
+   * @minItems 1
+   */
+  optionalfeatureFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  psionic?: string[]
+  /**
+   * @minItems 1
+   */
+  race?: string[]
+  /**
+   * @minItems 1
+   */
+  raceFeature?: string[]
+  /**
+   * @minItems 1
+   */
+  subrace?: string[]
+  /**
+   * @minItems 1
+   */
+  raceFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  reward?: string[]
+  /**
+   * @minItems 1
+   */
+  recipe?: string[]
+  /**
+   * @minItems 1
+   */
+  recipeFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  rewardFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  table?: string[]
+  /**
+   * @minItems 1
+   */
+  trap?: string[]
+  /**
+   * @minItems 1
+   */
+  trapFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  hazard?: string[]
+  /**
+   * @minItems 1
+   */
+  hazardFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  variantrule?: string[]
+  /**
+   * @minItems 1
+   */
+  vehicle?: string[]
+  /**
+   * @minItems 1
+   */
+  vehicleUpgrade?: string[]
+  /**
+   * @minItems 1
+   */
+  vehicleFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  skill?: string[]
+  /**
+   * @minItems 1
+   */
+  sense?: string[]
+  /**
+   * @minItems 1
+   */
+  deck?: string[]
+  /**
+   * @minItems 1
+   */
+  card?: string[]
+  /**
+   * @minItems 1
+   */
+  facility?: string[]
+  /**
+   * @minItems 1
+   */
+  facilityFluff?: string[]
+  /**
+   * @minItems 1
+   */
+  encounterShape?: string[]
+  /**
+   * @minItems 1
+   */
+  crochetPattern?: string[]
+  /**
+   * @minItems 1
+   */
+  crochetPatternFluff?: string[]
 }
-export interface ItemMasteriesProgression {
+export type ItemMasteriesProgression = {
   '*'?: number
   /**
    * This interface was referenced by `ItemMasteriesProgression`'s JSON-Schema definition
@@ -18819,25 +8946,25 @@ export interface ItemMasteriesProgression {
    */
   [k: string]: number | undefined
 }
-export interface EntrySection {
+export type EntrySection = {
   name?: string
   type: 'section'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
-  alias?: Alias1
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
+  alias?: Alias
   entries: Entry[]
   style?: string
 }
 /**
  * A generic object for storing special data for external use-cases. Keys prefixed with "rd-" should be added as "data-" HTML attributes when rendering to HTML.
  */
-export interface _EntryDataData {
+export type _EntryDataData = {
   genTables?: {
     tableIgnore?: true
     tableChapterIgnore?: true
@@ -18845,55 +8972,54 @@ export interface _EntryDataData {
     tableNamePrefix?: string
     tableName?: string
     skipSectionPrefix?: true
-    reprintedAs?: ReprintedAs1
+    reprintedAs?: ReprintedAs
     fauxGroupName?: string
-    fauxGroupSource?: string
-    fauxGroupPage?: string | number
+    fauxGroupSource?: Source
+    fauxGroupPage?: Page
     isFauxGroupAdditional?: true
   }
-  [k: string]: unknown
 }
-export interface EntryEntries {
+export type EntryEntries = {
   name?: string
   type: 'entries'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entries: Entry[]
-  alias?: Alias1
+  alias?: Alias
   style?: string
 }
-export interface EntryHomebrew {
+export type EntryHomebrew = {
   name?: string
   type: 'homebrew'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entries?: Entry[]
   movedTo?: Entry
   oldEntries?: Entry[]
 }
-export interface EntryQuote {
+export type EntryQuote = {
   name?: string
   type: 'quote'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entries: Entry[]
   by?: string | string[]
   from?: string
@@ -18904,43 +9030,43 @@ export interface EntryQuote {
   skipItalics?: boolean
   style?: 'quote-pull'
 }
-export interface EntryInlineEntries {
+export type EntryInlineEntries = {
   name?: string
   type: 'inline'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entries: Entry[]
 }
-export interface EntryEntriesInlineEntries {
+export type EntryEntriesInlineEntries = {
   name?: string
   type: 'inlineBlock'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entries: Entry[]
 }
-export interface EntryOptions {
+export type EntryOptions = {
   name?: string
   type: 'options'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   /**
    * Used to specify how many of the listed options can be chosen as e.g. permanent character features. Leave blank for transient choices.
    */
@@ -18951,30 +9077,30 @@ export interface EntryOptions {
 /**
  * Used to group related tables together; has no effect on rendering.
  */
-export interface EntryTableGroup {
+export type EntryTableGroup = {
   name?: string
   type: 'tableGroup'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   tables: EntryTable[]
 }
-export interface EntryTable {
+export type EntryTable = {
   name?: string
   type: 'table'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   caption?: string
   isStriped?: boolean
   /**
@@ -18986,68 +9112,69 @@ export interface EntryTable {
   /**
    * @minItems 1
    */
-  colLabelRows?: [_EntryTableColLabelItem[], ..._EntryTableColLabelItem[][]]
+  colLabelRows?: _EntryTableColLabelItem[][]
   colStyles?: string[]
   rowLabels?: string[]
   rowStyles?: string[]
   rows: (Entry[] | EntryTableRow)[]
   footnotes?: Entry[]
 }
-export interface EntryTableHeaderCell {
+export type EntryTableHeaderCell = {
   name?: string
   type: 'cellHeader'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   width?: number
   entry: string
   style?: 'th-skewer'
 }
-export interface EntryTableRow {
+export type EntryTableRow = {
   name?: string
   type: 'row'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   style?: string
   row: Entry[]
 }
-export interface EntryTableCell {
+export type EntryTableCell = {
   name?: string
   type: 'cell'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   width?: number
-  roll?: {min: number; max: number; pad?: boolean} | {exact: number; pad?: boolean}
+  roll?:
+    {min: number; max: number; pad?: boolean; exact?: never} | {exact: number; pad?: boolean; max?: never; min?: never}
   entry?: Entry
 }
-export interface EntryList {
+export type EntryList = {
   name?: string
   type: 'list'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   /**
    * Number of columns the content should be split into. Note that the full value is only displayed on wide screens, and screens below certain widths will see an appropriately reduced number of columns.
    */
@@ -19074,43 +9201,43 @@ export interface EntryList {
   start?: number
   items: Entry[]
 }
-export interface EntryBonus {
+export type EntryBonus = {
   name?: string
   type: 'bonus'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   value: number
 }
-export interface EntryBonusSpeed {
+export type EntryBonusSpeed = {
   name?: string
   type: 'bonusSpeed'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   value: number
 }
-export interface EntryDice {
+export type EntryDice = {
   name?: string
   type: 'dice'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   toRoll?: {
     number: number
     faces: number
@@ -19122,61 +9249,60 @@ export interface EntryDice {
      * (Warning: unused)
      */
     hideModifier?: boolean
-    [k: string]: unknown
   }[]
   rollable?: boolean
 }
-export interface EntryAbilityDc {
+export type EntryAbilityDc = {
   name: string
   type: 'abilityDc'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   attributes: ('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha' | 'spellcasting')[]
 }
-export interface EntryAbilityAttackMod {
+export type EntryAbilityAttackMod = {
   name: string
   type: 'abilityAttackMod'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   attributes: ('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha' | 'spellcasting')[]
 }
-export interface AbilityGeneric {
+export type AbilityGeneric = {
   name?: string
   type: 'abilityGeneric'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entry: string
-  attributes?: ('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]
+  attributes?: AbilityScoreAbbreviation[]
 }
-export interface EntryLink {
+export type EntryLink = {
   name?: string
   type: 'link'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entry: string
   href:
     | {
@@ -19185,21 +9311,23 @@ export interface EntryLink {
         hash?: string
         hashPreEncoded?: boolean
         subhashes?: (
-          {key: string; values: string[]; preEncoded?: boolean} | {key: string; value: string; preEncoded?: boolean}
+          | {key: string; values: string[]; preEncoded?: boolean; value?: never}
+          | {key: string; value: string; preEncoded?: boolean; values?: never}
         )[]
         hover?: {
-          page: string | number
-          source: string
+          page: Page
+          source: Source
           /**
            * Optional; overrides the href hash for hover handlers.
            */
           hash?: string
           hashPreEncoded?: boolean
         }
+        url?: never
       }
-    | MediaHrefExternal
+    | (MediaHrefExternal & {hash?: never; hashPreEncoded?: never; hover?: never; path?: never; subhashes?: never})
 }
-export interface MediaHrefExternal {
+export type MediaHrefExternal = {
   type?: 'external'
   /**
    * Restrict the usage of:
@@ -19212,112 +9340,112 @@ export interface MediaHrefExternal {
 /**
  * For e.g. Eldritch Invocations which require prerequisite text. Deprecated; prefer "refOptionalfeature" or "statblock" entries instead.
  */
-export interface EntryOptFeature {
+export type EntryOptFeature = {
   name: string
   type: 'optfeature'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   deprecated?: unknown
   prerequisite?: string
   entries?: Entry[]
 }
-export interface EntryInset {
+export type EntryInset = {
   name?: string
   type: 'inset'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entries: Entry[]
   style?: string
 }
-export interface EntryInsetReadaloud {
+export type EntryInsetReadaloud = {
   name?: string
   type: 'insetReadaloud'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entries: Entry[]
   style?: string
 }
-export interface EntryVariant {
+export type EntryVariant = {
   name: string
   type: 'variant'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entries: Entry[]
 }
-export interface EntryVariantInner {
+export type EntryVariantInner = {
   name: string
   type: 'variantInner'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entries: Entry[]
 }
-export interface EntryVariantSub {
+export type EntryVariantSub = {
   name: string
   type: 'variantSub'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entries: Entry[]
 }
-export interface EntryItemSpell {
+export type EntryItemSpell = {
   name: string
   type: 'itemSpell'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entry: Entry
 }
-export interface EntryImage {
+export type EntryImage = {
   name?: string
   type: 'image'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   href: MediaHref
   hrefThumbnail?: MediaHref
   title?: string
@@ -19351,7 +9479,7 @@ export interface EntryImage {
   /**
    * @minItems 1
    */
-  mapRegions?: [{area?: string; points?: [number, number][]}, ...{area?: string; points?: [number, number][]}[]]
+  mapRegions?: {area?: string; points?: number[][]}[]
   labelMapRegions?: true
   /**
    * Note that the order of transformations is: scale, then offset.
@@ -19402,47 +9530,44 @@ export interface EntryImage {
    */
   expectsDarkBackground?: true
 }
-export interface MediaHrefInternal {
-  type?: 'internal'
-  path: string
-}
-export interface EntryGallery {
+export type MediaHrefInternal = {type?: 'internal'; path: string}
+export type EntryGallery = {
   name?: string
   type: 'gallery'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   images: EntryImage[]
 }
-export interface EntryActions {
+export type EntryActions = {
   name: string
   type: 'actions'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entries: Entry[]
 }
-export interface EntryAttack {
+export type EntryAttack = {
   name?: string
   type: 'attack'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   /**
    * - MW: Melee Weapon
    * - RW: Ranged Weapon
@@ -19451,17 +9576,17 @@ export interface EntryAttack {
   attackEntries: Entry[]
   hitEntries: Entry[]
 }
-export interface EntrySpellcasting {
+export type EntrySpellcasting = {
   name: string
   type: 'spellcasting'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   headerEntries?: Entry[]
   constant?: _ArrayOfSpell
   will?: _ArrayOfSpell
@@ -19506,7 +9631,7 @@ export interface EntrySpellcasting {
     | 'legendary'
   )[]
   footerEntries?: Entry[]
-  ability?: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha'
+  ability?: AbilityScoreAbbreviation
   /**
    * Implicitly "trait"
    */
@@ -19516,10 +9641,8 @@ export interface EntrySpellcasting {
    */
   chargesItem?: string
 }
-export interface EntrySpellcastingFrequency {
-  [k: string]: _ArrayOfSpell
-}
-export interface EntrySpellcastingRecharge {
+export type EntrySpellcastingFrequency = {[k: string]: _ArrayOfSpell}
+export type EntrySpellcastingRecharge = {
   '1'?: _ArrayOfSpell
   '2'?: _ArrayOfSpell
   '3'?: _ArrayOfSpell
@@ -19527,15 +9650,11 @@ export interface EntrySpellcastingRecharge {
   '5'?: _ArrayOfSpell
   '6'?: _ArrayOfSpell
 }
-export interface EntrySpellcastingLevel1To9 {
-  lower?: number
-  slots?: number
-  spells: string[]
-}
-export interface _AltArtItemSite {
+export type EntrySpellcastingLevel1To9 = {lower?: number; slots?: number; spells: string[]}
+export type _AltArtItemSite = {
   name: string
-  source: string
-  page?: string | number
+  source: Source
+  page?: Page
   tokenCredit?: string
   tokenCustom?: true
   tokenTags?: _AltArtTokenTags
@@ -19543,15 +9662,8 @@ export interface _AltArtItemSite {
 /**
  * A name/source pair used to construct a token URL for the entity. For example `"name": "Goblin", "source": "MM"` for a creature token would refer to the MM Goblin's token.
  */
-export interface Token {
-  name: string
-  source: string
-}
-export interface _ModObject {
-  /**
-   * This interface was referenced by `_ModObject`'s JSON-Schema definition
-   * via the `patternProperty` ".*".
-   */
+export type Token = {name: string; source: Source}
+export type _ModObject = {
   [k: string]:
     | string
     | {
@@ -19572,18 +9684,18 @@ export interface _ModObject {
     | {mode: 'appendIfNotExistsArr'; items: string | {[k: string]: unknown} | unknown[]}
     | {
         mode: 'replaceArr'
-        replace: string | {index: number} | {regex: string; flags?: string}
+        replace: string | {index: number; flags?: never; regex?: never} | {regex: string; flags?: string; index?: never}
         items: string | {[k: string]: unknown} | unknown[]
       }
     | {
         mode: 'replaceOrAppendArr'
-        replace: string | {index: number} | {regex: string; flags?: string}
+        replace: string | {index: number; flags?: never; regex?: never} | {regex: string; flags?: string; index?: never}
         items: {[k: string]: unknown} | unknown[]
       }
     | {mode: 'insertArr'; index: number; items: {[k: string]: unknown} | string | unknown[]}
-    | {mode: 'removeArr'; force?: true; names: string | [string, ...string[]]}
-    | {mode: 'removeArr'; force?: true; items: string | [unknown, ...unknown[]]}
-    | {mode: 'renameArr'; renames: _ModRenameArrRename | [_ModRenameArrRename, ..._ModRenameArrRename[]]}
+    | {mode: 'removeArr'; force?: true; names: string | string[]; items?: never}
+    | {mode: 'removeArr'; force?: true; items: string | unknown[]; names?: never}
+    | {mode: 'renameArr'; renames: _ModRenameArrRename | _ModRenameArrRename[]}
     | {mode: 'setProp'; prop?: string; value: unknown}
     | {mode: 'calculateProp'; prop: string; formula: string}
     | {
@@ -19603,13 +9715,13 @@ export interface _ModObject {
             /**
              * @minItems 1
              */
-            spells: [string, ...string[]]
+            spells: string[]
           }
         }
         /**
          * @minItems 1
          */
-        will?: [string, ...string[]]
+        will?: string[]
         daily?: _ModAdditionalSpellAddRemoveObject
         weekly?: _ModAdditionalSpellAddRemoveObject
         monthly?: _ModAdditionalSpellAddRemoveObject
@@ -19618,79 +9730,48 @@ export interface _ModObject {
     | {
         mode: 'addSkills'
         skills: {
-          /**
-           * - 1: Proficient
-           * - 2: Expertise
-           *
-           * This interface was referenced via the `patternProperty` "".
-           *
-           * This interface was referenced via the `patternProperty` "".
-           */
-          [k: string]: 1 | 2
+          athletics?: ProficiencyLevel
+          acrobatics?: ProficiencyLevel
+          'sleight of hand'?: ProficiencyLevel
+          stealth?: ProficiencyLevel
+          arcana?: ProficiencyLevel
+          history?: ProficiencyLevel
+          investigation?: ProficiencyLevel
+          nature?: ProficiencyLevel
+          religion?: ProficiencyLevel
+          'animal handling'?: ProficiencyLevel
+          insight?: ProficiencyLevel
+          medicine?: ProficiencyLevel
+          perception?: ProficiencyLevel
+          survival?: ProficiencyLevel
+          deception?: ProficiencyLevel
+          intimidation?: ProficiencyLevel
+          performance?: ProficiencyLevel
+          persuasion?: ProficiencyLevel
         }
       }
     | {
         mode: 'addSaves'
         saves: {
-          /**
-           * - 1: Proficient
-           * - 2: Expertise
-           *
-           * This interface was referenced via the `patternProperty` "".
-           *
-           * This interface was referenced via the `patternProperty` "".
-           */
-          [k: string]: 1 | 2
+          str?: ProficiencyLevel
+          dex?: ProficiencyLevel
+          con?: ProficiencyLevel
+          int?: ProficiencyLevel
+          wis?: ProficiencyLevel
+          cha?: ProficiencyLevel
         }
       }
-    | {
-        mode: 'addAllSkills'
-        /**
-         * - 1: Proficient
-         * - 2: Expertise
-         *
-         * This interface was referenced via the `patternProperty` "".
-         *
-         * This interface was referenced via the `patternProperty` "".
-         */
-        skills: 1 | 2
-      }
-    | {
-        mode: 'addAllSaves'
-        /**
-         * - 1: Proficient
-         * - 2: Expertise
-         *
-         * This interface was referenced via the `patternProperty` "".
-         *
-         * This interface was referenced via the `patternProperty` "".
-         */
-        saves: 1 | 2
-      }
-    | {mode: 'addSenses'; senses: _ModSenseObject | [_ModSenseObject, ..._ModSenseObject[]]}
+    | {mode: 'addAllSkills'; skills: ProficiencyLevel}
+    | {mode: 'addAllSaves'; saves: ProficiencyLevel}
+    | {mode: 'addSenses'; senses: _ModSenseObject | _ModSenseObject[]}
     | {mode: 'scalarAddProp'; prop: string; scalar: number}
     | {mode: 'scalarMultProp'; prop: string; scalar: number; floor?: true}
     | {mode: 'scalarAddHit'; scalar: number}
     | {mode: 'scalarAddDc'; scalar: number}
-    | {
-        mode: 'maxSize'
-        /**
-         * - F: Fine
-         * - D: Diminutive
-         * - T: Tiny
-         * - S: Small
-         * - M: Medium
-         * - L: Large
-         * - H: Huge
-         * - G: Gargantuan
-         * - C: Colossal
-         * - V: Varies.
-         */
-        max: 'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
-      }
+    | {mode: 'maxSize'; max: Size}
     | {mode: 'scalarMultXp'; scalar: number; floor?: true}
     | {mode: 'prefixSuffixStringProp'; prop: string; prefix?: string; suffix?: string}
-    | {mode: 'prefixSuffixStringProp'; prefix?: string; suffix?: string}
+    | {mode: 'prefixSuffixStringProp'; prefix?: string; suffix?: string; prop?: never}
     | (
         | {
             mode: 'replaceTxt'
@@ -19710,18 +9791,20 @@ export interface _ModObject {
         | {mode: 'appendIfNotExistsArr'; items: string | {[k: string]: unknown} | unknown[]}
         | {
             mode: 'replaceArr'
-            replace: string | {index: number} | {regex: string; flags?: string}
+            replace:
+              string | {index: number; flags?: never; regex?: never} | {regex: string; flags?: string; index?: never}
             items: string | {[k: string]: unknown} | unknown[]
           }
         | {
             mode: 'replaceOrAppendArr'
-            replace: string | {index: number} | {regex: string; flags?: string}
+            replace:
+              string | {index: number; flags?: never; regex?: never} | {regex: string; flags?: string; index?: never}
             items: {[k: string]: unknown} | unknown[]
           }
         | {mode: 'insertArr'; index: number; items: {[k: string]: unknown} | string | unknown[]}
-        | {mode: 'removeArr'; force?: true; names: string | [string, ...string[]]}
-        | {mode: 'removeArr'; force?: true; items: string | [unknown, ...unknown[]]}
-        | {mode: 'renameArr'; renames: _ModRenameArrRename | [_ModRenameArrRename, ..._ModRenameArrRename[]]}
+        | {mode: 'removeArr'; force?: true; names: string | string[]; items?: never}
+        | {mode: 'removeArr'; force?: true; items: string | unknown[]; names?: never}
+        | {mode: 'renameArr'; renames: _ModRenameArrRename | _ModRenameArrRename[]}
         | {mode: 'setProp'; prop?: string; value: unknown}
         | {mode: 'calculateProp'; prop: string; formula: string}
         | {
@@ -19745,13 +9828,13 @@ export interface _ModObject {
                 /**
                  * @minItems 1
                  */
-                spells: [string, ...string[]]
+                spells: string[]
               }
             }
             /**
              * @minItems 1
              */
-            will?: [string, ...string[]]
+            will?: string[]
             daily?: _ModAdditionalSpellAddRemoveObject
             weekly?: _ModAdditionalSpellAddRemoveObject
             monthly?: _ModAdditionalSpellAddRemoveObject
@@ -19760,115 +9843,72 @@ export interface _ModObject {
         | {
             mode: 'addSkills'
             skills: {
-              /**
-               * - 1: Proficient
-               * - 2: Expertise
-               *
-               * This interface was referenced via the `patternProperty` "".
-               *
-               * This interface was referenced via the `patternProperty` "".
-               */
-              [k: string]: 1 | 2
+              athletics?: ProficiencyLevel
+              acrobatics?: ProficiencyLevel
+              'sleight of hand'?: ProficiencyLevel
+              stealth?: ProficiencyLevel
+              arcana?: ProficiencyLevel
+              history?: ProficiencyLevel
+              investigation?: ProficiencyLevel
+              nature?: ProficiencyLevel
+              religion?: ProficiencyLevel
+              'animal handling'?: ProficiencyLevel
+              insight?: ProficiencyLevel
+              medicine?: ProficiencyLevel
+              perception?: ProficiencyLevel
+              survival?: ProficiencyLevel
+              deception?: ProficiencyLevel
+              intimidation?: ProficiencyLevel
+              performance?: ProficiencyLevel
+              persuasion?: ProficiencyLevel
             }
           }
         | {
             mode: 'addSaves'
             saves: {
-              /**
-               * - 1: Proficient
-               * - 2: Expertise
-               *
-               * This interface was referenced via the `patternProperty` "".
-               *
-               * This interface was referenced via the `patternProperty` "".
-               */
-              [k: string]: 1 | 2
+              str?: ProficiencyLevel
+              dex?: ProficiencyLevel
+              con?: ProficiencyLevel
+              int?: ProficiencyLevel
+              wis?: ProficiencyLevel
+              cha?: ProficiencyLevel
             }
           }
-        | {
-            mode: 'addAllSkills'
-            /**
-             * - 1: Proficient
-             * - 2: Expertise
-             *
-             * This interface was referenced via the `patternProperty` "".
-             *
-             * This interface was referenced via the `patternProperty` "".
-             */
-            skills: 1 | 2
-          }
-        | {
-            mode: 'addAllSaves'
-            /**
-             * - 1: Proficient
-             * - 2: Expertise
-             *
-             * This interface was referenced via the `patternProperty` "".
-             *
-             * This interface was referenced via the `patternProperty` "".
-             */
-            saves: 1 | 2
-          }
-        | {mode: 'addSenses'; senses: _ModSenseObject | [_ModSenseObject, ..._ModSenseObject[]]}
+        | {mode: 'addAllSkills'; skills: ProficiencyLevel}
+        | {mode: 'addAllSaves'; saves: ProficiencyLevel}
+        | {mode: 'addSenses'; senses: _ModSenseObject | _ModSenseObject[]}
         | {mode: 'scalarAddProp'; prop: string; scalar: number}
         | {mode: 'scalarMultProp'; prop: string; scalar: number; floor?: true}
         | {mode: 'scalarAddHit'; scalar: number}
         | {mode: 'scalarAddDc'; scalar: number}
-        | {
-            mode: 'maxSize'
-            /**
-             * - F: Fine
-             * - D: Diminutive
-             * - T: Tiny
-             * - S: Small
-             * - M: Medium
-             * - L: Large
-             * - H: Huge
-             * - G: Gargantuan
-             * - C: Colossal
-             * - V: Varies.
-             */
-            max: 'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
-          }
+        | {mode: 'maxSize'; max: Size}
         | {mode: 'scalarMultXp'; scalar: number; floor?: true}
         | {mode: 'prefixSuffixStringProp'; prop: string; prefix?: string; suffix?: string}
-        | {mode: 'prefixSuffixStringProp'; prefix?: string; suffix?: string}
+        | {mode: 'prefixSuffixStringProp'; prefix?: string; suffix?: string; prop?: never}
       )[]
 }
-export interface _ModRenameArrRename {
-  rename: string
-  with: string
-}
-export interface _ModAdditionalSpellReplacementObject {
+export type _ModRenameArrRename = {rename: string; with: string}
+export type _ModAdditionalSpellReplacementObject = {
   /**
    * @minItems 1
    *
    * This interface was referenced by `_ModAdditionalSpellReplacementObject`'s JSON-Schema definition
    * via the `patternProperty` "^(0|[1-9][0-9]?e?)$".
    */
-  [k: string]: [{replace: string; with: string}, ...{replace: string; with: string}[]]
+  [k: string]: {replace: string; with: string}[]
 }
-export interface _ModAdditionalSpellAddRemoveObject {
+export type _ModAdditionalSpellAddRemoveObject = {
   /**
    * @minItems 1
    *
    * This interface was referenced by `_ModAdditionalSpellAddRemoveObject`'s JSON-Schema definition
    * via the `patternProperty` "^(0|[1-9][0-9]?e?)$".
    */
-  [k: string]: [string, ...string[]]
+  [k: string]: string[]
 }
-export interface _ModSenseObject {
-  type: 'blindsight' | 'darkvision' | 'tremorsense' | 'truesight'
-  range: number
-}
-export interface _PreserveObject {
-  /**
-   * This interface was referenced by `_PreserveObject`'s JSON-Schema definition
-   * via the `patternProperty` ".*".
-   */
-  [k: string]: true
-}
-export interface CreatureData {
+export type _ModSenseObject = {type: 'blindsight' | 'darkvision' | 'tremorsense' | 'truesight'; range: number}
+export type _PreserveObject = {[k: string]: true}
+export type CreatureData = {
   name?: string
   /**
    * Used anywhere a shortened form of the creatures name is required (e.g. in legendary action headers).
@@ -19878,202 +9918,55 @@ export interface CreatureData {
    * Alternatively use "true" if the "shortName" should be an exact copy of the creature's "name".
    */
   shortName?: string | boolean
-  alias?: Alias1
-  group?: Group1
+  alias?: Alias
+  group?: Group
   /**
    * Used in sidekicks, which can have levels (and generally do not have alignment)
    */
   level?: number
-  /**
-   * Items: - F: Fine
-   * - D: Diminutive
-   * - T: Tiny
-   * - S: Small
-   * - M: Medium
-   * - L: Large
-   * - H: Huge
-   * - G: Gargantuan
-   * - C: Colossal
-   * - V: Varies.
-   */
-  size?: ('T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V')[]
+  size?: Size[]
   sizeNote?: string
   type?:
     | {
-        type:
-          | 'aberration'
-          | 'beast'
-          | 'celestial'
-          | 'construct'
-          | 'dragon'
-          | 'elemental'
-          | 'fey'
-          | 'fiend'
-          | 'giant'
-          | 'humanoid'
-          | 'monstrosity'
-          | 'ooze'
-          | 'plant'
-          | 'undead'
-          | 'vehicle'
-          | 'special'
-          | {
-              choose: (
-                | 'aberration'
-                | 'beast'
-                | 'celestial'
-                | 'construct'
-                | 'dragon'
-                | 'elemental'
-                | 'fey'
-                | 'fiend'
-                | 'giant'
-                | 'humanoid'
-                | 'monstrosity'
-                | 'ooze'
-                | 'plant'
-                | 'undead'
-                | 'vehicle'
-                | 'special'
-              )[]
-            }
+        type: CreatureType | {choose: CreatureType[]}
         typeHidden?: true
         /**
          * Size of the individual creatures that make up the swarm.
          */
-        swarmSize?:
-          /**
-           * - F: Fine
-           * - D: Diminutive
-           * - T: Tiny
-           * - S: Small
-           * - M: Medium
-           * - L: Large
-           * - H: Huge
-           * - G: Gargantuan
-           * - C: Colossal
-           * - V: Varies.
-           */
-          'T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V'
+        swarmSize?: Size
         tags?: (string | {tag: string; prefix: string; prefixHidden?: true})[]
         sidekickType?: 'expert' | 'spellcaster' | 'warrior'
         sidekickTags?: (string | {tag: string; prefix: string; prefixHidden?: true})[]
         sidekickHidden?: true
         note?: string
       }
-    | 'aberration'
-    | 'beast'
-    | 'celestial'
-    | 'construct'
-    | 'dragon'
-    | 'elemental'
-    | 'fey'
-    | 'fiend'
-    | 'giant'
-    | 'humanoid'
-    | 'monstrosity'
-    | 'ooze'
-    | 'plant'
-    | 'undead'
-    | 'vehicle'
-    | 'special'
+    | CreatureType
   typeNote?: string
-  source?: string
+  source?: Source
   /**
    * Sub-source text that is shown when hovered.
    */
   sourceSub?: string
-  otherSources?: OtherSources1
-  referenceSources?: ReferenceSources1
-  reprintedAs?: ReprintedAs1
-  /**
-   * Prefer "reprintedAs", where available.
-   */
-  isReprinted?: true
+  otherSources?: OtherSources
+  referenceSources?: ReferenceSources
+  reprintedAs?: ReprintedAs
+  isReprinted?: IsReprinted
   alignment?: (
-    /**
-     * - L: Lawful
-     * - N: Neutral
-     * - NX: Neutral (law/chaos axis)
-     * - NY: Neutral (good/evil axis)
-     * - C: Chaotic
-     * - G: Good
-     * - E: Evil
-     * - U: Unaligned
-     * - A: Any
-     */
-    | ('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')
-    | {
-        /**
-         * Items: - L: Lawful
-         * - N: Neutral
-         * - NX: Neutral (law/chaos axis)
-         * - NY: Neutral (good/evil axis)
-         * - C: Chaotic
-         * - G: Good
-         * - E: Evil
-         * - U: Unaligned
-         * - A: Any
-         */
-        alignment: ('L' | 'N' | 'NX' | 'NY' | 'C' | 'G' | 'E' | 'U' | 'A')[]
-        chance?: number
-        note?: string
-      }
-    | {special: string}
+    | Alignment
+    | {alignment: Alignment[]; chance?: number; note?: string; special?: never}
+    | {special: string; alignment?: never; chance?: never; note?: never}
   )[]
   alignmentPrefix?: string
-  ac?: ({ac: number; from?: string[]; condition?: string; braces?: true} | {special: string} | number)[]
-  hp?: {average: number; formula: string; isTemporary?: true} | {special: string; isTemporary?: true}
-  speed?:
-    | {
-        walk?: {number: number; condition: string} | number | true
-        burrow?: {number: number; condition: string} | number | true
-        climb?: {number: number; condition: string} | number | true
-        fly?: {number: number; condition: string} | number | true
-        canHover?: true
-        swim?: {number: number; condition: string} | number | true
-        choose?: {
-          /**
-           * @minItems 2
-           */
-          from: [
-            'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-            'walk' | 'burrow' | 'climb' | 'fly' | 'swim',
-            ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]
-          ]
-          amount: number
-          note?: string
-        }
-        alternate?: {
-          walk?: ({number: number; condition: string} | number | true)[]
-          burrow?: ({number: number; condition: string} | number | true)[]
-          climb?: ({number: number; condition: string} | number | true)[]
-          fly?: ({number: number; condition: string} | number | true)[]
-          swim?: ({number: number; condition: string} | number | true)[]
-          [k: string]: unknown
-        }
-        /**
-         * @minItems 1
-         */
-        hidden?: ['walk' | 'burrow' | 'climb' | 'fly' | 'swim', ...('walk' | 'burrow' | 'climb' | 'fly' | 'swim')[]]
-      }
+  ac?: (
+    | {ac: number; from?: string[]; condition?: string; braces?: true; special?: never}
+    | {special: string; ac?: never; braces?: never; condition?: never; from?: never}
     | number
-    | 'Varies'
-  initiative?:
-    | {
-        initiative?: number
-        /**
-         * - 1: Proficient
-         * - 2: Expertise
-         *
-         * This interface was referenced via the `patternProperty` "".
-         *
-         * This interface was referenced via the `patternProperty` "".
-         */
-        proficiency?: 1 | 2
-        advantageMode?: 'adv' | 'dis'
-      }
-    | number
+  )[]
+  hp?:
+    | {average: number; formula: string; isTemporary?: true; special?: never}
+    | {special: string; isTemporary?: true; average?: never; formula?: never}
+  speed?: Speed
+  initiative?: {initiative?: number; proficiency?: ProficiencyLevel; advantageMode?: 'adv' | 'dis'} | number
   str?: number | null | {special: string}
   dex?: number | null | {special: string}
   con?: number | null | {special: string}
@@ -20120,9 +10013,7 @@ export interface CreatureData {
         'sleight of hand'?: string
         stealth?: string
         survival?: string
-        [k: string]: unknown
       }
-      [k: string]: unknown
     }[]
     special?: Entry
   }
@@ -20184,110 +10075,101 @@ export interface CreatureData {
         displayName?: string
       }
   )[]
-  senses?: [string, ...string[]] | null
+  senses?: string[] | null
   passive?: number | string | null
-  languages?: [string, ...string[]] | null
+  languages?: string[] | null
   pbNote?: string
   cr?: string | {cr: string; lair?: string; coven?: string; xp?: number; xpLair?: number; xpMythic?: number}
-  vulnerable?: DamageVulnerabilityArray1
-  resist?: DamageResistArray1
-  immune?: DamageImmunityArray1
-  conditionImmune?: ConditionImmunityArray1
+  vulnerable?: DamageVulnerabilityArray
+  resist?: DamageResistArray
+  immune?: DamageImmunityArray
+  conditionImmune?: ConditionImmunityArray
   spellcasting?: EntrySpellcasting[] | null
   trait?:
-    | [
-        {
-          name: string
-          entries: Entry[]
-          type?: 'entries' | 'inset'
-          /**
-           * Forces a sort order. Traits with sort orders will always be arranged before those without.
-           */
-          sort?: number
-        },
-        ...{
-          name: string
-          entries: Entry[]
-          type?: 'entries' | 'inset'
-          /**
-           * Forces a sort order. Traits with sort orders will always be arranged before those without.
-           */
-          sort?: number
-        }[]
-      ]
+    | {
+        name: string
+        entries: Entry[]
+        type?: 'entries' | 'inset'
+        /**
+         * Forces a sort order. Traits with sort orders will always be arranged before those without.
+         */
+        sort?: number
+      }[]
     | null
   actionNote?: string
   /**
    * @minItems 1
    */
-  actionHeader?: [Entry, ...Entry[]]
-  action?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
+  actionHeader?: Entry[]
+  action?: {name: string; entries: Entry[]}[] | null
   bonusNote?: string
   /**
    * @minItems 1
    */
-  bonusHeader?: [Entry, ...Entry[]]
-  bonus?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
+  bonusHeader?: Entry[]
+  bonus?: {name: string; entries: Entry[]}[] | null
   reactionNote?: string
   /**
    * @minItems 1
    */
-  reactionHeader?: [Entry, ...Entry[]]
-  reaction?: [{name: string; entries: Entry[]}, ...{name: string; entries: Entry[]}[]] | null
-  legendaryGroup?: {name: string; source: string}
+  reactionHeader?: Entry[]
+  reaction?: {name: string; entries: Entry[]}[] | null
+  legendaryGroup?: {name: string; source: Source}
   legendaryActions?: number
   legendaryActionsLair?: number
   legendaryActionsLairCondition?: string
   /**
    * @minItems 1
    */
-  legendaryHeader?: [Entry, ...Entry[]]
-  legendary?: [{name?: string; entries: Entry[]}, ...{name?: string; entries: Entry[]}[]] | null
+  legendaryHeader?: Entry[]
+  legendary?: {name?: string; entries: Entry[]}[] | null
   /**
    * @minItems 1
    */
-  mythicHeader?: [Entry, ...Entry[]]
-  mythic?: [{name?: string; entries: Entry[]}, ...{name?: string; entries: Entry[]}[]] | null
+  mythicHeader?: Entry[]
+  mythic?: {name?: string; entries: Entry[]}[] | null
   variant?:
     | (
         | {
             name: string
             type: 'variant'
-            source?: string
-            page?: string | number
+            source?: Source
+            page?: Page
             data?: _EntryDataData
             id?: string
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             entries: Entry[]
-            token?: {name: string; source: string; page?: string | number; [k: string]: unknown}
+            token?: {name: string; source: Source; page?: Page}
             _version?:
-              {name?: string; source?: string; addAs: string} | {name?: string; source?: string; addHeadersAs: string}
+              | {name?: string; source?: Source; addAs: string; addHeadersAs?: never}
+              | {name?: string; source?: Source; addHeadersAs: string; addAs?: never}
           }
         | {
             name?: string
             type: 'inset'
-            source?: string
-            page?: string | number
+            source?: Source
+            page?: Page
             data?: _EntryDataData
             id?: string
-            srd?: boolean | string
-            srd52?: boolean | string
-            basicRules?: true
-            basicRules2024?: true
+            srd?: Srd
+            srd52?: Srd
+            basicRules?: BasicRules
+            basicRules2024?: BasicRules
             entries: Entry[]
             style?: string
-            token?: {name: string; source: string; page?: string | number; [k: string]: unknown}
+            token?: {name: string; source: Source; page?: Page}
             _version?:
-              {name?: string; source?: string; addAs: string} | {name?: string; source?: string; addHeadersAs: string}
+              | {name?: string; source?: Source; addAs: string; addHeadersAs?: never}
+              | {name?: string; source?: Source; addHeadersAs: string; addAs?: never}
           }
       )[]
     | null
-  page?: string | number
+  page?: Page
   familiar?: true | null
-  additionalSources?: AdditionalSources1
+  additionalSources?: AdditionalSources
   hasToken?: true
   tokenCredit?: string
   tokenCustom?: true
@@ -20302,123 +10184,64 @@ export interface CreatureData {
   /**
    * @minItems 1
    */
-  environment?: [
-    (
-      | 'any'
-      | 'underwater'
-      | 'coastal'
-      | 'mountain'
-      | 'grassland'
-      | 'hill'
-      | 'arctic'
-      | 'urban'
-      | 'forest'
-      | 'swamp'
-      | 'underdark'
-      | 'desert'
-      | 'badlands'
-      | 'farmland'
-      | 'planar'
-      | 'planar, transitive'
-      | 'planar, elemental'
-      | 'planar, inner'
-      | 'planar, upper'
-      | 'planar, lower'
-      | 'planar, feywild'
-      | 'planar, shadowfell'
-      | 'planar, water'
-      | 'planar, earth'
-      | 'planar, fire'
-      | 'planar, air'
-      | 'planar, ooze'
-      | 'planar, magma'
-      | 'planar, ash'
-      | 'planar, ice'
-      | 'planar, elemental chaos'
-      | 'planar, ethereal'
-      | 'planar, astral'
-      | 'planar, arborea'
-      | 'planar, arcadia'
-      | 'planar, beastlands'
-      | 'planar, bytopia'
-      | 'planar, elysium'
-      | 'planar, mount celestia'
-      | 'planar, ysgard'
-      | 'planar, abyss'
-      | 'planar, acheron'
-      | 'planar, carceri'
-      | 'planar, gehenna'
-      | 'planar, hades'
-      | 'planar, nine hells'
-      | 'planar, pandemonium'
-      | 'planar, limbo'
-      | 'planar, mechanus'
-      | 'planar, outlands'
-      | 'planar, emerald dream'
-      | 'planar, twisting nether'
-    ),
-    ...(
-      | 'any'
-      | 'underwater'
-      | 'coastal'
-      | 'mountain'
-      | 'grassland'
-      | 'hill'
-      | 'arctic'
-      | 'urban'
-      | 'forest'
-      | 'swamp'
-      | 'underdark'
-      | 'desert'
-      | 'badlands'
-      | 'farmland'
-      | 'planar'
-      | 'planar, transitive'
-      | 'planar, elemental'
-      | 'planar, inner'
-      | 'planar, upper'
-      | 'planar, lower'
-      | 'planar, feywild'
-      | 'planar, shadowfell'
-      | 'planar, water'
-      | 'planar, earth'
-      | 'planar, fire'
-      | 'planar, air'
-      | 'planar, ooze'
-      | 'planar, magma'
-      | 'planar, ash'
-      | 'planar, ice'
-      | 'planar, elemental chaos'
-      | 'planar, ethereal'
-      | 'planar, astral'
-      | 'planar, arborea'
-      | 'planar, arcadia'
-      | 'planar, beastlands'
-      | 'planar, bytopia'
-      | 'planar, elysium'
-      | 'planar, mount celestia'
-      | 'planar, ysgard'
-      | 'planar, abyss'
-      | 'planar, acheron'
-      | 'planar, carceri'
-      | 'planar, gehenna'
-      | 'planar, hades'
-      | 'planar, nine hells'
-      | 'planar, pandemonium'
-      | 'planar, limbo'
-      | 'planar, mechanus'
-      | 'planar, outlands'
-      | 'planar, emerald dream'
-      | 'planar, twisting nether'
-    )[]
-  ]
+  environment?: (
+    | 'any'
+    | 'underwater'
+    | 'coastal'
+    | 'mountain'
+    | 'grassland'
+    | 'hill'
+    | 'arctic'
+    | 'urban'
+    | 'forest'
+    | 'swamp'
+    | 'underdark'
+    | 'desert'
+    | 'badlands'
+    | 'farmland'
+    | 'planar'
+    | 'planar, transitive'
+    | 'planar, elemental'
+    | 'planar, inner'
+    | 'planar, upper'
+    | 'planar, lower'
+    | 'planar, feywild'
+    | 'planar, shadowfell'
+    | 'planar, water'
+    | 'planar, earth'
+    | 'planar, fire'
+    | 'planar, air'
+    | 'planar, ooze'
+    | 'planar, magma'
+    | 'planar, ash'
+    | 'planar, ice'
+    | 'planar, elemental chaos'
+    | 'planar, ethereal'
+    | 'planar, astral'
+    | 'planar, arborea'
+    | 'planar, arcadia'
+    | 'planar, beastlands'
+    | 'planar, bytopia'
+    | 'planar, elysium'
+    | 'planar, mount celestia'
+    | 'planar, ysgard'
+    | 'planar, abyss'
+    | 'planar, acheron'
+    | 'planar, carceri'
+    | 'planar, gehenna'
+    | 'planar, hades'
+    | 'planar, nine hells'
+    | 'planar, pandemonium'
+    | 'planar, limbo'
+    | 'planar, mechanus'
+    | 'planar, outlands'
+    | 'planar, emerald dream'
+    | 'planar, twisting nether'
+  )[]
   /**
    * @minItems 1
    */
-  treasure?: [
-    'any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics',
-    ...('any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics')[]
-  ]
+  treasure?: ('any' | 'individual' | 'arcana' | 'armaments' | 'implements' | 'relics')[]
   soundClip?: MediaHref
   dragonCastingColor?:
     'black' | 'blue' | 'green' | 'red' | 'white' | 'brass' | 'bronze' | 'copper' | 'gold' | 'silver' | 'deep' | 'spirit'
@@ -20573,54 +10396,9 @@ export interface CreatureData {
    * - CW: Class, Wizard
    */
   spellcastingTags?: ('P' | 'I' | 'F' | 'S' | 'O' | 'CA' | 'CB' | 'CC' | 'CD' | 'CP' | 'CR' | 'CS' | 'CL' | 'CW')[]
-  /**
-   * Items: - A: Acid
-   * - B: Bludgeoning
-   * - C: Cold
-   * - F: Fire
-   * - O: Force
-   * - L: Lightning
-   * - N: Necrotic
-   * - P: Piercing
-   * - I: Poison
-   * - Y: Psychic
-   * - R: Radiant
-   * - S: Slashing
-   * - T: Thunder
-   */
-  damageTags?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
-  /**
-   * Items: - A: Acid
-   * - B: Bludgeoning
-   * - C: Cold
-   * - F: Fire
-   * - O: Force
-   * - L: Lightning
-   * - N: Necrotic
-   * - P: Piercing
-   * - I: Poison
-   * - Y: Psychic
-   * - R: Radiant
-   * - S: Slashing
-   * - T: Thunder
-   */
-  damageTagsSpell?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
-  /**
-   * Items: - A: Acid
-   * - B: Bludgeoning
-   * - C: Cold
-   * - F: Fire
-   * - O: Force
-   * - L: Lightning
-   * - N: Necrotic
-   * - P: Piercing
-   * - I: Poison
-   * - Y: Psychic
-   * - R: Radiant
-   * - S: Slashing
-   * - T: Thunder
-   */
-  damageTagsLegendary?: ('A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T')[]
+  damageTags?: DataDamageTags[]
+  damageTagsSpell?: DataDamageTags[]
+  damageTagsLegendary?: DataDamageTags[]
   /**
    * Items: - AOE: Has Areas of Effect
    * - CUR: Inflicts Curse
@@ -20641,7 +10419,7 @@ export interface CreatureData {
    *
    * Items: A UID, e.g. "longsword|phb"
    */
-  attachedItems?: [string, ...string[]]
+  attachedItems?: string[]
   conditionInflict?: TagsConditions
   conditionInflictLegendary?: TagsConditions
   conditionInflictSpell?: TagsConditions
@@ -20652,7 +10430,7 @@ export interface CreatureData {
    * Intended for homebrew use only.
    */
   footer?: Entry[]
-  legacy?: true
+  legacy?: Legacy
   /**
    * The spell used to summon this creature; specifically for TCE-esque summon spells.
    */
@@ -20676,7 +10454,7 @@ export interface CreatureData {
    *
    * E.g. "axe beak|mm".
    */
-  seeAlsoItem?: [string, ...string[]]
+  seeAlsoItem?: string[]
   /**
    * An internal flag indicating this creature is a copy of another, and is a temporary/placeholder entry which will be factored out using the "_copy" format at a later date.
    */
@@ -20684,7 +10462,7 @@ export interface CreatureData {
   _versions?: (
     | {
         name: string
-        source: string
+        source: Source
         _mod?: _ModObject
         /**
          * Note that this is currently largely unsupported and unstable, and may be adjusted/removed in future.
@@ -20694,47 +10472,48 @@ export interface CreatureData {
          * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
          */
         _preserve?: _PreserveObject
-        [k: string]: unknown
       }
     | {
         _abstract: {
           name: string
-          source: string
+          source: Source
           _mod: _ModObject
           /**
            * Note that, by default, all properties are preserved for a version. To avoid preserving properties, pass an empty object `{}`.
            */
           _preserve?: _PreserveObject
-          [k: string]: unknown
         }
         /**
          * @minItems 1
          */
-        _implementations: [
-          {_variables: {[k: string]: unknown}; [k: string]: unknown},
-          ...{_variables: {[k: string]: unknown}; [k: string]: unknown}[]
-        ]
+        _implementations: {_variables: {[k: string]: unknown}}[]
+        _mod?: never
+        _preserve?: never
+        _templates?: never
+        name?: never
+        source?: never
       }
-    | CreatureData
+    | (CreatureData & {
+        _abstract?: never
+        _implementations?: never
+        _mod?: never
+        _preserve?: never
+        _templates?: never
+      })
   )[]
   hasFluff?: true
   hasFluffImages?: true
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
 }
-export interface CopyBlockCopyGeneric {
+export type CopyBlockCopyGeneric = {
   _mod?: _ModObject
   _templates?: _TemplatesArray
-  _preserve?: {
-    /**
-     * This interface was referenced via the `patternProperty` ".*".
-     */
-    [k: string]: true
-  }
+  _preserve?: {[k: string]: true}
   name: string
-  source: string
+  source: Source
   /**
    * Used in deity data
    */
@@ -20750,11 +10529,11 @@ export interface CopyBlockCopyGeneric {
   /**
    * Used in subclass data
    */
-  classSource?: string
+  classSource?: Source
   /**
    * Used in subclass feature data
    */
-  subclassSource?: string
+  subclassSource?: Source
   /**
    * Used in subclass feature data
    */
@@ -20770,15 +10549,15 @@ export interface CopyBlockCopyGeneric {
   /**
    * Used in race feature data
    */
-  raceSource?: string
+  raceSource?: Source
 }
-export interface Time {
+export type Time = {
   number?: number
   unit: 'action' | 'bonus' | 'reaction' | 'round' | 'minute' | 'hour' | 'special'
   condition?: string
   note?: string
 }
-export interface _DurationEffectItem {
+export type _DurationEffectItem = {
   type: 'instant' | 'timed' | 'permanent' | 'special'
   duration?: {
     type: 'turn' | 'round' | 'minute' | 'hour' | 'day' | 'week' | 'month' | 'year'
@@ -20794,21 +10573,22 @@ export interface _DurationEffectItem {
   ends?: ('dispel' | 'trigger' | 'discharge')[]
   condition?: string
 }
-export interface ScalingLevelDiceItem {
+export type ScalingLevelDiceItem = {
   label?: string
   scaling?: {
     /**
-     * This interface was referenced via the `patternProperty` "\d+".
+     * This interface was referenced by `ScalingLevelDiceItem`'s JSON-Schema definition
+     * via the `patternProperty` "\d+".
      */
     [k: string]: string
   }
 }
-export interface Action {
+export type Action = {
   name: string
   entries: Entry[]
-  source: string
-  page: string | number
-  reprintedAs?: ReprintedAs1
+  source: Source
+  page: Page
+  reprintedAs?: ReprintedAs
   /**
    * UID of a "variantrule" to be linked as a footnote in the action.
    */
@@ -20821,16 +10601,16 @@ export interface Action {
    *
    * Ex.: "disarm|dmg".
    */
-  seeAlsoAction?: [string, ...string[]]
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  seeAlsoAction?: string[]
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
 }
-export interface _Item {
+export type _Item = {
   name: string
-  alias?: Alias1
-  group?: Group1
+  alias?: Alias
+  group?: Group
   /**
    * - $|DMG: Treasure
    * - $A|DMG: Treasure (Art Object)
@@ -21106,20 +10886,15 @@ export interface _Item {
     | 'WD|DMG'
     | 'WD|XDMG'
   rarity:
-    | 'rare'
-    | 'uncommon'
-    | 'very rare'
-    | 'legendary'
-    | 'artifact'
-    | 'common'
+    | Rarity
     /**
      * "none" is for mundane items. "unknown (magic)" is for miscellaneous magical items. "unknown" is for miscellaneous mundane items. "varies" is for item groups, or for magic variants, where it has the special functionality of maintaining a base item's rarity when creating specific variants.
      */
     | ('none' | 'unknown' | 'unknown (magic)' | 'varies')
-  source: string
-  page?: string | number
-  additionalSources?: AdditionalSources1
-  reprintedAs?: ReprintedAs1
+  source: Source
+  page?: Page
+  additionalSources?: AdditionalSources
+  reprintedAs?: ReprintedAs
   baseItem?: string
   ac?: number
   age?: 'futuristic' | 'modern' | 'renaissance'
@@ -21132,22 +10907,7 @@ export interface _Item {
    * The versatile or alternative damage dice of the weapon, e.g. "1d10"
    */
   dmg2?: string
-  /**
-   * - A: Acid
-   * - B: Bludgeoning
-   * - C: Cold
-   * - F: Fire
-   * - O: Force
-   * - L: Lightning
-   * - N: Necrotic
-   * - P: Piercing
-   * - I: Poison
-   * - Y: Psychic
-   * - R: Radiant
-   * - S: Slashing
-   * - T: Thunder
-   */
-  dmgType?: 'A' | 'B' | 'C' | 'F' | 'O' | 'L' | 'N' | 'P' | 'I' | 'Y' | 'R' | 'S' | 'T'
+  dmgType?: DataDamageTags
   entries?: Entry[]
   additionalEntries?: Entry[]
   property?: ItemPropertyOrWrapperArray
@@ -21159,10 +10919,10 @@ export interface _Item {
    */
   reqAttuneAlt?: string | boolean
   curse?: boolean
-  vulnerable?: DamageVulnerabilityArray1
-  resist?: DamageResistArray1
-  immune?: DamageImmunityArray1
-  conditionImmune?: ConditionImmunityArray1
+  vulnerable?: DamageVulnerabilityArray
+  resist?: DamageResistArray
+  immune?: DamageImmunityArray
+  conditionImmune?: ConditionImmunityArray
   /**
    * A descriptive field that can be used to complete entries in variants.
    */
@@ -21194,12 +10954,7 @@ export interface _Item {
   value?: number | null
   valueMult?: number
   valueRarity?:
-    | 'rare'
-    | 'uncommon'
-    | 'very rare'
-    | 'legendary'
-    | 'artifact'
-    | 'common'
+    | Rarity
     /**
      * "none" is for mundane items. "unknown (magic)" is for miscellaneous magical items. "unknown" is for miscellaneous mundane items. "varies" is for item groups, or for magic variants, where it has the special functionality of maintaining a base item's rarity when creating specific variants.
      */
@@ -21254,7 +11009,7 @@ export interface _Item {
   optionalfeatures?: ItemOptionalfeatures
   classFeatures?: ItemClassFeatures
   attachedSpells?:
-    | [string, ...string[]]
+    | string[]
     /**
      * Attached spells broken down by usage type.
      */
@@ -21271,7 +11026,7 @@ export interface _Item {
          * Optionally specify the ability score used for e.g. racial spellcasting
          */
         ability?:
-          | {choose: ('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]}
+          | {choose: AbilityScoreAbbreviation[]}
           /**
            * "inherit" is used for special cases, where the ability score matches a choice the player made when taking the feature
            */
@@ -21302,9 +11057,9 @@ export interface _Item {
   bonusProficiencyBonus?: string
   bonusSavingThrowConcentration?: string
   modifySpeed?: ItemModifySpeed
-  otherSources?: OtherSources1
-  referenceSources?: ReferenceSources1
-  legacy?: true
+  otherSources?: OtherSources
+  referenceSources?: ReferenceSources
+  legacy?: Legacy
   /**
    * If the item's pack contents should be treated as one atomic unit, rather than handled as individual sub-items.
    */
@@ -21318,12 +11073,7 @@ export interface _Item {
      * Value in cubic feet.
      */
     volume?: number[]
-    item?: {
-      /**
-       * This interface was referenced via the `patternProperty` ".*".
-       */
-      [k: string]: number
-    }[]
+    item?: {[k: string]: number}[]
     /**
      * If the container renders its contents weightless.
      */
@@ -21354,7 +11104,7 @@ export interface _Item {
    *
    * Ex.: "deck of many things|dmg".
    */
-  seeAlsoDeck?: [string, ...string[]]
+  seeAlsoDeck?: string[]
   /**
    * @minItems 1
    *
@@ -21362,7 +11112,7 @@ export interface _Item {
    *
    * Ex.: "rowboat|gos".
    */
-  seeAlsoVehicle?: [string, ...string[]]
+  seeAlsoVehicle?: string[]
   reqAttuneTags?: ReqAttuneTags
   reqAttuneAltTags?: ReqAttuneTags
   miscTags?: ItemMiscTags
@@ -21379,21 +11129,17 @@ export interface _Item {
    * Whether this item has references within its data to dedicated "itemEntry"s.
    */
   hasRefs?: boolean
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
 }
-export interface _ItemAttachedSpellsFrequency {
-  [k: string]: _ItemAttachedSpellsArrayOfSpell
-}
-export interface _ItemAttachedSpellsCharges {
-  [k: string]: _ItemAttachedSpellsArrayOfSpell
-}
+export type _ItemAttachedSpellsFrequency = {[k: string]: _ItemAttachedSpellsArrayOfSpell}
+export type _ItemAttachedSpellsCharges = {[k: string]: _ItemAttachedSpellsArrayOfSpell}
 /**
  * Item ability score adjustments.
  */
-export interface ItemAbility {
+export type ItemAbility = {
   choose?: {from: ('str' | 'dex' | 'con' | 'int' | 'wis' | 'cha')[]; count?: number; amount?: number}[]
   static?: {str?: number; dex?: number; con?: number; int?: number; wis?: number; cha?: number}
   str?: number
@@ -21402,9 +11148,8 @@ export interface ItemAbility {
   int?: number
   wis?: number
   cha?: number
-  [k: string]: unknown
 }
-export interface ItemModifySpeed {
+export type ItemModifySpeed = {
   multiply?: {walk?: number; burrow?: number; climb?: number; fly?: number; swim?: number; '*'?: number}
   static?: {walk?: number; burrow?: number; climb?: number; fly?: number; swim?: number; '*'?: number}
   equal?: {
@@ -21416,15 +11161,7 @@ export interface ItemModifySpeed {
   }
   bonus?: {walk?: number; burrow?: number; climb?: number; fly?: number; swim?: number; '*'?: number}
 }
-export interface ItemMasteriesProgression1 {
-  '*'?: number
-  /**
-   * This interface was referenced by `ItemMasteriesProgression1`'s JSON-Schema definition
-   * via the `patternProperty` "^\d+$".
-   */
-  [k: string]: number | undefined
-}
-export interface _AdditionalSpellObject {
+export type _AdditionalSpellObject = {
   /**
    * Spells gained when gaining a particular feature, regardless of level or caster level
    */
@@ -21442,7 +11179,7 @@ export interface _AdditionalSpellObject {
    */
   [k: string]: _AdditionalSpellArrayOfStringOrFilterObject | _AdditionalSpellLevelObject | undefined
 }
-export interface _AdditionalSpellLevelObject {
+export type _AdditionalSpellLevelObject = {
   /**
    * Spells which recharge on short or long rest
    */
@@ -21472,7 +11209,7 @@ export interface _AdditionalSpellLevelObject {
    */
   _?: _AdditionalSpellArrayOfStringOrFilterObject
 }
-export interface _AdditionalSpellRechargeObject {
+export type _AdditionalSpellRechargeObject = {
   pb?: _AdditionalSpellArrayOfStringOrFilterObject
   pbe?: _AdditionalSpellArrayOfStringOrFilterObject
   halfPb?: _AdditionalSpellArrayOfStringOrFilterObject
@@ -21486,72 +11223,62 @@ export interface _AdditionalSpellRechargeObject {
   mod?: _AdditionalSpellArrayOfStringOrFilterObject
   [k: string]: _AdditionalSpellArrayOfStringOrFilterObject | undefined
 }
-export interface Status {
+export type _ConditionDiseaseBase = {
   name: string
-  alias?: Alias1
+  alias?: Alias
   entries: Entry[]
-  source: string
-  page?: string | number
-  otherSources?: OtherSources1
-  referenceSources?: ReferenceSources1
-  reprintedAs?: ReprintedAs1
+  source: Source
+  page?: Page
+  otherSources?: OtherSources
+  referenceSources?: ReferenceSources
+  reprintedAs?: ReprintedAs
   hasFluff?: boolean
   hasFluffImages?: boolean
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
 }
-export interface Disease {
+export type Disease = {
   name: string
-  alias?: Alias1
+  alias?: Alias
   entries: Entry[]
-  source: string
-  page?: string | number
-  otherSources?: OtherSources1
-  referenceSources?: ReferenceSources1
-  reprintedAs?: ReprintedAs1
+  source: Source
+  page?: Page
+  otherSources?: OtherSources
+  referenceSources?: ReferenceSources
+  reprintedAs?: ReprintedAs
   hasFluff?: boolean
   hasFluffImages?: boolean
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   type?: 'Magical Contagion'
 }
-export interface HeightAndWeight {
-  baseHeight: number
-  heightMod: string
-  baseWeight: number
-  weightMod?: string
-}
-export interface Age {
-  mature?: number
-  max?: number
-  [k: string]: unknown
-}
-export interface TableData {
+export type HeightAndWeight = {baseHeight: number; heightMod: string; baseWeight: number; weightMod?: string}
+export type Age = {mature?: number; max?: number}
+export type TableData = {
   name?: string
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   /**
    * A generic object for storing special data for external use-cases. Keys prefixed with "rd-" should be added as "data-" HTML attributes when rendering to HTML.
    */
   data?: {[k: string]: unknown}
   type?: 'table' | 'tableGroup'
-  legacy?: true
-  otherSources?: OtherSources1
-  referenceSources?: ReferenceSources1
+  legacy?: Legacy
+  otherSources?: OtherSources
+  referenceSources?: ReferenceSources
   chapter?: {
     name?: string
     ordinal?: {type: 'chapter' | 'appendix' | 'part' | 'episode' | 'level' | 'section'; identifier: number | string}
     index?: number
-    [k: string]: unknown
   }
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   caption?: string
   isStriped?: boolean
   /**
@@ -21563,7 +11290,7 @@ export interface TableData {
   /**
    * @minItems 1
    */
-  colLabelRows?: [_EntryTableColLabelItem[], ..._EntryTableColLabelItem[][]]
+  colLabelRows?: _EntryTableColLabelItem[][]
   colStyles?: string[]
   rowLabels?: string[]
   rowStyles?: string[]
@@ -21573,19 +11300,15 @@ export interface TableData {
 /**
  * Alternative to "tier" which allows for non-standard level ranges.
  */
-export interface _TrapLevel {
-  min?: number
-  max?: number
-  [k: string]: unknown
-}
-export interface SpelljammerElementalAirshipPaceObj {
+export type _TrapLevel = {min?: number; max?: number}
+export type SpelljammerElementalAirshipPaceObj = {
   walk?: string | number
   burrow?: string | number
   climb?: string | number
   fly?: string | number
   swim?: string | number
 }
-export interface SpelljammerElementalAirshipHullObj {
+export type SpelljammerElementalAirshipHullObj = {
   ac: number
   acFrom?: string[]
   hp: number
@@ -21594,21 +11317,9 @@ export interface SpelljammerElementalAirshipHullObj {
    */
   dt?: number
 }
-export interface SpelljammerElementalAirshipStation {
+export type SpelljammerElementalAirshipStation = {
   name: string
-  /**
-   * Items: - F: Fine
-   * - D: Diminutive
-   * - T: Tiny
-   * - S: Small
-   * - M: Medium
-   * - L: Large
-   * - H: Huge
-   * - G: Gargantuan
-   * - C: Colossal
-   * - V: Varies.
-   */
-  size?: ('T' | 'S' | 'M' | 'L' | 'H' | 'G' | 'V')[]
+  size?: Size[]
   ac?: number
   hp?: number
   count?: number
@@ -21626,23 +11337,15 @@ export interface SpelljammerElementalAirshipStation {
 /**
  * For use in classes page content only.
  */
-export interface EntryRefClassFeature {
-  type: 'refClassFeature'
-  classFeature: string
-  data?: _EntryDataData
-}
+export type EntryRefClassFeature = {type: 'refClassFeature'; classFeature: string; data?: _EntryDataData}
 /**
  * For use in classes page content only.
  */
-export interface EntryRefSubclassFeature {
-  type: 'refSubclassFeature'
-  subclassFeature: string
-  data?: _EntryDataData
-}
+export type EntryRefSubclassFeature = {type: 'refSubclassFeature'; subclassFeature: string; data?: _EntryDataData}
 /**
  * For use in classes page content only.
  */
-export interface EntryRefOptionalfeature {
+export type EntryRefOptionalfeature = {
   type: 'refOptionalfeature'
   optionalfeature: string
   name?: string
@@ -21652,76 +11355,59 @@ export interface EntryRefOptionalfeature {
 /**
  * For use in classes page content only.
  */
-export interface EntryRefFeat {
-  type: 'refFeat'
-  feat: string
-  name?: string
-  data?: _EntryDataData
-}
-export interface EntryHr {
-  type: 'hr'
-  [k: string]: unknown
-}
-export interface EntryFlowchart {
+export type EntryRefFeat = {type: 'refFeat'; feat: string; name?: string; data?: _EntryDataData}
+export type EntryHr = {type: 'hr'}
+export type EntryFlowchart = {
   name?: string
   type: 'flowchart'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   blocks: Entry[]
 }
-export interface EntryFlowBlock {
+export type EntryFlowBlock = {
   name?: string
   type: 'flowBlock'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entries?: Entry[]
 }
-export interface EntryIngredient {
+export type EntryIngredient = {
   name?: string
   type: 'ingredient'
-  source?: string
-  page?: string | number
+  source?: Source
+  page?: Page
   data?: _EntryDataData
   id?: string
-  srd?: boolean | string
-  srd52?: boolean | string
-  basicRules?: true
-  basicRules2024?: true
+  srd?: Srd
+  srd52?: Srd
+  basicRules?: BasicRules
+  basicRules2024?: BasicRules
   entry: Entry
   /**
    * This interface was referenced by `EntryIngredient`'s JSON-Schema definition
    * via the `patternProperty` "^amount\d+$".
    */
-  [k: string]: number | string | 'ingredient' | _EntryDataData | boolean | true | Entry | undefined
+  [k: `amount${string}`]: number
 }
-export interface _ResourcesItemBase {
-  name: string
-  recharge?: 'restShort' | 'restLong' | 'dawn' | 'dusk' | 'midnight'
-}
-export interface _ConsumesObjectBase {
-  name?: ConsumesName
-}
-export interface GenericFluffArrayItemData {
+export type _ResourcesItemBase = {name: string; recharge?: 'restShort' | 'restLong' | 'dawn' | 'dusk' | 'midnight'}
+export type _ConsumesObjectBase = {name?: ConsumesName}
+export type GenericFluffArrayItemData = {
   name?: string
   preserveName?: true
-  source?: string
-  images?: [EntryImage, ...EntryImage[]] | null
+  source?: Source
+  images?: EntryImage[] | null
   entries?: Entry[]
 }
-export interface FluffObject {
-  entries?: Entry[]
-  images?: EntryImage[]
-  [k: string]: unknown
-}
+export type FluffObject = {entries?: Entry[]; images?: EntryImage[]}
