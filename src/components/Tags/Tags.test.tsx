@@ -1,12 +1,11 @@
+import { rollDice } from '~components/Dice/utils'
 import { render, screen } from '~testing'
 
 import Tags from '.'
 
-const saveRoll = vi.fn()
-
-vi.mock('~components/Dice/hooks', async importOriginal => ({
+vi.mock('~components/Dice/utils', async importOriginal => ({
   ...(await importOriginal()),
-  useDiceTray: vi.fn(() => [[], saveRoll])
+  rollDice: vi.fn()
 }))
 
 describe('Tags', () => {
@@ -68,7 +67,7 @@ describe('Tags', () => {
 
       await user.click(button)
 
-      expect(saveRoll).toHaveBeenLastCalledWith('1d4 - 1 Bite (damage)')
+      expect(rollDice).toHaveBeenLastCalledWith('1d4 - 1 Bite (damage)')
 
       rerender(
         <Tags label="Bite" spellLevel={5}>
@@ -82,7 +81,17 @@ describe('Tags', () => {
 
       await user.click(button)
 
-      expect(saveRoll).toHaveBeenLastCalledWith('1d6 + 4 + 5 Bite (damage)')
+      expect(rollDice).toHaveBeenLastCalledWith('1d6 + 4 + 5 Bite (damage)')
+
+      rerender(<Tags label="Bite">{'{@damage + 1d6}'}</Tags>)
+
+      button = screen.getByRole('button', { name: '+ 1d6' })
+
+      expect(button).toBeEnabled()
+
+      await user.click(button)
+
+      expect(rollDice).toHaveBeenLastCalledWith('1d6 Bite (damage)')
     })
   })
 
@@ -144,7 +153,7 @@ describe('Tags', () => {
 
       await user.click(button)
 
-      expect(saveRoll).toHaveBeenLastCalledWith('1d20cs20cf1+1 Bite (to hit)')
+      expect(rollDice).toHaveBeenLastCalledWith('1d20cs20cf1+1 Bite (to hit)')
     })
   })
 
@@ -198,7 +207,7 @@ describe('Tags', () => {
 
       await user.click(button)
 
-      expect(saveRoll).toHaveBeenLastCalledWith('1d6cs>6cf<5 Bite (recharge)')
+      expect(rollDice).toHaveBeenLastCalledWith('1d6cs>6cf<5 Bite (recharge)')
 
       rerender(<Tags label="Bite">{`{@recharge 5}`}</Tags>)
 
@@ -208,7 +217,7 @@ describe('Tags', () => {
 
       await user.click(button)
 
-      expect(saveRoll).toHaveBeenLastCalledWith('1d6cs>5cf<4 Bite (recharge)')
+      expect(rollDice).toHaveBeenLastCalledWith('1d6cs>5cf<4 Bite (recharge)')
     })
   })
 

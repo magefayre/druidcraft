@@ -15,7 +15,7 @@ export const useDiceTray = <T extends RollBase>(): [
   const [rolls, setRolls] = useLocalStorage<T[]>('diceTray', defaults)
 
   const saveRoll = (formula: string) => {
-    const roll = rollDice<T>(formula)
+    const roll = rollDice<T>(formula.replace(/^\W+/, '').trim())
 
     setRolls(rolls => [roll, ...rolls.slice(0, MAX - 1)])
   }

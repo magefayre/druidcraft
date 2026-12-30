@@ -26,7 +26,7 @@ const DiceRoller: FC<DiceRollerProps> = ({
 }) => {
   const [, saveRoll] = useDiceTray()
 
-  formula = parseFormula(formula, spellLevel)
+  formula = parseFormula(formula, spellLevel).trim()
 
   const handleRoll = () => {
     saveRoll([formula, label].filter(Boolean).join(' '))
