@@ -83,7 +83,7 @@ describe('Tags', () => {
 
       expect(rollDice).toHaveBeenLastCalledWith('1d6 + 4 + 5 Bite (damage)')
 
-      rerender(<Tags label="Bite">{'{@damage + 1d6}'}</Tags>)
+      rerender(<Tags label="Bite">{'{@damage + 1d6 }'}</Tags>)
 
       button = screen.getByRole('button', { name: '+ 1d6' })
 
@@ -91,7 +91,7 @@ describe('Tags', () => {
 
       await user.click(button)
 
-      expect(rollDice).toHaveBeenLastCalledWith('1d6 Bite (damage)')
+      expect(rollDice).toHaveBeenLastCalledWith('+ 1d6 Bite (damage)')
     })
   })
 

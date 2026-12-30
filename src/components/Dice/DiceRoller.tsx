@@ -5,7 +5,7 @@ import type { Dice } from '~types'
 
 import styles from './DiceRoller.module.scss'
 import { useDiceTray } from './hooks'
-import { parseFormula } from './utils'
+import { formatFormula } from './utils'
 
 type PropsBase = PropsWithChildren<{ label?: string; spellLevel?: number }>
 type PropsWithDice = {
@@ -26,7 +26,7 @@ const DiceRoller: FC<DiceRollerProps> = ({
 }) => {
   const [, saveRoll] = useDiceTray()
 
-  formula = parseFormula(formula, spellLevel).trim()
+  formula = formatFormula(formula, spellLevel)
 
   const handleRoll = () => {
     saveRoll([formula, label].filter(Boolean).join(' '))

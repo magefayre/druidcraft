@@ -36,23 +36,25 @@ const RENDERERS = {
 
 const SPELL_LEVEL_REGEX = /summonSpellLevel/
 
-export const parseFormula = (
+const parseFormula = (formula: string) => formula.replace(/^\W+/, '').trim()
+
+export const formatFormula = (
   formula: string,
   spellLevel: number,
   regex = SPELL_LEVEL_REGEX
 ) => {
   if (spellLevel && regex.test(formula)) {
-    return formula.replace(regex, `${spellLevel}`)
+    formula = formula.replace(regex, `${spellLevel}`)
   }
 
-  return formula
+  return formula.trim()
 }
 
 export const renderRoll = (roll: RollBase) =>
   RENDERERS[roll.type]?.(roll) ?? JSON.stringify(roll, null, 2)
 
 export const rollDice = <T extends RollBase>(formula: string) => {
-  const input = roller.parse(formula)
+  const input = roller.parse(parseFormula(formula))
 
   return roller.rollParsed(input) as T
 }
