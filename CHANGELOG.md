@@ -1,3 +1,9 @@
+## [1.21.0](https://github.com/magefayre/druidcraft/compare/v1.20.51...v1.21.0) (2026-12-30)
+
+### Features
+
+* **creature:** prevent screen lock when modal is open ([#621](https://github.com/magefayre/druidcraft/issues/621)) ([1f56ad5](https://github.com/magefayre/druidcraft/commit/1f56ad5a67ffbe5d9de352878127ce5a43b0527b)), closes [#595](https://github.com/magefayre/druidcraft/issues/595)
+
 ## [1.20.51](https://github.com/magefayre/druidcraft/compare/v1.20.50...v1.20.51) (2026-12-27)
 
 ### Bug Fixes
