@@ -11,7 +11,7 @@ const DieRoll = ({ critical, value }: DieRoll) => (
 )
 
 const DieRolls = ({ rolls }: Props) => (
-  <span className={classNames({ [styles.bracket]: rolls.length > 1 })}>
+  <span className={classNames({ [styles.grouped]: rolls.length > 1 })}>
     <span className={styles.content}>
       {rolls.map((roll, index) => (
         <Fragment key={index}>
