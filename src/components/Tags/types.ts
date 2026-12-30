@@ -13,6 +13,7 @@ export type Tag =
   | 'frequency'
   | 'h'
   | 'hit'
+  | 'hitYourSpellAttack'
   | 'hom'
   | 'item'
   | 'm'
@@ -23,3 +24,5 @@ export type Tag =
   | 'status'
   | 'subheading'
   | 'table'
+
+export type TagOptions = { label?: string; spellLevel?: number }

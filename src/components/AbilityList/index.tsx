@@ -2,8 +2,9 @@ import type { FC } from 'react'
 
 import DefinitionList, { Definition } from '~components/DefinitionList'
 import { DiceRoller } from '~components/Dice'
+import { d20Critical } from '~components/Dice/formulas'
 import type { Abilities } from '~types'
-import { formatModifier, getModifier } from '~utils/5etools'
+import { getModifier } from '~utils/5etools'
 
 import styles from './AbilityList.module.scss'
 
@@ -15,12 +16,12 @@ const AbilityList: FC<Props> = ({ abilities }) => {
   return (
     <DefinitionList className={styles.root}>
       {Object.entries(abilities).map(([ability, value]) => {
-        const modifier = formatModifier(getModifier(value))
         const term = ability.toUpperCase()
+        const { formula, modifier } = d20Critical(getModifier(value))
 
         return (
           <Definition key={ability} term={term}>
-            <DiceRoller dice="1d20" modifier={modifier} label={term}>
+            <DiceRoller formula={formula} label={term}>
               {value} ({modifier})
             </DiceRoller>
           </Definition>

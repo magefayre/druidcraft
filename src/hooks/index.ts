@@ -4,13 +4,20 @@ import type { Option } from '~components/Select'
 import { DESCENDING, SEPARATOR, SORTING } from '~constants'
 import type { Creature } from '~types'
 
+const parseValue = <T>(value: T) => {
+  if (value === '') return undefined
+  if (typeof value === 'string' && !isNaN(Number(value))) return parseInt(value)
+
+  return value
+}
+
 export const useFormData = <T>(selected: T, defaults: T) =>
   useMemo<T>(
     () =>
       Object.entries(defaults).reduce<T>(
         (formData, [key, value]) => ({
           ...formData,
-          [key]: selected[key] ?? value
+          [key]: parseValue<T>(selected[key] ?? value)
         }),
         selected
       ),

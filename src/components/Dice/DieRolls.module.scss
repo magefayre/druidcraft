@@ -1,0 +1,26 @@
+@use '~styles/functions';
+
+.grouped {
+  &::before,
+  &::after {
+    content: '(';
+    color: var(--muted-foreground);
+  }
+
+  &::after {
+    content: ')';
+  }
+}
+
+.content {
+  display: inline-flex;
+  gap: functions.spacing(0.5);
+}
+
+.failure {
+  color: var(--failure);
+}
+
+.success {
+  color: var(--success);
+}

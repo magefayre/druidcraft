@@ -14,6 +14,7 @@
     "fly": { "number": 60, "condition": "(air only)" },
     "swim": { "number": 30, "condition": "(water only)" }
   },
+  "spell": "Summon Beast",
   "ability": { "str": 18, "dex": 11, "con": 16, "int": 4, "wis": 14, "cha": 5 },
   "senses": ["darkvision 60 ft."],
   "languages": ["understands the languages you speak"],

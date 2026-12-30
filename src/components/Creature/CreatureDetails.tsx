@@ -4,11 +4,11 @@ import { titleCase } from 'title-case'
 
 import AbilityList from '~components/AbilityList'
 import ActionList from '~components/ActionList'
+import ArmorClass from '~components/ArmorClass'
 import DefinitionList, { Definition } from '~components/DefinitionList'
 import HitPoints from '~components/HitPoints'
-import Tags from '~components/Tags'
+import { SPELLS } from '~constants'
 import {
-  formatAC,
   formatCR,
   formatDamage,
   formatList,
@@ -66,6 +66,8 @@ const CreatureDetails: FC<CreatureDetailsProps> = ({
   size,
   skill,
   speed,
+  spell,
+  spellLevel = SPELLS[spell]?.level,
   trait,
   type,
   vulnerable
@@ -95,7 +97,7 @@ const CreatureDetails: FC<CreatureDetailsProps> = ({
     <div className={styles.column}>
       <DefinitionList>
         <Definition term="Armor Class">
-          <Tags>{formatAC(ac)}</Tags>
+          <ArmorClass ac={ac} spellLevel={spellLevel} />
         </Definition>
         <Definition term="Hit Points">
           {'special' in hp ? (
@@ -143,11 +145,23 @@ const CreatureDetails: FC<CreatureDetailsProps> = ({
       </DefinitionList>
     </div>
     <div className={styles.column}>
-      <ActionList heading="Traits" actions={trait} />
-      <ActionList heading="Actions" actions={action} />
-      <ActionList heading="Legendary Actions" actions={legendary} />
-      <ActionList heading="Bonus Actions" actions={bonus} />
-      <ActionList heading="Reactions" actions={reaction} />
+      <ActionList heading="Traits" actions={trait} spellLevel={spellLevel} />
+      <ActionList heading="Actions" actions={action} spellLevel={spellLevel} />
+      <ActionList
+        heading="Legendary Actions"
+        actions={legendary}
+        spellLevel={spellLevel}
+      />
+      <ActionList
+        heading="Bonus Actions"
+        actions={bonus}
+        spellLevel={spellLevel}
+      />
+      <ActionList
+        heading="Reactions"
+        actions={reaction}
+        spellLevel={spellLevel}
+      />
     </div>
     <div className={classNames(styles.column, styles.full)}>
       <DefinitionList>
