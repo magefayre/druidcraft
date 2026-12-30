@@ -54,6 +54,7 @@
     "@newhighsco/chipset": "7.5.8",
     "@newhighsco/press-start": "2.11.1",
     "@newhighsco/ts-config": "1.2.3",
+    "@reactuses/core": "6.7.0",
     "@sindresorhus/slugify": "4.0.1",
     "@sindresorhus/transliterate": "3.1.0",
     "dice-roller-parser": "0.1.8",
@@ -65,8 +66,7 @@
     "react-dom": "19.3.1",
     "sass": "2.3.0",
     "swr": "2.5.1",
-    "title-case": "4.3.2",
-    "usehooks-ts": "3.1.1"
+    "title-case": "4.3.2"
   },
   "devDependencies": {
     "5etools-utils": "0.17.48",

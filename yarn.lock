@@ -3113,6 +3113,7 @@ __metadata:
     "@newhighsco/svgr-config": "npm:1.0.0"
     "@newhighsco/ts-config": "npm:1.2.3"
     "@newhighsco/yarn-plugin-preset": "npm:1.1.4"
+    "@reactuses/core": "npm:6.7.0"
     "@sindresorhus/slugify": "npm:4.0.1"
     "@sindresorhus/transliterate": "npm:3.1.0"
     "@testing-library/dom": "npm:10.4.2"
@@ -3147,12 +3148,18 @@ __metadata:
     title-case: "npm:4.3.2"
     tsx: "npm:4.23.18"
     typescript: "npm:6.0.3"
-    usehooks-ts: "npm:3.1.1"
     vite: "npm:8.4.6"
     vitest: "npm:5.1.2"
     yargs: "npm:18.2.1"
   languageName: unknown
   linkType: soft
+
+"@microsoft/fetch-event-source@npm:^2.0.1":
+  version: 2.0.1
+  resolution: "@microsoft/fetch-event-source@npm:2.0.1"
+  checksum: 10c0/38c69e9b9990e6cee715c7bbfa2752f943b42575acadb36facf19bb831f1520c469f854277439154258e0e1dc8650cc85038230d1f451e3f6b62e8faeaa1126c
+  languageName: node
+  linkType: hard
 
 "@newhighsco/browserslist-config@npm:3.0.1":
   version: 3.0.1
@@ -4095,6 +4102,25 @@ __metadata:
     "@pnpm/network.ca-file": "npm:^1.0.1"
     config-chain: "npm:^1.1.11"
   checksum: 10c0/74a276b4acf609edd60300afef3e5c632ecf9f3e9b9da486314edd0478964815f4a03e9c9b1e0cb1f38e2acfef07e5c2d3211527b8f97a0c44cbb040f2755e5c
+  languageName: node
+  linkType: hard
+
+"@reactuses/core@npm:6.7.0":
+  version: 6.7.0
+  resolution: "@reactuses/core@npm:6.7.0"
+  dependencies:
+    "@microsoft/fetch-event-source": "npm:^2.0.1"
+    js-cookie: "npm:^3.0.5"
+    lodash-es: "npm:^4.17.21"
+    screenfull: "npm:^5.0.0"
+    use-sync-external-store: "npm:^1.2.0"
+  peerDependencies:
+    qrcode: ^1.5
+    react: ^16.8.0  || ^17.0.0 || ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    qrcode:
+      optional: true
+  checksum: 10c0/31150b0309e8b81db500816152a61527a526af396f29578c887b3e963c7397ace05834011830199a864fe00c2e61c493e5b0c902be59de427f6213422542a545
   languageName: node
   linkType: hard
 
@@ -8909,6 +8935,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"js-cookie@npm:^3.0.5":
+  version: 3.0.8
+  resolution: "js-cookie@npm:3.0.8"
+  checksum: 10c0/421912a4a55535bda32b3059835864e1182c3af5b4516df00a060edc1fa5a53d38bb8d5a91d5d305e396206f4fd11e829f17850aa5aa8164118c04d8ebf1ff5d
+  languageName: node
+  linkType: hard
+
 "js-tokens@npm:^10.0.0":
   version: 10.0.0
   resolution: "js-tokens@npm:10.0.0"
@@ -12113,6 +12146,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"screenfull@npm:^5.0.0":
+  version: 5.2.0
+  resolution: "screenfull@npm:5.2.0"
+  checksum: 10c0/86fd49983e2edc153ee2e674a570c711cb0961a9cacca659309f79636ccc8ca8a0b830ea4dacdae7403a8bb7ba6affd5bcdce053aa97782961247a49bfd2ba68
+  languageName: node
+  linkType: hard
+
 "semantic-release@npm:26.0.3":
   version: 26.0.3
   resolution: "semantic-release@npm:26.0.3"
@@ -13577,23 +13617,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"use-sync-external-store@npm:^1.6.0":
-  version: 1.6.0
-  resolution: "use-sync-external-store@npm:1.6.0"
+"use-sync-external-store@npm:^1.2.0, use-sync-external-store@npm:^1.6.0":
+  version: 1.7.0
+  resolution: "use-sync-external-store@npm:1.7.0"
   peerDependencies:
     react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-  checksum: 10c0/35e1179f872a53227bdf8a827f7911da4c37c0f4091c29b76b1e32473d1670ebe7bcd880b808b7549ba9a5605c233350f800ffab963ee4a4ee346ee983b6019b
-  languageName: node
-  linkType: hard
-
-"usehooks-ts@npm:3.1.1":
-  version: 3.1.1
-  resolution: "usehooks-ts@npm:3.1.1"
-  dependencies:
-    lodash.debounce: "npm:^4.0.8"
-  peerDependencies:
-    react: ^16.8.0  || ^17 || ^18 || ^19 || ^19.0.0-rc
-  checksum: 10c0/8bbebf52b063f2e705eb27364f08ec2eff987b9e8d28d82a28248652dd89ef53cb514e1f2ee1cbc6ac6e083a8dce86310301c3e92a99902b98c32a26381202d7
+  checksum: 10c0/6bae7cb778ce611131ec830c4e469fbc2872acefc25d2e4cf1c28b8628690689770742a9f2f0642c95134f9c77041fee60f0352f81ca43f96643b0ed01774726
   languageName: node
   linkType: hard
 
