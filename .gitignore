@@ -22,7 +22,6 @@ npm-debug.log
 yarn-error.log
 
 # Project specific
-AGENTS.md
 .eslintcache
 .stylelintcache
 .next
