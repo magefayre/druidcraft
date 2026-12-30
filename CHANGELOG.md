@@ -1,3 +1,9 @@
+## [1.22.0](https://github.com/magefayre/druidcraft/compare/v1.21.0...v1.22.0) (2026-12-30)
+
+### Features
+
+* use spell level in AC & HP ([#574](https://github.com/magefayre/druidcraft/issues/574)) ([4fd2334](https://github.com/magefayre/druidcraft/commit/4fd23341ea6b4ae776a23c23d04131aa2d06907c))
+
 ## [1.21.0](https://github.com/magefayre/druidcraft/compare/v1.20.51...v1.21.0) (2026-12-30)
 
 ### Features
