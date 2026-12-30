@@ -1,4 +1,5 @@
 import { List, SmartLink } from '@newhighsco/chipset'
+import { useWakeLock } from '@reactuses/core'
 import { type FC, type MouseEventHandler, useRef, useState } from 'react'
 import useSWR from 'swr'
 
@@ -21,6 +22,8 @@ const CreatureList: FC<CreatureListProps> = ({
   const { data } = useSWR(href ? ['/api', href].join('/') : null, (...args) =>
     fetch(...args).then(res => res.json())
   )
+  const { request: open, release: closed } = useWakeLock()
+  const toggle = { open, closed }
 
   if (!creatures?.length) return null
 
@@ -33,6 +36,10 @@ const CreatureList: FC<CreatureListProps> = ({
 
     dialogRef.current.showModal()
   }
+
+  dialogRef.current?.addEventListener('toggle', (event: ToggleEvent) => {
+    toggle[event.newState]?.()
+  })
 
   return (
     <>
