@@ -1,3 +1,83 @@
+## [1.21.0](https://github.com/magefayre/druidcraft/compare/v1.20.51...v1.21.0) (2026-12-30)
+
+### Features
+
+* **creature:** prevent screen lock when modal is open ([#621](https://github.com/magefayre/druidcraft/issues/621)) ([1f56ad5](https://github.com/magefayre/druidcraft/commit/1f56ad5a67ffbe5d9de352878127ce5a43b0527b)), closes [#595](https://github.com/magefayre/druidcraft/issues/595)
+
+## [1.20.51](https://github.com/magefayre/druidcraft/compare/v1.20.50...v1.20.51) (2026-12-27)
+
+### Bug Fixes
+
+* **deps:** update dependency 5etools-mirror-3/5etools-2014-src to v1.221.12 ([#617](https://github.com/magefayre/druidcraft/issues/617)) ([349a627](https://github.com/magefayre/druidcraft/commit/349a627706208aa160d844a8ec1e21df671b4c54))
+
+## [1.20.50](https://github.com/magefayre/druidcraft/compare/v1.20.49...v1.20.50) (2026-12-22)
+
+### Bug Fixes
+
+* **deps:** update dependency sass to v2.3.0 ([#613](https://github.com/magefayre/druidcraft/issues/613)) ([7c001b2](https://github.com/magefayre/druidcraft/commit/7c001b2011e713669a2461519a70534d288bc0dc))
+
+## [1.20.49](https://github.com/magefayre/druidcraft/compare/v1.20.48...v1.20.49) (2026-12-21)
+
+### Bug Fixes
+
+* **deps:** update dependency @newhighsco/press-start to v2.11.1 ([#612](https://github.com/magefayre/druidcraft/issues/612)) ([f5c5dc0](https://github.com/magefayre/druidcraft/commit/f5c5dc07e4cb13e4493bb0ed9d39551d83dfc499))
+
+## [1.20.48](https://github.com/magefayre/druidcraft/compare/v1.20.47...v1.20.48) (2026-12-21)
+
+### Bug Fixes
+
+* **deps:** update dependency @newhighsco/press-start to v2.10.1 ([#610](https://github.com/magefayre/druidcraft/issues/610)) ([e93fe54](https://github.com/magefayre/druidcraft/commit/e93fe545f24301c5bd2452c47f9f52354a3d7e06))
+
+## [1.20.47](https://github.com/magefayre/druidcraft/compare/v1.20.46...v1.20.47) (2026-12-19)
+
+### Bug Fixes
+
+* **deps:** update dependency sass to v2.2.0 ([#604](https://github.com/magefayre/druidcraft/issues/604)) ([93b569e](https://github.com/magefayre/druidcraft/commit/93b569e3f6e40a2040ee116bb0378c40bac3a0eb))
+
+## [1.20.46](https://github.com/magefayre/druidcraft/compare/v1.20.45...v1.20.46) (2026-12-17)
+
+### Bug Fixes
+
+* **deps:** update dependency next to v16.5.3 ([#601](https://github.com/magefayre/druidcraft/issues/601)) ([8247e61](https://github.com/magefayre/druidcraft/commit/8247e61a7dcbb3b6b6803949cf4c501d8507a493))
+
+## [1.20.45](https://github.com/magefayre/druidcraft/compare/v1.20.44...v1.20.45) (2026-12-17)
+
+### Bug Fixes
+
+* **deps:** update dependency sass to v2 ([#600](https://github.com/magefayre/druidcraft/issues/600)) ([bc5bb6e](https://github.com/magefayre/druidcraft/commit/bc5bb6e3b47de18e9d815beef1fc962656695000))
+
+## [1.20.44](https://github.com/magefayre/druidcraft/compare/v1.20.43...v1.20.44) (2026-12-16)
+
+### Bug Fixes
+
+* **deps:** update dependency @newhighsco/press-start to v2.9.12 ([#599](https://github.com/magefayre/druidcraft/issues/599)) ([9359e65](https://github.com/magefayre/druidcraft/commit/9359e65a740711d8f699fbf36e371a9756130845))
+
+## [1.20.43](https://github.com/magefayre/druidcraft/compare/v1.20.42...v1.20.43) (2026-12-16)
+
+### Bug Fixes
+
+* **deps:** update dependency next to v16.5.2 ([#598](https://github.com/magefayre/druidcraft/issues/598)) ([8d86e39](https://github.com/magefayre/druidcraft/commit/8d86e396955004b6e226d371206c968d8738a74f))
+
+## [1.20.42](https://github.com/magefayre/druidcraft/compare/v1.20.41...v1.20.42) (2026-12-16)
+
+### Bug Fixes
+
+* **deps:** update dependency @newhighsco/chipset to v7.5.8 ([#597](https://github.com/magefayre/druidcraft/issues/597)) ([03602c3](https://github.com/magefayre/druidcraft/commit/03602c3b0dc07d2792906e3e9817ffacbbb7f6db))
+
+## [1.20.41](https://github.com/magefayre/druidcraft/compare/v1.20.40...v1.20.41) (2026-12-11)
+
+### Bug Fixes
+
+* **deps:** update dependency postcss to v8.5.35 ([#588](https://github.com/magefayre/druidcraft/issues/588)) ([65507b2](https://github.com/magefayre/druidcraft/commit/65507b2eb001f488b5cf15e40f60bcd9f60fd2b3))
+
+## [1.20.40](https://github.com/magefayre/druidcraft/compare/v1.20.39...v1.20.40) (2026-12-09)
+
+### Bug Fixes
+
+* **deps:** update dependency sass to v1.109.0 ([#582](https://github.com/magefayre/druidcraft/issues/582)) ([0b6c6c7](https://github.com/magefayre/druidcraft/commit/0b6c6c78e65a4f5c885cf5eb158a951ec2b731da))
+
+## [1.20.39](https://github.com/magefayre/druidcraft/compare/v1.20.38...v1.20.39) (2026-12-08)
+
 ## [1.20.38](https://github.com/magefayre/druidcraft/compare/v1.20.37...v1.20.38) (2026-12-07)
 
 ### Bug Fixes

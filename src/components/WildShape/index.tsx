@@ -1,5 +1,5 @@
+import { useLocalStorage } from '@reactuses/core'
 import type { FC } from 'react'
-import { useLocalStorage } from 'usehooks-ts'
 
 import Checkbox from '~components/Checkbox'
 import { CreatureList } from '~components/Creature'
@@ -31,8 +31,7 @@ const defaults: WildShapeFormData = {
 const WildShape: FC<WildShapeProps> = ({ creatures }) => {
   const [formData, setFormData] = useLocalStorage<WildShapeFormData>(
     'wildshape',
-    defaults,
-    { initializeWithValue: false }
+    defaults
   )
   const selected = useFormData(formData, defaults)
   const { level, circleForms, sort, source, speed } = selected

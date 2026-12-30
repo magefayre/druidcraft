@@ -1,5 +1,5 @@
+import { useLocalStorage } from '@reactuses/core'
 import type { FC } from 'react'
-import { useLocalStorage } from 'usehooks-ts'
 
 import { CreatureList } from '~components/Creature'
 import Filter, { type FilterHandler } from '~components/Filter'
@@ -21,8 +21,7 @@ const defaults: SummonFormData = {
 const Summon: FC<SummonProps> = ({ creatures }) => {
   const [formData, setFormData] = useLocalStorage<SummonFormData>(
     'summon',
-    defaults,
-    { initializeWithValue: false }
+    defaults
   )
   const spells = useSpells()
   const selected = useFormData(formData, defaults)

@@ -1,6 +1,6 @@
+import { useLocalStorage } from '@reactuses/core'
 import type { RollBase } from 'dice-roller-parser'
 import type { Dispatch, SetStateAction } from 'react'
-import { useLocalStorage } from 'usehooks-ts'
 
 import { rollDice } from './utils'
 
@@ -11,9 +11,8 @@ export const useDiceTray = <T extends RollBase>(): [
   saveRoll: Dispatch<SetStateAction<string>>,
   clearTray: () => void
 ] => {
-  const [rolls, setRolls, clearTray] = useLocalStorage<T[]>('diceTray', [], {
-    initializeWithValue: false
-  })
+  const defaults = []
+  const [rolls, setRolls] = useLocalStorage<T[]>('diceTray', defaults)
 
   const saveRoll = (formula: string) => {
     const roll = rollDice<T>(formula)
@@ -21,5 +20,5 @@ export const useDiceTray = <T extends RollBase>(): [
     setRolls(rolls => [roll, ...rolls.slice(0, MAX - 1)])
   }
 
-  return [rolls, saveRoll, clearTray]
+  return [rolls, saveRoll, () => setRolls(defaults)]
 }
