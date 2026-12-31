@@ -15,7 +15,6 @@ const Sprite: FC<Props> = ({ id, className, ...rest }) => (
   </Icon>
 )
 
-const Sprites = () => <SpriteSvg aria-hidden className={styles.sheet} />
+export const Sprites = () => <SpriteSvg aria-hidden className={styles.sheet} />
 
-export { Sprites }
 export default Sprite

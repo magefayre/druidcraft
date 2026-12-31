@@ -6,7 +6,7 @@ import { CreatureList } from '~components/Creature'
 import Filter, { type FilterHandler } from '~components/Filter'
 import Section from '~components/Section'
 import Select from '~components/Select'
-import { LEVELS } from '~constants'
+import { LEVELS, SORTING_DEFAULT } from '~constants'
 import { useFormData, useSorting } from '~hooks'
 import type { RatingType } from '~types'
 import { formatCR, formatSpeedLimits, isSpeedLimited } from '~utils/5etools'
@@ -23,7 +23,7 @@ import type { WildShapeFormData, WildShapeProps } from './types'
 const defaults: WildShapeFormData = {
   level: LEVELS.walk,
   circleForms: false,
-  sort: 'cr',
+  sort: SORTING_DEFAULT,
   source: [],
   speed: undefined
 }

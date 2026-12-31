@@ -8,6 +8,7 @@ import {
 
 import type { FilterFieldProps } from '~components/Filter'
 import { FilterField } from '~components/Filter'
+import { getLabelId } from '~components/Filter/utils'
 import Sprite from '~components/Sprite'
 import { EMPTY } from '~constants'
 
@@ -84,7 +85,9 @@ const Select: FC<Props> = ({
 
   return (
     <FilterField id={id} label={label}>
-      {getLabel(selected)}
+      <button aria-controls={id} aria-labelledby={getLabelId(id)}>
+        {getLabel(selected)}
+      </button>
       <select
         id={id}
         name={id}
