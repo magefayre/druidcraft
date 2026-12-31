@@ -12,6 +12,7 @@ import {
   PLURALS,
   RECHARGE,
   SIZES,
+  SORTING_DEFAULT,
   SPEEDS,
   SPELL_LEVELS,
   SPELLS
@@ -204,12 +205,12 @@ export const sortNumerically = (a: number, b: number, descending?: boolean) => {
 
 export const sortCreatures =
   <T extends Creature>(
-    sortBy: keyof T | `rating.${string}` = 'cr',
+    sortBy: keyof T | `rating.${string}` = SORTING_DEFAULT,
     descending?: boolean
   ) =>
   (a: T, b: T) => {
     const [primaryKey, secondaryKey] = (sortBy as string).split('.')
-    const isNumeric = ['cr', 'rating'].includes(primaryKey)
+    const isNumeric = [SORTING_DEFAULT, 'rating'].includes(primaryKey)
 
     const getValue = (item: T) => {
       if (secondaryKey) return item[primaryKey]?.[secondaryKey]

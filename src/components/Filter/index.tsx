@@ -10,6 +10,7 @@ import type {
 import Section from '~components/Section'
 
 import styles from './Filter.module.scss'
+import { getLabelId } from './utils'
 
 export type FilterHandler = (id: string, value: string | string[]) => void
 
@@ -22,7 +23,9 @@ export const FilterField: FC<
   PropsWithChildren & { id: string; label: ReactNode; className?: string }
 > = ({ id, label, className, children, ...rest }) => (
   <div className={classNames(styles.field, className)} {...rest}>
-    <label htmlFor={id}>{label}</label>
+    <label id={getLabelId(id)} htmlFor={id}>
+      {label}
+    </label>
     {children}
   </div>
 )

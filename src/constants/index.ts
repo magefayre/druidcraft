@@ -72,6 +72,8 @@ export const SORTING = {
   Rating: { min: 'Low', max: 'High' }
 } as Readonly<Record<string, { min: string; max: string }>>
 
+export const SORTING_DEFAULT = 'cr'
+
 export const SPEEDS = {
   walk: { singular: 'Walks', continuous: 'walking' },
   burrow: { singular: 'Burrows', continuous: 'burrowing' },

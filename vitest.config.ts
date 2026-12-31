@@ -1,8 +1,21 @@
+import { resolve } from 'node:path'
+
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vitest/config'
+import { defineConfig, type Plugin } from 'vitest/config'
+
+const mocks: Plugin = {
+  name: 'vitest-mocks',
+  enforce: 'pre',
+  resolveId: id => {
+    if (/\.svg$/.test(id))
+      return `${resolve(import.meta.dirname, 'src/testing/__mocks__')}/svg.ts`
+
+    return undefined
+  }
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), mocks],
   resolve: { tsconfigPaths: true },
   test: {
     coverage: {

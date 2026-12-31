@@ -2,13 +2,19 @@ import { useMemo } from 'react'
 
 import type { Option } from '~components/Select'
 import { EMPTY_OPTION } from '~components/Select/constants'
-import { DESCENDING, SEPARATOR, SPELL_LEVELS, SPELLS } from '~constants'
+import {
+  DESCENDING,
+  SEPARATOR,
+  SORTING_DEFAULT,
+  SPELL_LEVELS,
+  SPELLS
+} from '~constants'
 import type { Creature, CreatureType, Spell } from '~types'
 import { formatSpellLevel, getSpellCR, sortCreatures } from '~utils/5etools'
 
 import type { SummonFormData } from './types'
 
-const getUpcastLevels = ({ level, upcast }: Spell) => {
+const getUpcastLevels = ({ level, upcast }: Spell): number[] => {
   if (typeof upcast === 'boolean') {
     return Array.from(
       { length: SPELL_LEVELS.max - level },
@@ -16,7 +22,7 @@ const getUpcastLevels = ({ level, upcast }: Spell) => {
     )
   }
 
-  return Object.keys(upcast)
+  return Object.keys(upcast).map(Number)
 }
 
 export const useMaxCR = (spell?: Spell, level?: number) =>
@@ -43,7 +49,7 @@ export const useSummons = <T extends Creature>({
   creatures: Record<CreatureType, T[]>
   filters?: Spell
   maxCR?: number
-  selected?: SummonFormData
+  selected: SummonFormData
 }) =>
   useMemo(() => {
     let filtered = creatures[filters?.type]?.filter(
@@ -57,7 +63,7 @@ export const useSummons = <T extends Creature>({
           : true)
     )
 
-    if (sort) {
+    if (sort !== SORTING_DEFAULT) {
       const [sortBy, direction] = sort.split(SEPARATOR)
 
       filtered = filtered?.sort(
@@ -74,9 +80,9 @@ export const useUpcasting = (spell?: Spell) =>
       !!spell?.upcast
         ? [
             EMPTY_OPTION,
-            ...getUpcastLevels(spell).map(value => ({
-              value,
-              label: formatSpellLevel(value)
+            ...getUpcastLevels(spell).map(level => ({
+              value: `${level}`,
+              label: formatSpellLevel(level)
             }))
           ]
         : undefined,
