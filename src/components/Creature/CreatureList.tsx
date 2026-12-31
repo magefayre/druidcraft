@@ -46,16 +46,18 @@ const CreatureList: FC<CreatureListProps> = ({
     <>
       <List unstyled className={styles.root}>
         {creatures.map((creature, index) => {
-          const { name, rating, source } = creature
+          const { name, rating, source, speed } = creature
 
           return (
             <li key={`${source}/${name}`} className={styles.item}>
               <CreatureCard
-                {...creature}
                 disabled={isCreatureDisabled?.(creature)}
                 limit={isCreatureLimited?.(creature)}
+                name={name}
                 priority={index < 12}
                 rating={ratings ? rating?.[ratings] : undefined}
+                source={source}
+                speed={speed}
                 speedLimits={speedLimits}
                 renderLink={props => (
                   <SmartLink

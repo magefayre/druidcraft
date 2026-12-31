@@ -19,7 +19,6 @@ const Die: FC<Props> = ({ count, die }) => {
   )
 }
 
-const Dice = () => <DiceSvg aria-hidden className={styles.sheet} />
+export const Dice = () => <DiceSvg aria-hidden className={styles.sheet} />
 
-export { Dice }
 export default Die

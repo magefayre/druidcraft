@@ -5,7 +5,7 @@ import { CreatureList } from '~components/Creature'
 import Filter, { type FilterHandler } from '~components/Filter'
 import Section from '~components/Section'
 import Select from '~components/Select'
-import { SPELLS } from '~constants'
+import { SORTING_DEFAULT, SPELLS } from '~constants'
 import { useFormData, useSorting } from '~hooks'
 import { formatCR, getSummonLimit } from '~utils/5etools'
 
@@ -13,7 +13,7 @@ import { useMaxCR, useSpells, useSummons, useUpcasting } from './hooks'
 import type { SummonFormData, SummonProps } from './types'
 
 const defaults: SummonFormData = {
-  sort: 'cr',
+  sort: SORTING_DEFAULT,
   spell: undefined,
   upcast: undefined
 }
@@ -37,7 +37,7 @@ const Summon: FC<SummonProps> = ({ creatures }) => {
       const updates = { [id]: value }
 
       if (id === 'spell' && formData[id] !== value) {
-        updates['upcast'] = ''
+        updates['upcast'] = undefined
       }
 
       return { ...formData, ...updates }
@@ -86,10 +86,6 @@ const Summon: FC<SummonProps> = ({ creatures }) => {
       <Section>
         <CreatureList
           creatures={summons}
-          isCreatureDisabled={({ cr }) =>
-            typeof filters.limit === 'boolean' &&
-            getSummonLimit(cr) === undefined
-          }
           isCreatureLimited={({ cr, name }) => {
             const limit =
               filters.creatures?.[name] ||
