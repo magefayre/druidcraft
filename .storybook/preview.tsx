@@ -6,7 +6,7 @@ import type { Preview } from '@storybook/nextjs'
 
 import { WithTheme } from './decorators'
 
-const getMode = (theme = 'light') => ({ ...modes['desktopLarge'], theme })
+const modeWithTheme = (theme = 'light') => ({ ...modes['desktopLarge'], theme })
 
 const preview: Preview = {
   decorators: [
@@ -20,7 +20,10 @@ const preview: Preview = {
     backgrounds: { disable: true },
     chromatic: {
       disableSnapshot: true,
-      modes: { desktopLarge: getMode(), 'desktopLarge dark': getMode('dark') }
+      modes: {
+        desktopLarge: modeWithTheme(),
+        'desktopLarge dark': modeWithTheme('dark')
+      }
     }
   }
 }
