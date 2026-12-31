@@ -1,3 +1,9 @@
+## [1.22.1](https://github.com/magefayre/druidcraft/compare/v1.22.0...v1.22.1) (2026-12-31)
+
+### Bug Fixes
+
+* **summon:** show selected upcast level ([#626](https://github.com/magefayre/druidcraft/issues/626)) ([e25ddb3](https://github.com/magefayre/druidcraft/commit/e25ddb3e703f54bfb4d7e7e8c1da3ec59ae0db64)), closes [#624](https://github.com/magefayre/druidcraft/issues/624)
+
 ## [1.22.0](https://github.com/magefayre/druidcraft/compare/v1.21.0...v1.22.0) (2026-12-30)
 
 ### Features
