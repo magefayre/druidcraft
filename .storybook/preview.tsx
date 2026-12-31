@@ -1,9 +1,12 @@
 import './preview.scss'
 
+import { modes } from '@newhighsco/storybook-preset'
 import { withThemeByClassName } from '@storybook/addon-themes'
 import type { Preview } from '@storybook/nextjs'
 
 import { WithTheme } from './decorators'
+
+const getMode = (theme = 'light') => ({ ...modes['desktopLarge'], theme })
 
 const preview: Preview = {
   decorators: [
@@ -17,7 +20,7 @@ const preview: Preview = {
     backgrounds: { disable: true },
     chromatic: {
       disableSnapshot: true,
-      modes: { light: { theme: 'light' }, dark: { theme: 'dark' } }
+      modes: { light: getMode(), dark: getMode('dark') }
     }
   }
 }
