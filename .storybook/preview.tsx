@@ -20,7 +20,7 @@ const preview: Preview = {
     backgrounds: { disable: true },
     chromatic: {
       disableSnapshot: true,
-      modes: { light: getMode(), dark: getMode('dark') }
+      modes: { desktopLarge: getMode(), 'desktopLarge dark': getMode('dark') }
     }
   }
 }
