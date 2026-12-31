@@ -3121,7 +3121,7 @@ __metadata:
     htmlparser2: "npm:12.0.0"
     husky: "npm:9.1.7"
     jsdom: "npm:31.3.0"
-    json-schema-to-typescript: "npm:18.2.0"
+    json-schema-to-typescript: "npm:18.3.0"
     lint-staged: "npm:17.7.1"
     next: "npm:16.5.3"
     next-sitemap: "npm:4.2.3"
@@ -9029,9 +9029,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"json-schema-to-typescript@npm:18.2.0":
-  version: 18.2.0
-  resolution: "json-schema-to-typescript@npm:18.2.0"
+"json-schema-to-typescript@npm:18.3.0":
+  version: 18.3.0
+  resolution: "json-schema-to-typescript@npm:18.3.0"
   dependencies:
     "@types/json-schema": "npm:^7.0.15"
     js-yaml: "npm:^5.4.1"
@@ -9040,7 +9040,7 @@ __metadata:
   bin:
     json-schema-to-typescript: dist/src/cli.js
     json2ts: dist/src/cli.js
-  checksum: 10c0/a27006df69f68d12e543b827d3d4de253ab08769b1148413413f3199204b4e82a67f9402a751be2eebf6a331487b7927ee31accc2a72bd414f4192b444304986
+  checksum: 10c0/be484dfbf8ce7df0c3391b1327b5b641e0a1b19880e6636d2b3f66f2aca613b61d831fbeb33529a36ad1eafee9d4ca584e58c83e5bea8a2b91a035353f57d65c
   languageName: node
   linkType: hard
 
