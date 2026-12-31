@@ -1,19 +1,25 @@
-import '~styles/app.scss'
+import './preview.scss'
 
-import { ThemeProvider } from '@newhighsco/chipset'
+import { withThemeByClassName } from '@storybook/addon-themes'
 import type { Preview } from '@storybook/nextjs'
 
-import componentTheme from '~theme'
+import { WithTheme } from './decorators'
 
 const preview: Preview = {
   decorators: [
-    Story => (
-      <ThemeProvider themes={componentTheme}>
-        <Story />
-      </ThemeProvider>
-    )
+    WithTheme,
+    withThemeByClassName({
+      themes: { light: 'light', dark: 'dark' },
+      defaultTheme: 'light'
+    })
   ],
-  parameters: { chromatic: { disableSnapshot: true } }
+  parameters: {
+    backgrounds: { disable: true },
+    chromatic: {
+      disableSnapshot: true,
+      modes: { light: { theme: 'light' }, dark: { theme: 'dark' } }
+    }
+  }
 }
 
 export default preview

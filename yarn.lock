@@ -3212,6 +3212,7 @@ __metadata:
     "@reactuses/core": "npm:6.7.0"
     "@sindresorhus/slugify": "npm:4.0.1"
     "@sindresorhus/transliterate": "npm:3.1.0"
+    "@storybook/addon-themes": "npm:10.6.11"
     "@storybook/nextjs": "npm:10.6.11"
     "@testing-library/dom": "npm:10.4.2"
     "@testing-library/jest-dom": "npm:8.0.0"
@@ -5072,6 +5073,17 @@ __metadata:
     storybook: ^0.0.0-0 || ^10.0.0 || ^10.0.0-0 || ^10.1.0-0 || ^10.2.0-0 || ^10.3.0-0 || ^10.4.0-0 || ^10.5.0-0 || ^10.6.0-0 || ^11.0.0-0 || ^11.1.0-0
     webpack: ^5.0.0
   checksum: 10c0/c1f008829db11c54df1e3f29ca9048df729eeebb71b825db789d381b5795685f9e4cae468e92b232ef7a096ab33b73df8342c603364e989b2f15d5cffd0fab3b
+  languageName: node
+  linkType: hard
+
+"@storybook/addon-themes@npm:10.6.11":
+  version: 10.6.11
+  resolution: "@storybook/addon-themes@npm:10.6.11"
+  dependencies:
+    ts-dedent: "npm:^2.0.0"
+  peerDependencies:
+    storybook: ^10.6.11
+  checksum: 10c0/e3bf9a9cc165a5d1b42f000573d3ce20f784e4404ad8f293ef54a6857c01619888ae87b1d07da8d11e39f676d7f4fe193d51677cd4a391c162c06c655a2556d0
   languageName: node
   linkType: hard
 
