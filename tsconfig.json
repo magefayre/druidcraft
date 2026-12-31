@@ -11,7 +11,12 @@
       "~images/*": ["./src/images/*"],
       "~layouts/*": ["./src/layouts/*"],
       "~scripts/*": ["./scripts/*"],
-      "~styles/*": ["./src/styles/_*", "./src/styles/*"],
+      "~styles/*": [
+        "./src/styles/_*",
+        "./src/styles/*",
+        "./src/styles/_*.scss",
+        "./src/styles/*.scss"
+      ],
       "~testing": ["./src/testing"],
       "~theme": ["./src/theme"],
       "~types": ["./src/types"],
@@ -20,5 +25,5 @@
     },
     "types": ["vitest/globals"]
   },
-  "include": ["**/*"]
+  "include": ["**/*", ".storybook/*"]
 }
