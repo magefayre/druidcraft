@@ -3225,7 +3225,7 @@ __metadata:
     concurrently: "npm:10.1.0"
     css-select: "npm:7.0.0"
     dice-roller-parser: "npm:0.1.8"
-    domhandler: "npm:6.0.1"
+    domhandler: "npm:6.0.2"
     domutils: "npm:4.1.2"
     eslint: "npm:10.17.0"
     htmlparser2: "npm:12.0.0"
@@ -8640,12 +8640,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"domhandler@npm:6.0.1, domhandler@npm:^6.0.0, domhandler@npm:^6.0.1":
-  version: 6.0.1
-  resolution: "domhandler@npm:6.0.1"
+"domhandler@npm:6.0.2, domhandler@npm:^6.0.0, domhandler@npm:^6.0.1":
+  version: 6.0.2
+  resolution: "domhandler@npm:6.0.2"
   dependencies:
     domelementtype: "npm:^3.0.0"
-  checksum: 10c0/8655204dd9612b55813d5880e3e87e134d6dfb2de4bd80f342b3c97f41b167576a8c66c0449c2423999953aedfcda290f7be253a6f9bf71e815afa85f939d44e
+  checksum: 10c0/aef462fd9087705328952282bf833b3a3021d33032f16776bba93db8bf8bae9903beb489bc213ea160b6677d67430302f315ff045031aaec855271954448a49f
   languageName: node
   linkType: hard
 
