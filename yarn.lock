@@ -3231,7 +3231,7 @@ __metadata:
     htmlparser2: "npm:12.0.0"
     husky: "npm:9.1.7"
     jsdom: "npm:31.3.0"
-    json-schema-to-typescript: "npm:18.3.0"
+    json-schema-to-typescript: "npm:18.4.0"
     lint-staged: "npm:17.7.1"
     next: "npm:16.5.3"
     next-sitemap: "npm:4.2.3"
@@ -11341,18 +11341,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"json-schema-to-typescript@npm:18.3.0":
-  version: 18.3.0
-  resolution: "json-schema-to-typescript@npm:18.3.0"
+"json-schema-to-typescript@npm:18.4.0":
+  version: 18.4.0
+  resolution: "json-schema-to-typescript@npm:18.4.0"
   dependencies:
     "@types/json-schema": "npm:^7.0.15"
     js-yaml: "npm:^5.4.1"
     minimist: "npm:^1.2.8"
+    picomatch: "npm:^4.0.4"
     tinyglobby: "npm:^0.2.17"
   bin:
     json-schema-to-typescript: dist/src/cli.js
     json2ts: dist/src/cli.js
-  checksum: 10c0/be484dfbf8ce7df0c3391b1327b5b641e0a1b19880e6636d2b3f66f2aca613b61d831fbeb33529a36ad1eafee9d4ca584e58c83e5bea8a2b91a035353f57d65c
+  checksum: 10c0/038a036638b2712a096fb31b2e247e4dd4292f2af17f9672bc66ddb86973ba4669ae402de189b790ff6992d4a5f535c6d543f69f54106a1ad283342438b08a01
   languageName: node
   linkType: hard
 
